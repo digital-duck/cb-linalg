@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagonal Matrix | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="diagonal-matrix">Diagonal Matrix</h2>
+<p>A <strong>diagonal matrix</strong> is a square matrix $D=[d_{ij}]$ with $d_{ij}=0$ whenever $i\neq j$. We write it as $D=\operatorname{diag}(d_1,\dots,d_n)$. The diagonal entries may be any numbers, including zero, so both the identity matrix and the zero matrix are diagonal.</p>
+<p>Diagonal matrices matter because they act on each coordinate independently: $(D\mathbf{x})_i=d_ix_i$.</p>
+<p><strong>Product rule.</strong> If $D=\operatorname{diag}(d_i)$ and $E=\operatorname{diag}(e_i)$, then $DE=\operatorname{diag}(d_ie_i)$.</p>
+<p><em>Proof.</em> $(DE)_{ij}=\sum_k d_{ik}e_{kj}$. Only the $k=i$ term can involve a nonzero $d_{ik}$, so $(DE)_{ij}=d_ie_{ij}$. This equals $d_ie_i$ when $i=j$ and $0$ otherwise. $\blacksquare$</p>
+<p>It follows that $D^m=\operatorname{diag}(d_i^m)$ for every positive integer $m$. Also, $\det D=d_1d_2\cdots d_n$, the eigenvalues are the $d_i$, and $D$ is invertible exactly when every $d_i\neq0$, with $D^{-1}=\operatorname{diag}(1/d_i)$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $D=\operatorname{diag}(2,-1,3)$ and $\mathbf{x}=(4,5,1)^T$.</p>
+<li>$D\mathbf{x}=(8,-5,3)^T$</li>
+<li>$D^4=\operatorname{diag}(16,1,81)$</li>
+<li>$\det D=(2)(-1)(3)=-6$</li>
+<li>$D^{-1}=\operatorname{diag}\left(\tfrac12,-1,\tfrac13\right)$</li>
+<p>No row reduction is needed.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A system evolves by $\mathbf{x}_{n+1}=A\mathbf{x}_n$, where</p>
+$$A=\begin{bmatrix}4&1\\2&3\end{bmatrix},\qquad \mathbf{x}_0=\begin{bmatrix}4\\1\end{bmatrix}.$$
+<p>Find a formula for $\mathbf{x}_n$.</p>
+<p><strong>Strategy.</strong> Change coordinates so that $A$ becomes diagonal.</p>
+<li>Solving $\det(A-\lambda I)=0$ gives eigenvalues $5$ and $2$, with eigenvectors $(1,1)^T$ and $(1,-2)^T$.</li>
+<li>Put the eigenvectors in the columns of $P$. Then $A=PDP^{-1}$ with $D=\operatorname{diag}(5,2)$.</li>
+<li>The inner factors $P^{-1}P$ cancel, so $A^n=PD^nP^{-1}$.</li>
+<li>The new coordinates $\mathbf{c}=P^{-1}\mathbf{x}_0$ satisfy $c_1+c_2=4$ and $c_1-2c_2=1$, so $\mathbf{c}=(3,1)^T$.</li>
+<li>Therefore</li>
+$$\mathbf{x}_n=PD^n\mathbf{c}=3\cdot5^n\begin{bmatrix}1\\1\end{bmatrix}+2^n\begin{bmatrix}1\\-2\end{bmatrix}.$$
+<p><strong>Check.</strong> At $n=1$, the formula gives $(17,11)^T$, which matches $A\mathbf{x}_0$.</p>
+<p><strong>Takeaway.</strong> When a problem involves repeated matrix multiplication, check whether the matrix is <em>diagonalizable</em>. Not every matrix is, but when one is, a coupled system splits into independent scalar problems.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Equality | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matrix-equality">Matrix Equality</h2>
+<p><strong>Definition.</strong> Matrices $A = [a_{ij}]$ and $B = [b_{ij}]$ are <strong>equal</strong>, written $A = B$, if and only if:</p>
+<li>they have the same size, $m \times n$; and</li>
+<li>$a_{ij} = b_{ij}$ for every $i = 1, \dots, m$ and $j = 1, \dots, n$.</li>
+<p>Both conditions matter. The row matrix $\begin{bmatrix} 1 & 2 \end{bmatrix}$ and the column matrix $\begin{bmatrix} 1 \\ 2 \end{bmatrix}$ contain the same numbers, but they are not equal because their sizes differ. Likewise, two same-sized matrices are unequal if even one pair of corresponding entries differs.</p>
+<p>The practical payoff is that <strong>one $m \times n$ matrix equation is equivalent to $mn$ scalar equations</strong>, which you can solve with ordinary algebra.</p>
+<p><strong>Worked example.</strong> Find $x$, $y$, and $z$ such that</p>
+$$\begin{bmatrix} x+y & 4 \\ 3z & x-y \end{bmatrix} = \begin{bmatrix} 7 & 4 \\ -12 & 1 \end{bmatrix}.$$
+<p>Both matrices are $2 \times 2$, so match entries position by position:</p>
+$$x+y = 7, \qquad 4 = 4, \qquad 3z = -12, \qquad x-y = 1.$$
+<p>Adding the first and last equations gives $2x = 8$, so $x = 4$. Then $y = 3$, and the third equation gives $z = -4$. Substituting these values reproduces every entry on the right.</p>
+<p><strong>Problem-solving application.</strong> Matrix equality also tests whether a system is <em>consistent</em> (has a solution). For which value of $k$ is there a solution to the following?</p>
+$$\begin{bmatrix} p+q & p-q \\ 2p & q \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ k & 2 \end{bmatrix}$$
+<p><em>Strategy:</em> there are four equations but only two unknowns, so solve two of them and check the rest.</p>
+<li>From $p+q=5$ and $p-q=1$, we get $p=3$ and $q=2$.</li>
+<li>The bottom-right entry requires $q=2$, which agrees.</li>
+<li>The bottom-left entry requires $k = 2p = 6$.</li>
+<p>So a solution exists only when $k=6$. For any other $k$, no choice of $p$ and $q$ makes all four entries match, so the matrices cannot be equal.</p>
+<p><strong>Your turn.</strong> Find $a$ and $b$ if $\begin{bmatrix} a^2 & a+b \end{bmatrix} = \begin{bmatrix} 9 & 1 \end{bmatrix}$. Remember that every entry condition must hold at once. You should find two solution pairs: $(a,b) = (3,-2)$ and $(-3,4)$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

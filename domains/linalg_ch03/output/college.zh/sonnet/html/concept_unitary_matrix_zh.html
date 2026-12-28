@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitary Matrix | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unitary-matrix">Unitary Matrix</h2>
+<p><strong>定义。</strong> 设 $U\in\mathbb{C}^{n\times n}$。若</p>
+$$U^*U=I,$$
+<p>则称 $U$ 为<strong>酉矩阵</strong>，其中 $U^<em>=\overline{U}^{\,T}$ 是共轭转置。对方阵而言，这等价于 $U^{-1}=U^</em>$，因而也有 $UU^*=I$。实酉矩阵就是正交矩阵。</p>
+<p><strong>定理。</strong> 酉矩阵保持内积：$\langle Ux,Uy\rangle=\langle x,y\rangle$。</p>
+<p><em>证明：</em> $\langle Ux,Uy\rangle=(Ux)^<em>(Uy)=x^</em>U^<em>Uy=x^</em>y$。$\qquad\blacksquare$</p>
+<p>由此可得三个常用结论：</p>
+<li>$\|Ux\|=\|x\|$，即长度不变。</li>
+<li>$U$ 的各列构成 $\mathbb{C}^n$ 的一组标准正交基。</li>
+<li>每个特征值满足 $|\lambda|=1$：若 $Ux=\lambda x$ 且 $x\neq 0$，则 $\|x\|=\|Ux\|=|\lambda|\,\|x\|$。</li>
+<p><strong>例题。</strong> 判断下列矩阵是否为酉矩阵：</p>
+$$U=\frac{1}{\sqrt2}\begin{pmatrix}1&i\\ i&1\end{pmatrix}$$
+<p>先转置，再取共轭，然后相乘：</p>
+$$U^*U=\frac12\begin{pmatrix}1&-i\\-i&1\end{pmatrix}\begin{pmatrix}1&i\\i&1\end{pmatrix}=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I$$
+<p>所以 $U$ 是酉矩阵。注意：若只转置而忘记取共轭，会得到 $U^TU=iX$（其中 $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$），从而导致误判。</p>
+<p><strong>解题应用一：解线性方程组。</strong> 求解 $Ux=b$，其中 $b=(\sqrt2,\,0)^T$。</p>
+<p>无需高斯消元，直接利用 $U^{-1}=U^*$：</p>
+$$x=U^*b=\begin{pmatrix}1\\-i\end{pmatrix}$$
+<p>检验长度：$\|x\|^2=|1|^2+|-i|^2=2=\|b\|^2$，与结论 1 一致。</p>
+<p><strong>解题应用二：计算高次幂。</strong> 求 $U^{100}$。</p>
+<p>$U$ 的特征向量为 $(1,1)^T$ 和 $(1,-1)^T$，对应特征值为</p>
+$$\lambda_{\pm}=\frac{1\pm i}{\sqrt2}=e^{\pm i\pi/4}$$
+<p>两者的模都是 $1$，与结论 3 一致。由于 $\lambda_\pm^{100}=e^{\pm 25\pi i}=-1$，且这两个特征向量构成一组基，故 $U^{100}=-I$。</p>
+<p><strong>练习。</strong> 设 $U,V$ 都是 $n$ 阶酉矩阵，证明 $UV$ 也是酉矩阵。（提示：利用 $(UV)^<em>=V^</em>U^*$。）这一性质在量子计算中很重要：依次执行多个量子门，整体仍是一个酉变换，因此总概率保持为 $1$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

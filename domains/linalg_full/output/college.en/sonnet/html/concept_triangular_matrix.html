@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triangular Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="triangular-matrix">Triangular Matrix</h2>
+<p>A square matrix $A = [a_{ij}]$ is <strong>upper triangular</strong> if $a_{ij} = 0$ whenever $i > j$, and <strong>lower triangular</strong> if $a_{ij} = 0$ whenever $i < j$. Entries on or beyond the other side of the diagonal may take any value, including zero. A diagonal matrix is both upper and lower triangular.</p>
+<p><strong>Theorem.</strong> The determinant of an $n \times n$ triangular matrix is the product of its diagonal entries:</p>
+$$\det(A) = \prod_{i=1}^{n} a_{ii}$$
+<p><em>Proof (upper triangular case).</em> Use induction on $n$. The case $n=1$ is immediate. For $n>1$, expand along the first column, whose only possible nonzero entry is $a_{11}$. Then $\det(A) = a_{11}\det(M_{11})$, where $M_{11}$ (delete row 1 and column 1) is again upper triangular. By induction, $\det(M_{11}) = a_{22}\cdots a_{nn}$. The lower triangular case follows because $\det(A^T)=\det(A)$. $\blacksquare$</p>
+<p>Consequently, a triangular matrix is invertible exactly when every diagonal entry is nonzero.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Solve $U\mathbf{x} = \mathbf{b}$, where</p>
+$$U = \begin{bmatrix} 2 & 1 & -1 \\ 0 & 3 & 2 \\ 0 & 0 & 4 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} -3 \\ 0 \\ 12 \end{bmatrix}$$
+<p>Since $\det(U) = 2 \cdot 3 \cdot 4 = 24 \neq 0$, there is a unique solution. Apply <strong>back substitution</strong>, working from the bottom row up:</p>
+<li>$4x_3 = 12$, so $x_3 = 3$.</li>
+<li>$3x_2 + 2(3) = 0$, so $x_2 = -2$.</li>
+<li>$2x_1 + (-2) - 3 = -3$, so $x_1 = 1$.</li>
+<p>Lower triangular systems are solved the same way from the top down (<strong>forward substitution</strong>). Either method takes $n^2$ arithmetic operations, or $O(n^2)$, compared with $O(n^3)$ for Gaussian elimination on a general dense matrix.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>This speed motivates <strong>LU decomposition</strong>: factor $A = LU$, with $L$ lower and $U$ upper triangular. Then $A\mathbf{x}=\mathbf{b}$ becomes two easy systems: $L\mathbf{y}=\mathbf{b}$, then $U\mathbf{x}=\mathbf{y}$.</p>
+<p>For example,</p>
+$$A = \begin{bmatrix} 2 & 1 \\ 6 & 7 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}\begin{bmatrix} 2 & 1 \\ 0 & 4 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 5 \\ 23 \end{bmatrix}$$
+<p>Forward substitution gives $y_1 = 5$ and $y_2 = 23 - 3(5) = 8$. Back substitution gives $x_2 = 2$ and $x_1 = (5-2)/2 = 1.5$.</p>
+<p>The payoff grows when one matrix has many right-hand sides, as when testing different loads on the same structure. You factor once at $O(n^3)$ cost, then solve each new case in only $O(n^2)$. Not every invertible matrix has an LU factorization without row swaps, so numerical software typically computes $PA = LU$, where $P$ is a permutation matrix.</p>
+<p><strong>Try it:</strong> Reuse $L$ and $U$ to solve $A\mathbf{x} = (4, 16)^T$. You should get $\mathbf{x} = (1.5, 1)^T$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

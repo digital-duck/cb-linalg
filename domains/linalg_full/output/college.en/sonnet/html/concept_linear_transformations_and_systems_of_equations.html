@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformations And Systems Of Equations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformations-and-systems-of-equations">Linear Transformations And Systems Of Equations</h2>
+<p><strong>Definition.</strong> Let $A$ be an $m \times n$ real matrix and $T:\mathbb{R}^n \to \mathbb{R}^m$ the linear transformation $T(\mathbf{x}) = A\mathbf{x}$. The solution set of the system $LS(A,\mathbf{b})$ is the <strong>pre-image</strong> of $\mathbf{b}$:</p>
+$$T^{-1}(\mathbf{b}) = \{\mathbf{x} \in \mathbb{R}^n : T(\mathbf{x}) = \mathbf{b}\}.$$
+<p>Here $T^{-1}$ denotes a set, so $T$ need not be invertible. Two subspaces control this set: the <strong>range</strong> $\mathcal{R}(T)$, all outputs of $T$, and the <strong>kernel</strong> $\mathcal{K}(T)$, all inputs sent to $\mathbf{0}$.</p>
+<p><strong>Theorem.</strong> The system is consistent exactly when $\mathbf{b} \in \mathcal{R}(T)$. If $\mathbf{x}_p$ is any one solution, then</p>
+$$T^{-1}(\mathbf{b}) = \mathbf{x}_p + \mathcal{K}(T) = \{\mathbf{x}_p + \mathbf{k} : \mathbf{k} \in \mathcal{K}(T)\}.$$
+<p><strong>Proof.</strong> The first claim is the definition of range. For the second, linearity gives $T(\mathbf{x}_p + \mathbf{k}) = \mathbf{b} + \mathbf{0} = \mathbf{b}$. Conversely, if $T(\mathbf{x}) = \mathbf{b}$, then $T(\mathbf{x} - \mathbf{x}_p) = \mathbf{0}$, so $\mathbf{x} - \mathbf{x}_p \in \mathcal{K}(T)$. $\blacksquare$</p>
+<p>So a consistent system has a unique solution when $\mathcal{K}(T) = \{\mathbf{0}\}$, and infinitely many otherwise.</p>
+<p><strong>Worked example.</strong> Solve $A\mathbf{x} = \mathbf{b}$ where</p>
+$$A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 4 \\ 11 \end{bmatrix}.$$
+<p>Subtracting twice row 1 from row 2 gives $x_3 = 3$, and then $x_1 = 1 - 2x_2$. Setting the free variable $x_2 = t$:</p>
+$$\mathbf{x} = \begin{bmatrix} 1 \\ 0 \\ 3 \end{bmatrix} + t\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \quad t \in \mathbb{R}.$$
+<p>The first vector is $\mathbf{x}_p$; the second spans $\mathcal{K}(T)$. Geometrically, the pre-image is a line that misses the origin, parallel to the kernel.</p>
+<p><strong>Problem-solving application.</strong> For which $\mathbf{b}$ is $B\mathbf{x} = \mathbf{b}$ consistent, and how many solutions are there, if</p>
+$$B = \begin{bmatrix} 1 & 2 \\ 2 & 4 \\ 0 & 1 \end{bmatrix}?$$
+<p><em>Range:</em> $B\mathbf{x} = (x_1 + 2x_2,\; 2x_1 + 4x_2,\; x_2)$. The second output is always twice the first, while the first and third can be chosen freely. Hence the system is consistent exactly when $b_2 = 2b_1$.</p>
+<p><em>Kernel:</em> $B\mathbf{x} = \mathbf{0}$ forces $x_2 = 0$, then $x_1 = 0$. So every consistent system has exactly one solution.</p>
+<p>The rank-nullity theorem checks this: $\dim \mathcal{K}(T) + \dim \mathcal{R}(T) = 0 + 2 = n$. Note that $T$ is injective but not surjective: uniqueness is guaranteed, existence is not.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

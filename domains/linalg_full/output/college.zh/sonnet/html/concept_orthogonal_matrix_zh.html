@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthogonal Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthogonal-matrix-正交矩阵">Orthogonal Matrix（正交矩阵）</h2>
+<p><strong>定义</strong> 实方阵 $A\in\mathbb{R}^{n\times n}$ 若满足</p>
+$$A^{T}A=I_n,$$
+<p>则称为<strong>正交矩阵</strong>。它是酉矩阵在实数情形下的特例。由定义可得 $A^{-1}=A^{T}$，因而也有 $AA^{T}=I_n$。由于 $(A^TA)_{ij}$ 是第 $i$ 列与第 $j$ 列的内积，该定义等价于：<strong>$A$ 的各列构成 $\mathbb{R}^n$ 的一组标准正交基</strong>。</p>
+<p><strong>定理</strong> 若 $A$ 正交，则对任意 $x,y\in\mathbb{R}^n$：</p>
+$$(Ax)^T(Ay)=x^TA^TAy=x^Ty.$$
+<p>因此 $A$ 保持内积，从而保持长度与夹角。另外，由 $\det(A^TA)=(\det A)^2=1$ 得 $\det A=\pm1$。二维和三维中，$+1$ 对应旋转，$-1$ 对应含有反射的变换。注意逆命题不成立：$\det A=\pm1$ 的矩阵未必正交，例如 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$。</p>
+<p><strong>例题</strong> 求解 $Ax=b$，其中</p>
+$$A=\frac13\begin{pmatrix}2&-2&1\\1&2&2\\2&1&-2\end{pmatrix},\qquad b=\begin{pmatrix}3\\3\\3\end{pmatrix}.$$
+<p><strong>第一步：验证正交性。</strong> 三列的长度平方均为 $9/9=1$，且两两内积为零，例如第一、二列：$(-4+2+2)/9=0$。</p>
+<p><strong>第二步：用转置代替求逆。</strong> 无需高斯消元：</p>
+$$x=A^Tb=\begin{pmatrix}5\\1\\1\end{pmatrix}.$$
+<p><strong>第三步：检验。</strong> $\|x\|^2=27=\|b\|^2$，与保长性一致。</p>
+<p><strong>解题应用：构造反射矩阵</strong> 问题：求一个正交矩阵 $H$，把 $v=(3,4)^T$ 变为第一坐标轴上的向量。这是 QR 分解中的关键步骤。</p>
+<p><strong>思路：</strong> 正交变换保长，所以目标只能是 $(\pm5,0)^T$，这里取 $w=(5,0)^T$。令反射的法向量为</p>
+$$u=\frac{v-w}{\|v-w\|}=\frac{1}{\sqrt5}\begin{pmatrix}-1\\2\end{pmatrix},$$
+<p>再构造 Householder 矩阵：</p>
+$$H=I-2uu^T=\frac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}.$$
+<p><strong>验证：</strong> $Hv=(5,0)^T$。又因 $H^T=H$ 且 $u^Tu=1$，有</p>
+$$H^TH=I-4uu^T+4u(u^Tu)u^T=I,$$
+<p>故 $H$ 正交，且 $\det H=-1$，确为反射。</p>
+<p><strong>练习</strong> 改取 $w=(-5,0)^T$，求相应的 $H$。在浮点运算中，当 $v_1>0$ 时，这一选择为何更稳定？（提示：考虑 $v_1$ 很接近 $\|v\|$ 时，相近数相减的后果。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

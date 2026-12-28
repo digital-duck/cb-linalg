@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformation Defined On Basis | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformation-defined-on-basis">Linear Transformation Defined On Basis</h2>
+<p>A linear transformation $T: V \to W$ is completely determined by what it does to a basis of $V$. You may choose those outputs freely, and linearity then fixes every other output.</p>
+<p><strong>Theorem.</strong> Let $\{v_1, \dots, v_n\}$ be a basis of $V$, and let $w_1, \dots, w_n$ be any vectors in $W$. There is exactly one linear transformation $T: V \to W$ with $T(v_i) = w_i$ for all $i$.</p>
+<p><strong>Proof.</strong> Every $v \in V$ can be written uniquely as $v = c_1v_1 + \cdots + c_nv_n$.</p>
+<li><em>Existence:</em> Define $T(v) = c_1w_1 + \cdots + c_nw_n$. This is well defined because the coordinates $c_i$ are unique. Adding vectors adds their coordinates, and scaling a vector scales its coordinates, so $T$ is linear. Also, $T(v_i) = w_i$.</li>
+<li><em>Uniqueness:</em> If $S$ is linear and $S(v_i) = w_i$, then $S(v) = \sum c_i S(v_i) = \sum c_i w_i = T(v)$. $\blacksquare$</li>
+<h3 id="worked-example">Worked example</h3>
+<p>Suppose $T: \mathbb{R}^2 \to \mathbb{R}^3$ is linear with</p>
+$$T(1,1) = (2,0,1), \qquad T(1,-1) = (0,4,-1).$$
+<p>Find a formula for $T(x,y)$.</p>
+<p><strong>Step 1: Find coordinates.</strong> Solving $(x,y) = c_1(1,1) + c_2(1,-1)$ gives $c_1 = \frac{x+y}{2}$ and $c_2 = \frac{x-y}{2}$.</p>
+<p><strong>Step 2: Apply linearity.</strong></p>
+$$T(x,y) = c_1(2,0,1) + c_2(0,4,-1) = (x+y,\; 2x-2y,\; y).$$
+<p><strong>Check:</strong> $T(1,1) = (2,0,1)$ and $T(1,-1) = (0,4,-1)$, as required.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Let $P_2$ be the polynomials of degree at most 2. A linear map $D: P_2 \to P_2$ satisfies $D(1)=0$, $D(x)=1$, and $D(x^2)=2x$. Find $D(4 - 3x + 5x^2)$ and the kernel of $D$.</p>
+<p><strong>Solution.</strong> The coordinates in the basis $\{1, x, x^2\}$ can be read directly from the polynomial:</p>
+$$D(a + bx + cx^2) = a(0) + b(1) + c(2x) = b + 2cx.$$
+<p>So $D(4-3x+5x^2) = -3 + 10x$. The output is zero exactly when $b = c = 0$, so $\ker D$ consists of the constants. You have reconstructed differentiation from just three values.</p>
+<p><strong>Watch the hypothesis.</strong> The inputs must form a basis:</p>
+<li><strong>Dependent inputs</strong> may contradict linearity. No linear $T$ satisfies $T(1,2) = (1,0)$ and $T(2,4) = (3,0)$, because linearity forces $T(2,4) = 2T(1,2) = (2,0)$.</li>
+<li><strong>Inputs that do not span</strong> leave $T$ undetermined. Knowing only $T(1,0)$ tells you nothing about $T(0,1)$.</li>
+<p><strong>Strategy:</strong> confirm that the inputs form a basis, find the coordinates of the target vector, then combine the known outputs using those same coordinates.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

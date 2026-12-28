@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalues Eigenvectors Representations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-linalg/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="eigenvalues-eigenvectors-representations">Eigenvalues Eigenvectors Representations</h2>
+<p><strong>Definition.</strong> Let $V$ be an $n$-dimensional vector space over a field $F$, and let $T: V \to V$ be linear. A nonzero $v \in V$ is an <strong>eigenvector</strong> of $T$ with <strong>eigenvalue</strong> $\lambda \in F$ if $T(v) = \lambda v$. No basis appears in this definition.</p>
+<p>To compute, choose an ordered basis $B$. The coordinate map $\rho_B: V \to F^n$ sends $v$ to its coordinate vector, and the representation $A = [T]_B$ satisfies $\rho_B(T(v)) = A\,\rho_B(v)$.</p>
+<p><strong>Theorem.</strong> $T(v) = \lambda v$ with $v \neq 0$ if and only if $A\rho_B(v) = \lambda \rho_B(v)$ with $\rho_B(v) \neq 0$.</p>
+<p><strong>Proof.</strong> Since $\rho_B$ is linear and one-to-one,</p>
+$$T(v) = \lambda v \iff \rho_B(T(v)) = \lambda\rho_B(v) \iff A\rho_B(v) = \lambda\rho_B(v),$$
+<p>and $v \neq 0 \iff \rho_B(v) \neq 0$. $\qquad\blacksquare$</p>
+<p>Thus every representation of $T$ has the same eigenvalues. The eigenvectors' coordinates change with $B$, but they describe the same vectors in $V$.</p>
+<p><strong>Worked example.</strong> On polynomials of degree at most 1, let $T(a+bx) = b + ax$. With $B = (1, x)$,</p>
+$$A = \begin{pmatrix}0&1\\1&0\end{pmatrix}, \qquad \det(A-\lambda I) = \lambda^2 - 1,$$
+<p>so $\lambda = \pm 1$. The eigenvectors of $A$ are nonzero multiples of $(1,1)^T$ and $(1,-1)^T$. Applying $\rho_B^{-1}$ gives the eigenvectors of $T$: multiples of $1+x$ and $1-x$.</p>
+<p>Now take $C = (1+x,\ 1-x)$. Since $T(1+x) = 1+x$ and $T(1-x) = -(1-x)$,</p>
+$$[T]_C = \begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+<p>The eigenvalues are unchanged, while the eigenvectors now have coordinates along $(1,0)^T$ and $(0,1)^T$.</p>
+<p><strong>Problem-solving application.</strong> Compute $T^{101}(3+x)$.</p>
+<p><em>Strategy:</em> use coordinates in an eigenvector basis, where applying $T$ only scales each component.</p>
+<li>Decompose: $3 + x = 2(1+x) + 1(1-x)$.</li>
+<li>Apply eigenvalues: $T^{101}(3+x) = 2(1)^{101}(1+x) + (-1)^{101}(1-x)$.</li>
+<li>Simplify: $2(1+x) - (1-x) = 1 + 3x$.</li>
+<p>In general, if $V$ has a basis of eigenvectors $v_i$ and $v = \sum c_i v_i$, then $T^k(v) = \sum c_i \lambda_i^k v_i$. Such a basis need not exist: $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has only one independent eigenvector. Also, over $\mathbb{R}$, a plane rotation by $90^\circ$ has none.</p>
+<pre class="mermaid">flowchart LR
+    v["Eigenvector v in V"] -->|"apply T"| Tv["λv in V"]
+    v -->|"coordinates in basis B"| x["Eigenvector x in Fⁿ"]
+    Tv -->|"coordinates in basis B"| Ax["λx in Fⁿ"]
+    x -->|"multiply by A"| Ax</pre>
+<p><em>Both routes from $v$ give the same coordinate vector, so eigenvectors of $T$ correspond to eigenvectors of $A$ with the same eigenvalue.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

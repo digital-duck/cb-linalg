@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injective Transformations And Linear Independence | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="injective-transformations-and-linear-independence">Injective Transformations And Linear Independence</h2>
+<p><strong>定义</strong>　设 $T:V\to W$ 为线性变换。若 $T(u)=T(v)$ 蕴含 $u=v$，则称 $T$ 是<strong>单射</strong>。由线性性可知，$T$ 是单射当且仅当 $\ker T=\{0\}$。</p>
+<p><strong>定理</strong>　设 $\{v_1,\dots,v_n\}$ 是 $V$ 的一组基，则下列命题等价：</p>
+<li>$T$ 是单射；</li>
+<li>$T$ 把 $V$ 中任意线性无关组映为线性无关组；</li>
+<li>$T(v_1),\dots,T(v_n)$ 线性无关。</li>
+<p><strong>证明</strong></p>
+<li>$(1\Rightarrow2)$：设 $u_1,\dots,u_k$ 线性无关，且 $\sum c_iT(u_i)=0$。由线性性，$T\left(\sum c_iu_i\right)=0$。因 $T$ 单射，$\sum c_iu_i=0$，故所有 $c_i=0$。</li>
+<li>$(2\Rightarrow3)$：基本身就是线性无关组。</li>
+<li>$(3\Rightarrow1)$：设 $T(x)=0$，并写成 $x=\sum a_iv_i$。则 $\sum a_iT(v_i)=0$，故所有 $a_i=0$，即 $x=0$。$\qquad\blacksquare$</li>
+<p>因此，判断单射性只需检验<strong>一组基</strong>的像。由此还可推出：若 $\dim V>\dim W$，则 $T$ 不可能是单射。</p>
+<p><strong>例题</strong>　定义 $T:P_2\to\mathbb{R}^3$ 为 $T(p)=(p(0),p(1),p(2))$。判断 $1+x,\ x+x^2,\ 1+x^2$ 的像是否线性无关。</p>
+<p>基 $1,x,x^2$ 的像为 $(1,1,1)$、$(0,1,2)$、$(0,1,4)$。以它们为列的行列式等于 $2\neq0$，所以 $T$ 是单射。</p>
+<p>再看原向量组：由</p>
+$$a(1+x)+b(x+x^2)+c(1+x^2)=0$$
+<p>得 $a+c=0,\ a+b=0,\ b+c=0$，解得 $a=b=c=0$。由定理，它们的像必线性无关，无需另行计算像向量。</p>
+<p><strong>解题应用</strong>　设 $T:\mathbb{R}^3\to\mathbb{R}^4$ 满足</p>
+$$T(e_1)=(1,0,1,0),\quad T(e_2)=(0,1,1,0),\quad T(e_3)=(1,1,k,0).$$
+<p>问：$k$ 取何值时 $T$ 是单射？</p>
+<p><strong>思路</strong>：检验基的像。令 $c_1T(e_1)+c_2T(e_2)+c_3T(e_3)=0$，得</p>
+$$c_1+c_3=0,\quad c_2+c_3=0,\quad c_1+c_2+kc_3=0.$$
+<p>代入消元得 $(k-2)c_3=0$。因此 $T$ 是单射当且仅当 $k\neq2$。</p>
+<p>当 $k=2$ 时，取 $c_3=-1$，可得 $T(e_1+e_2-e_3)=0$。于是线性无关组 $\{e_1+e_2-e_3\}$ 被映为线性相关组 $\{0\}$。</p>
+<p><strong>注意</strong>：非单射变换仍可能保持<em>某些</em>向量组的无关性。例如 $k=2$ 时，$T(e_1),T(e_2)$ 依然线性无关。定理要求的是保持<strong>所有</strong>无关组，或保持<strong>整组基</strong>的无关性；只检验基的一部分是不够的。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

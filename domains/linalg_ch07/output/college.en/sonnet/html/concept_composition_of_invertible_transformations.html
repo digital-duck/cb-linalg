@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composition Of Invertible Transformations | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="composition-of-invertible-transformations">Composition Of Invertible Transformations</h2>
+<p><strong>Definition.</strong> A linear transformation $T: V \to W$ is <strong>invertible</strong> if there is a map $T^{-1}: W \to V$ with $T^{-1}T = I_V$ and $TT^{-1} = I_W$. If $T: U \to V$ and $S: V \to W$ are invertible linear transformations, their composition $ST: U \to W$, meaning "apply $T$, then $S$," is also invertible.</p>
+<p><strong>Theorem.</strong> $(ST)^{-1} = T^{-1}S^{-1}$.</p>
+<p><strong>Proof.</strong> We check both orders, using associativity:</p>
+$$(T^{-1}S^{-1})(ST) = T^{-1}(S^{-1}S)T = T^{-1}I_V T = I_U$$
+$$(ST)(T^{-1}S^{-1}) = S(TT^{-1})S^{-1} = S I_V S^{-1} = I_W \qquad \blacksquare$$
+<p>The order reverses because you undo the most recent step first: if you put on socks and then shoes, you remove the shoes before the socks.</p>
+<p><strong>Worked example.</strong> In $\mathbb{R}^2$, let $T$ rotate by $90^\circ$ counterclockwise and then let $S$ stretch the $x$-coordinate by a factor of $2$:</p>
+$$T = \begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix},\quad S = \begin{pmatrix}2 & 0\\ 0 & 1\end{pmatrix},\quad ST = \begin{pmatrix}0 & -2\\ 1 & 0\end{pmatrix}$$
+<p>To invert, first un-stretch, then rotate clockwise:</p>
+$$T^{-1}S^{-1} = \begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}\begin{pmatrix}\tfrac12 & 0\\ 0 & 1\end{pmatrix} = \begin{pmatrix}0 & 1\\ -\tfrac12 & 0\end{pmatrix}$$
+<p>Multiplying this by $ST$ gives $I$. The other order, $S^{-1}T^{-1} = \begin{pmatrix}0 & \tfrac12\\ -1 & 0\end{pmatrix}$, is <strong>not</strong> the inverse.</p>
+<p><strong>Problem-solving application.</strong> A graphics program transforms each point by a shear $A = \begin{pmatrix}1 & 3\\ 0 & 1\end{pmatrix}$ and then a uniform scaling $B = 4I$. A point ends up at $\mathbf{y} = (20, 8)$. Where did it start?</p>
+<p>We have $\mathbf{y} = BA\mathbf{x}$, so $\mathbf{x} = A^{-1}B^{-1}\mathbf{y}$. Undo one step at a time, with no need to form $BA$:</p>
+<li>Undo the scaling: $B^{-1}\mathbf{y} = (5, 2)$.</li>
+<li>Undo the shear: $A^{-1} = \begin{pmatrix}1 & -3\\ 0 & 1\end{pmatrix}$, so $\mathbf{x} = (5 - 3\cdot 2,\; 2) = (-1, 2)$.</li>
+<p>Check: shearing $(-1,2)$ gives $(5,2)$, and scaling gives $(20,8)$.</p>
+<p>By induction, the rule extends to any chain of invertible maps:</p>
+$$(T_1T_2\cdots T_k)^{-1} = T_k^{-1}\cdots T_2^{-1}T_1^{-1}$$
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

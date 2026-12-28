@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invertible Matrix Representations | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="invertible-matrix-representations">Invertible Matrix Representations</h2>
+<p><strong>Definition.</strong> Let $T: V \to W$ be a linear transformation between finite-dimensional vector spaces, with ordered bases $\beta = \{v_1,\dots,v_n\}$ and $\gamma$, where $\dim V = \dim W = n$. The matrix $A = [T]_\beta^\gamma$ has as its $j$-th column the coordinate vector $[T(v_j)]_\gamma$, so that $[T(x)]_\gamma = A[x]_\beta$.</p>
+<p><strong>Theorem.</strong> $T$ is invertible if and only if $A$ is invertible, and then $[T^{-1}]_\gamma^\beta = A^{-1}$.</p>
+<p><strong>Proof.</strong> ($\Rightarrow$) Suppose $T^{-1}$ exists, and let $B = [T^{-1}]_\gamma^\beta$. Composition of maps corresponds to matrix multiplication, so</p>
+$$BA = [T^{-1}T]_\beta = I_n, \qquad AB = [TT^{-1}]_\gamma = I_n.$$
+<p>Hence $B = A^{-1}$.</p>
+<p>($\Leftarrow$) Suppose $A^{-1}$ exists. Define $S: W \to V$ as the linear map with $[S]_\gamma^\beta = A^{-1}$. Then $[ST]_\beta = A^{-1}A = I_n$ and $[TS]_\gamma = AA^{-1} = I_n$, so $S = T^{-1}$. $\blacksquare$</p>
+<p>Invertibility does not depend on which bases you choose, although the entries of $A$ do.</p>
+<p><strong>Worked example.</strong> Let $T: P_1 \to \mathbb{R}^2$ be $T(p) = (p(0), p(1))$, with $\beta = \{1, x\}$ and $\gamma$ the standard basis. Since $T(1) = (1,1)$ and $T(x) = (0,1)$,</p>
+$$A = \begin{pmatrix}1 & 0\\ 1 & 1\end{pmatrix}, \qquad \det A = 1 \neq 0, \qquad A^{-1} = \begin{pmatrix}1 & 0\\ -1 & 1\end{pmatrix}.$$
+<p>So $T$ is invertible. Applying $A^{-1}$ to $(a,b)$ gives coordinates $(a,\, b-a)$, so</p>
+$$T^{-1}(a,b) = a + (b-a)x.$$
+<p><strong>Problem-solving application.</strong> <em>Find a polynomial $p \in P_1$ satisfying $p(0)=3$ and $p(1)=7$.</em></p>
+<p>This asks for $T^{-1}(3,7)$. The formula gives $p(x) = 3 + 4x$. Check: $p(0)=3$ and $p(1)=7$. Invertibility also guarantees that this solution is the <em>only</em> one.</p>
+<p>The strategy generalizes:</p>
+<li>Choose convenient bases.</li>
+<li>Build $A$ column by column.</li>
+<li>Test invertibility by row reduction or a determinant.</li>
+<li>Solve $A[x]_\beta = [w]_\gamma$.</li>
+<li>Translate the coordinates back into a vector in $V$.</li>
+<p><strong>Try it.</strong> Is the derivative $D: P_2 \to P_2$ invertible? With $\beta = \{1,x,x^2\}$,</p>
+$$[D]_\beta = \begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}.$$
+<p>The zero column shows that the matrix is singular, so $D$ is not invertible. Concretely, all constants map to $0$, so the original constant cannot be recovered.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

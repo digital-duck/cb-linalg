@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dependency In Linearly Dependent Sets | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dependency-in-linearly-dependent-sets">Dependency In Linearly Dependent Sets</h2>
+<p>A set $\{v_1,\dots,v_n\}$ is linearly dependent if there is a <strong>dependency relation</strong></p>
+$$c_1v_1 + c_2v_2 + \cdots + c_nv_n = 0$$
+<p>with at least one $c_i \neq 0$. The coefficients show <em>which</em> vectors take part in the redundancy.</p>
+<p><strong>Theorem.</strong> In such a relation, $v_j$ can be solved for in terms of the other vectors exactly when $c_j \neq 0$.</p>
+<p><strong>Proof.</strong> If $c_j \neq 0$, then $v_j = -\sum_{i\neq j} (c_i/c_j)\,v_i$. A zero coefficient does not allow this division, so this relation cannot be solved for $v_j$. (Another relation might still involve $v_j$.) $\square$</p>
+<p>So dependence guarantees that <em>at least one</em> vector is a combination of the others, not that <em>every</em> vector is. Removing a vector that is such a combination leaves the span unchanged.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Let $v_1=(1,0,1)$, $v_2=(0,1,1)$, $v_3=(2,3,5)$, and $v_4=(1,1,0)$.</p>
+<p>Since $v_3 = 2v_1+3v_2$, we have</p>
+$$2v_1 + 3v_2 - v_3 + 0v_4 = 0.$$
+<p>The set is dependent, and each of $v_1, v_2, v_3$ can be written using the others. However, $v_4$ cannot: every combination of $v_1,v_2,v_3$ has the form $(a,b,a+b)$, and $(1,1,0)$ does not.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Find an independent subset with the same span as $u_1=(1,2,1)$, $u_2=(2,4,2)$, $u_3=(0,1,3)$, $u_4=(1,3,4)$.</p>
+<p><strong>Step 1: Solve $Ac=0$</strong>, where the columns of $A$ are the $u_i$:</p>
+$$A=\begin{pmatrix}1&2&0&1\\2&4&1&3\\1&2&3&4\end{pmatrix}\;\longrightarrow\;\begin{pmatrix}1&2&0&1\\0&0&1&1\\0&0&0&0\end{pmatrix}$$
+<p><strong>Step 2: Read the relations.</strong> The free variables are $c_2$ and $c_4$. Setting one to $1$ and the other to $0$ gives</p>
+$$-2u_1+u_2=0, \qquad -u_1-u_3+u_4=0.$$
+<p><strong>Step 3: Remove redundancy.</strong> The first relation shows that $u_2=2u_1$, and the second that $u_4=u_1+u_3$. Discard $u_2$ and $u_4$.</p>
+<p><strong>Step 4: Check.</strong> The pivot columns correspond to $u_1$ and $u_3$, which are not multiples of each other. Therefore $\{u_1,u_3\}$ is independent and spans the same plane as the original four vectors.</p>
+<p><strong>Strategy.</strong> Row reduce, express each free-column vector using the pivot-column vectors, and keep the original pivot-column vectors (not the columns of the reduced matrix). The number of free variables, here $2$, tells you how many vectors must be discarded.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

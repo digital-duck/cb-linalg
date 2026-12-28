@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upper Triangular Matrix Representation | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="upper-triangular-matrix-representation">Upper Triangular Matrix Representation</h2>
+<p><strong>定义</strong>　设 $\mathcal{B}=(v_1,\dots,v_n)$ 是 $V$ 的一组基。若 $[T]_{\mathcal B}=(a_{ij})$ 在 $i>j$ 时都有 $a_{ij}=0$，则称它是上三角矩阵。等价地，对每个 $k$：</p>
+$$Tv_k\in\operatorname{span}(v_1,\dots,v_k)$$
+<p><strong>定理</strong>　设 $V$ 是<strong>复数域</strong>上的有限维向量空间，$T:V\to V$ 是线性算子，则存在一组基使 $[T]_{\mathcal B}$ 为上三角矩阵，且对角元恰为 $T$ 的特征值（按代数重数计）。</p>
+<p>数域条件不可省略：$\mathbb{R}^2$ 上旋转 $90^\circ$ 的变换没有实特征向量，因此无法在实数域上三角化。一般地，当且仅当特征多项式在所给数域上完全分解时，上述基存在。</p>
+<p><strong>证明</strong>　对 $n=\dim V$ 归纳，$n=1$ 时显然。当 $n>1$ 时，由代数基本定理，$T$ 有特征向量 $v_1$。令 $U=\operatorname{span}(v_1)$，则 $T$ 在商空间 $V/U$ 上诱导出算子 $\bar T(v+U)=Tv+U$。由归纳假设，$V/U$ 有基 $(v_2+U,\dots,v_n+U)$ 使 $\bar T$ 上三角化。于是 $(v_1,\dots,v_n)$ 是 $V$ 的基，且 $Tv_k\in\operatorname{span}(v_1,\dots,v_k)$。最后，由 $\det(\lambda I-[T]_{\mathcal B})=\prod_i(\lambda-a_{ii})$ 知对角元就是特征值。$\qquad\blacksquare$</p>
+<p><strong>例题</strong>　将 $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$ 上三角化。</p>
+<li>特征多项式为 $(\lambda-2)^2$，故特征值 $2$ 的代数重数为 2。</li>
+<li>解 $(A-2I)v=0$，只得到一个无关特征向量 $v_1=(1,-1)^T$，所以 $A$ <strong>不可对角化</strong>。</li>
+<li>补充 $v_2=(1,0)^T$ 构成基。计算得 $Av_2=(3,-1)^T=v_1+2v_2$。</li>
+<li>令 $P=[v_1\ v_2]$，则</li>
+$$P^{-1}AP=\begin{pmatrix}2&1\\0&2\end{pmatrix}=B$$
+<p><strong>解题应用</strong></p>
+<p><strong>问题一：求 $A^{10}$。</strong> 写成 $B=2I+N$，其中 $N^2=0$。由于 $2I$ 与 $N$ 可交换，二项式展开只剩两项：</p>
+$$B^{10}=2^{10}I+10\cdot 2^9N$$
+<p>换回原基，$PNP^{-1}=A-2I$，因此</p>
+$$A^{10}=1024I+5120(A-2I)=\begin{pmatrix}6144&5120\\-5120&-4096\end{pmatrix}$$
+<p><strong>问题二：求 $\det(A^2+I)$。</strong> 上三角矩阵的多项式仍是上三角矩阵，对角元为 $p(a_{ii})$。这里两个对角元都是 $2^2+1=5$，故 $\det(A^2+I)=25$，无需计算 $A^2$。</p>
+<p><strong>自测</strong>　若 $3\times3$ 矩阵 $C$ 的特征值为 $1,1,3$，求 $\operatorname{tr}(C^4)$。（答案：$83$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

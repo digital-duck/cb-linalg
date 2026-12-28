@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Possible Solution Sets | Linalg Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="possible-solution-sets">Possible Solution Sets</h2>
+<p><strong>Definition.</strong> Consider a system of $m$ linear equations in $n$ variables over the real numbers, with augmented matrix $[A \mid \mathbf{b}]$. Row-reduce it to echelon form and let $r$ be the number of pivot columns in the coefficient part $A$. The solution set is then exactly one of three types:</p>
+<p>| Condition | Solution set | |---|---| | A row $[0 \cdots 0 \mid c]$ with $c \neq 0$ appears | Empty (inconsistent) | | Consistent and $r = n$ | Exactly one solution | | Consistent and $r < n$ | Infinitely many solutions, with $n - r$ free variables |</p>
+<p><strong>Why no other count is possible.</strong> Suppose $\mathbf{x}_1 \neq \mathbf{x}_2$ both solve $A\mathbf{x} = \mathbf{b}$. For any real $t$,</p>
+$$A\big(\mathbf{x}_1 + t(\mathbf{x}_2 - \mathbf{x}_1)\big) = \mathbf{b} + t(\mathbf{b} - \mathbf{b}) = \mathbf{b}.$$
+<p>So two solutions force an entire line of solutions. A linear system can never have exactly two.</p>
+<p><strong>Worked example.</strong> Solve</p>
+$$\begin{aligned} x + 2y - z &= 3 \\ 2x + 4y + z &= 9 \\ 3x + 6y &= 12 \end{aligned}$$
+<p>Apply $R_2 - 2R_1$ and $R_3 - 3R_1$, then $R_3 - R_2$:</p>
+$$\left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & 3 \\ 0 & 0 & 0 & 0 \end{array}\right]$$
+<p>There is no contradictory row. The pivots are in columns 1 and 3, so $r = 2 < n = 3$, and $y = t$ is free. The second row gives $z = 1$, and the first gives $x = 4 - 2t$:</p>
+$$(x, y, z) = (4, 0, 1) + t(-2, 1, 0), \quad t \in \mathbb{R}.$$
+<p>Geometrically, the solutions form a line in three-dimensional space.</p>
+<p><strong>Problem-solving application.</strong> <em>For which values of $h$ and $k$ does the following system have zero, one, or infinitely many solutions?</em></p>
+$$x + 3y = 2, \qquad 4x + hy = k$$
+<p>Eliminating with $R_2 - 4R_1$ gives the row $[\,0 \;\; h - 12 \mid k - 8\,]$. Now split into cases:</p>
+<li><strong>$h \neq 12$:</strong> There are two pivots, so $r = n = 2$ and the solution is unique for every $k$.</li>
+<li><strong>$h = 12,\ k \neq 8$:</strong> The row reads $0 = k - 8 \neq 0$, so there is no solution.</li>
+<li><strong>$h = 12,\ k = 8$:</strong> The row is all zeros, so $r = 1 < 2$ and there are infinitely many solutions.</li>
+<p><strong>Strategy.</strong> Check consistency <em>first</em>, then count pivots. Comparing $r$ with $n$ alone is not enough: when $h = 12$, we have $r < n$ whether the system has no solutions or infinitely many. Similarly, having more variables than equations rules out a unique solution but does not guarantee that any solution exists.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch1: Systems of Linear Equations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

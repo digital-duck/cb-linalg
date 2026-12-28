@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Of Linear Transformation | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-of-linear-transformation">Range Of Linear Transformation</h2>
+<p><strong>定义.</strong> 设 $T:V\to W$ 为线性变换,其<strong>值域</strong>(range,又称像)是所有输出构成的集合:</p>
+$$\operatorname{Range}(T)=\{T(\mathbf v):\mathbf v\in V\}\subseteq W$$
+<p>判断 $\mathbf b$ 是否在值域中,等价于判断方程 $T(\mathbf v)=\mathbf b$ 是否有解。</p>
+<p><strong>定理.</strong> $\operatorname{Range}(T)$ 是 $W$ 的子空间。</p>
+<p><strong>证明.</strong> 首先,$T(\mathbf 0)=\mathbf 0$,故值域非空。任取值域中的 $T(\mathbf u)$、$T(\mathbf v)$ 与标量 $c$,由线性性得</p>
+$$cT(\mathbf u)+T(\mathbf v)=T(c\mathbf u+\mathbf v)$$
+<p>右端仍是某个输入的输出,因此值域对线性组合封闭。$\blacksquare$</p>
+<p><strong>与矩阵的联系.</strong> 若 $T(\mathbf x)=A\mathbf x$,且 $A$ 的各列为 $\mathbf a_1,\dots,\mathbf a_n$,则 $A\mathbf x=x_1\mathbf a_1+\cdots+x_n\mathbf a_n$。所以<strong>值域就是 $A$ 的列空间</strong>,其维数称为秩。秩–零化度定理指出,当 $V$ 为有限维时:</p>
+$$\dim V=\operatorname{rank}(T)+\operatorname{nullity}(T)$$
+<p>其中零化度是核 $\{\mathbf v:T(\mathbf v)=\mathbf 0\}$ 的维数。</p>
+<h3 id="例题">例题</h3>
+<p>求 $T(\mathbf x)=A\mathbf x$ 的值域,其中</p>
+$$A=\begin{bmatrix}1&2&1\\2&4&0\\3&6&1\end{bmatrix}$$
+<p><strong>解.</strong> 记各列为 $\mathbf a_1,\mathbf a_2,\mathbf a_3$。注意 $\mathbf a_2=2\mathbf a_1$,它不提供新方向;而 $\mathbf a_1$ 与 $\mathbf a_3$ 线性无关。因此</p>
+$$\operatorname{Range}(T)=\operatorname{span}\{(1,2,3)^T,\ (1,0,1)^T\}$$
+<p>秩为 $2$,值域是 $\mathbb R^3$ 中过原点的平面。取两个基向量的叉积得到法向量(可化简为 $(1,1,-1)$),于是平面方程为</p>
+$$y_1+y_2-y_3=0$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题.</strong> $k$ 取何值时,$\mathbf b=(2,k,5)^T$ 是 $T$ 的一个输出?此时哪些输入能产生它?</p>
+<p><strong>第一步:检验是否在值域中。</strong> 代入平面方程:$2+k-5=0$,故 $k=3$。</p>
+<p><strong>第二步:求输入。</strong> 解 $A\mathbf x=(2,3,5)^T$,得 $x_3=\tfrac12$,$x_1+2x_2=\tfrac32$。令 $x_2=t$:</p>
+$$\mathbf x=\left(\tfrac32,\,0,\,\tfrac12\right)^T+t\,(-2,1,0)^T,\quad t\in\mathbb R$$
+<p><strong>第三步:解读结果。</strong> 解中的自由方向 $(-2,1,0)^T$ 张成核,零化度为 $1$,符合 $3=2+1$。又因秩 $2<3$,$T$ <strong>不是满射</strong>:当 $k\neq 3$ 时,没有任何输入能得到 $\mathbf b$。</p>
+<p><strong>练习.</strong> 若将 $A$ 的右下角元素由 $1$ 改为 $2$,值域会怎样变化?(提示:检查 $\det$ 虽然可行,但直接比较各列更能看出结构。)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

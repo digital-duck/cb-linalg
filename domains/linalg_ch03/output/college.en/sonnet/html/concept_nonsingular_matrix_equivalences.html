@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonsingular Matrix Equivalences | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nonsingular-matrix-equivalences">Nonsingular Matrix Equivalences</h2>
+<p><strong>Definition.</strong> An $n \times n$ matrix $A$ is <strong>nonsingular</strong> if $A\mathbf{x}=\mathbf{0}$ has only the solution $\mathbf{x}=\mathbf{0}$.</p>
+<p><strong>Theorem.</strong> For a square matrix $A$, the following are equivalent (all true or all false):</p>
+<li>$A$ is nonsingular.</li>
+<li>The columns of $A$ are linearly independent.</li>
+<li>$A$ row-reduces to $I_n$.</li>
+<li>$A$ is invertible.</li>
+<li>$A\mathbf{x}=\mathbf{b}$ has a unique solution for every $\mathbf{b}\in\mathbb{R}^n$.</li>
+<li>The columns of $A$ span $\mathbb{R}^n$.</li>
+<p><strong>Proof.</strong> Statements 1 and 2 say the same thing, since $A\mathbf{x}$ is a linear combination of the columns with weights $x_i$. We close the loop:</p>
+<li>$(1\Rightarrow3)$ No nonzero solutions means no free variables, so there are $n$ pivots and the reduced form is $I_n$.</li>
+<li>$(3\Rightarrow4)$ Each row operation is multiplication by an invertible matrix $E_i$. Thus $E_k\cdots E_1A=I_n$, so $A=E_1^{-1}\cdots E_k^{-1}$ is invertible.</li>
+<li>$(4\Rightarrow5)$ The unique solution is $\mathbf{x}=A^{-1}\mathbf{b}$.</li>
+<li>$(5\Rightarrow6)$ Every $\mathbf{b}$ is a combination of the columns.</li>
+<li>$(6\Rightarrow1)$ Consistency for every $\mathbf{b}$ requires a pivot in each of the $n$ rows. That gives a pivot in each of the $n$ columns, so there are no free variables. $\blacksquare$</li>
+<p><strong>Worked example.</strong> Test</p>
+$$A=\begin{bmatrix}1&2&1\\0&1&1\\2&3&1\end{bmatrix}.$$
+<p>The operation $R_3-2R_1$ gives $(0,-1,-1)$, and adding $R_2$ produces a zero row. So $A$ is singular (not nonsingular), and <em>every</em> statement above fails. Back-substitution gives the solution $\mathbf{x}=(1,-1,1)$ to $A\mathbf{x}=\mathbf{0}$. Thus $\mathbf{c}_1-\mathbf{c}_2+\mathbf{c}_3=\mathbf{0}$, where $\mathbf{c}_i$ are the columns. Also, $A$ has no inverse, and some choices of $\mathbf{b}$ have no solution.</p>
+<p><strong>Problem-solving application.</strong> <em>For which $k$ does $B\mathbf{x}=\mathbf{b}$ have a unique solution for every $\mathbf{b}$?</em></p>
+$$B=\begin{bmatrix}1&1&0\\0&1&1\\k&0&1\end{bmatrix}$$
+<p>Choose the easiest equivalent test: count pivots. The operation $R_3-kR_1+kR_2$ turns the last row into $(0,0,1+k)$. So the answer is $k\neq-1$.</p>
+<p>When $k=-1$, the same operation shows that solutions exist only if $b_1-b_2+b_3=0$, and then there are infinitely many.</p>
+<p><strong>Strategy.</strong> To prove a matrix is nonsingular, pick whichever condition is easiest to check. For example, suppose $A$ and $B$ are square and $AB$ is nonsingular. To show $B$ is nonsingular, start with $B\mathbf{x}=\mathbf{0}$. Then $AB\mathbf{x}=\mathbf{0}$, which forces $\mathbf{x}=\mathbf{0}$. No inverses or row operations are needed.</p>
+<p><strong>Caution:</strong> the theorem applies only to square matrices. A $3\times2$ matrix can have independent columns without spanning $\mathbb{R}^3$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

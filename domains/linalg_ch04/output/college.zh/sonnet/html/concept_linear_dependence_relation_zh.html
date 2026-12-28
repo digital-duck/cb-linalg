@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Dependence Relation | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-dependence-relation">Linear Dependence Relation</h2>
+<p><strong>线性相关关系（linear dependence relation）</strong>是指令一组向量 $\mathbf{v}_1,\dots,\mathbf{v}_p$ 的线性组合等于零向量的方程：</p>
+$$c_1\mathbf{v}_1+c_2\mathbf{v}_2+\cdots+c_p\mathbf{v}_p=\mathbf{0}$$
+<p>若所有系数均为零，称为<strong>平凡关系</strong>，它对任何向量组都成立。若至少有一个 $c_i\neq 0$，称为<strong>非平凡关系</strong>。向量组<strong>线性相关</strong>当且仅当存在非平凡关系；若只有平凡关系，则称<strong>线性无关</strong>。</p>
+<p><strong>定理</strong>：当 $p\ge 2$ 时，向量组线性相关，当且仅当其中某个向量是其余向量的线性组合。</p>
+<p><strong>证明</strong>：若某个 $c_i\neq 0$，两边除以 $c_i$ 并移项，得 $\mathbf{v}_i=-\sum_{j\neq i}\frac{c_j}{c_i}\mathbf{v}_j$。反之，若 $\mathbf{v}_i=\sum_{j\neq i}d_j\mathbf{v}_j$，则 $\sum_{j\neq i}d_j\mathbf{v}_j-\mathbf{v}_i=\mathbf{0}$，其中 $\mathbf{v}_i$ 的系数为 $-1\neq 0$。$\qquad\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>求 $\mathbf{v}_1=(1,2,3)$，$\mathbf{v}_2=(4,5,6)$，$\mathbf{v}_3=(2,1,0)$ 的一个非平凡关系。</p>
+<p>将向量作为矩阵的列，对齐次方程组做行化简：</p>
+$$\begin{bmatrix}1&4&2\\2&5&1\\3&6&0\end{bmatrix}\sim\begin{bmatrix}1&0&-2\\0&1&1\\0&0&0\end{bmatrix}$$
+<p>因此 $c_1=2c_3$，$c_2=-c_3$，$c_3$ 是自由变量。取 $c_3=1$，得</p>
+$$2\mathbf{v}_1-\mathbf{v}_2+\mathbf{v}_3=\mathbf{0}$$
+<p>代回验算：$(2-4+2,\;4-5+1,\;6-6+0)=(0,0,0)$。</p>
+<p>由此可知 $\mathbf{v}_3=-2\mathbf{v}_1+\mathbf{v}_2$ 是冗余的，删去它不改变张成空间：$\text{Span}\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}=\text{Span}\{\mathbf{v}_1,\mathbf{v}_2\}$。又因 $\mathbf{v}_1,\mathbf{v}_2$ 不成倍数，它们构成该空间的一组基。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：$k$ 取何值时，$\mathbf{u}_1=(1,1,0)$，$\mathbf{u}_2=(0,1,1)$，$\mathbf{u}_3=(1,0,k)$ 线性相关？</p>
+<p><strong>思路</strong>：设 $a\mathbf{u}_1+b\mathbf{u}_2+c\mathbf{u}_3=\mathbf{0}$，寻找使它有非零解的 $k$。逐分量写出：</p>
+$$a+c=0,\quad a+b=0,\quad b+kc=0$$
+<p>由前两式得 $a=-c$，$b=c$。代入第三式得 $(1+k)c=0$。</p>
+<li>若 $k\neq -1$，则 $c=0$，从而 $a=b=0$，向量组线性无关。</li>
+<li>若 $k=-1$，则 $c$ 可任取。令 $c=1$，得关系 $-\mathbf{u}_1+\mathbf{u}_2+\mathbf{u}_3=\mathbf{0}$，向量组线性相关。</li>
+<p><strong>要点</strong>：判断相关性就是解齐次方程组。存在自由变量，就存在非平凡关系，而任意一组非零解都明确给出了向量之间的依赖方式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

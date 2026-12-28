@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normal Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="normal-matrix">Normal Matrix</h2>
+<p><strong>定义.</strong> 设 $A\in\mathbb{C}^{n\times n}$，$A^*=\overline{A}^{\,T}$ 为其共轭转置（伴随）。若</p>
+$$A^*A=AA^*,$$
+<p>则称 $A$ 为<strong>正规矩阵</strong>。Hermite 矩阵（$A^<em>=A$）、反 Hermite 矩阵（$A^</em>=-A$）和酉矩阵（$A^*A=I$）都是正规矩阵，但正规矩阵不限于这三类。</p>
+<p><strong>谱定理.</strong> $A$ 正规，当且仅当它可酉对角化：$A=U\Lambda U^*$，其中 $U$ 为酉矩阵，$\Lambda$ 为对角矩阵。</p>
+<p><strong>证明.</strong> （⇐）对角矩阵彼此可交换，故 $A^<em>A=U\bar\Lambda\Lambda U^</em>=U\Lambda\bar\Lambda U^<em>=AA^</em>$。</p>
+<p>（⇒）由 Schur 分解，任意方阵都可写成 $A=UTU^<em>$，$T$ 为上三角矩阵。$A$ 正规意味着 $T^</em>T=TT^*$。比较两边的 $(1,1)$ 元：</p>
+$$|t_{11}|^2=\sum_{j=1}^{n}|t_{1j}|^2,$$
+<p>故第一行的非对角元全为零。对其余各行依次归纳，可知 $T$ 是对角矩阵。$\qquad\blacksquare$</p>
+<p><strong>例题.</strong> 设 $A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}$。</p>
+<p>直接计算得 $A^<em>A=AA^</em>=2I$，故 $A$ 正规。注意它既非 Hermite，也非酉矩阵。</p>
+<p>由 $(1-\lambda)^2+1=0$ 得 $\lambda=1\pm i$。对应的单位特征向量为</p>
+$$u_1=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix},\quad u_2=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}.$$
+<p>二者内积 $u_1^<em>u_2=0$，故 $U=[u_1\ u_2]$ 为酉矩阵，且 $A=U\,\mathrm{diag}(1+i,\,1-i)\,U^</em>$。</p>
+<p><strong>解题应用.</strong></p>
+<p><strong>问题一：计算 $A^8$。</strong> 利用对角化，$A^8=U\Lambda^8U^*$。由于 $(1\pm i)^2=\pm 2i$，有 $(1\pm i)^8=16$，所以 $A^8=16I$。</p>
+<p><strong>问题二：$B=\begin{pmatrix}2&k\\3&2\end{pmatrix}$（$k$ 为复数）何时正规？</strong> 比较 $B^<em>B$ 与 $BB^</em>$：</p>
+<li>$(1,1)$ 元：$4+9=4+|k|^2$，故 $|k|=3$。</li>
+<li>$(1,2)$ 元：$2k+6=6+2k$ 的左端来自 $B^<em>B$，即 $2k+6$；右端来自 $BB^</em>$，即 $6+2k$，恒成立。</li>
+<p>因此 $B$ 正规当且仅当 $|k|=3$。当 $k=3$ 时 $B$ 是 Hermite 矩阵；当 $k=-3$ 时 $B$ 不是 Hermite 矩阵，但仍然正规。</p>
+<p><strong>解题要点：</strong> 判定正规性时，直接比较 $A^<em>A$ 与 $AA^</em>$；一旦确认正规，就可以用标准正交特征基来简化矩阵幂和矩阵函数的计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

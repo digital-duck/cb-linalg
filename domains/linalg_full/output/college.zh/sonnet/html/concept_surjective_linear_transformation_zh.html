@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surjective Linear Transformation | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="surjective-linear-transformation">Surjective Linear Transformation</h2>
+<h3 id="定义">定义</h3>
+<p>设 $T:V\to W$ 是线性变换。若对每个 $\mathbf{w}\in W$，都存在 $\mathbf{v}\in V$ 使 $T(\mathbf{v})=\mathbf{w}$，则称 $T$ 是<strong>满射</strong>的（映上的）。等价地，像空间 $\operatorname{Im}T=W$。换言之，方程 $T(\mathbf{v})=\mathbf{w}$ 对任何右端项都<strong>有解</strong>（解不必唯一）。</p>
+<h3 id="判定定理">判定定理</h3>
+<p>设 $\dim W=m$ 有限，则 $T$ 是满射当且仅当 $\operatorname{rank}T=m$。</p>
+<p><strong>证明：</strong> $\operatorname{Im}T$ 是 $W$ 的子空间，而有限维空间中，子空间等于全空间当且仅当两者维数相同。故 $\operatorname{Im}T=W \iff \dim(\operatorname{Im}T)=m$。$\qquad\blacksquare$</p>
+<p>若 $T(\mathbf{x})=A\mathbf{x}$，其中 $A$ 为 $m\times n$ 矩阵，则满射意味着 $A$ 的<strong>每一行都有主元</strong>。</p>
+<p><strong>推论：</strong> 当 $V$ 有限维时，由秩－零化度定理</p>
+$$\dim V=\operatorname{rank}T+\dim\ker T,$$
+<p>满射要求 $\dim V\ge\dim W$。因此，从 $\mathbb{R}^2$ 到 $\mathbb{R}^3$ 的线性变换不可能是满射。</p>
+<h3 id="例题">例题</h3>
+<p>判断 $T(\mathbf{x})=A\mathbf{x}$ 是否为满射，其中</p>
+$$A=\begin{pmatrix}1&2&0\\0&1&1\end{pmatrix}.$$
+<p><strong>解：</strong> $A$ 已是阶梯形，两行都有主元，$\operatorname{rank}A=2$，所以 $T:\mathbb{R}^3\to\mathbb{R}^2$ 是满射。</p>
+<p>也可直接构造原像：对任意 $(a,b)$，取 $x_3=0$，$x_2=b$，$x_1=a-2b$ 即可。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（含参数）：</strong> $k$ 取何值时，$A=\begin{pmatrix}1&2&3\\2&4&k\end{pmatrix}$ 对应的变换是满射？</p>
+<p>作行变换 $R_2-2R_1$，第二行变为 $(0,\,0,\,k-6)$。因此当且仅当 $k\ne 6$ 时有两个主元，变换为满射。当 $k=6$ 时，像空间仅为 $\operatorname{span}\{(1,2)^T\}$，例如 $(0,1)^T$ 就没有原像。</p>
+<p><strong>问题二（抽象空间）：</strong> 求导变换 $D:P_3\to P_2$ 是否为满射？（$P_n$ 表示次数不超过 $n$ 的多项式空间。）</p>
+<p>任取 $q(x)=a+bx+cx^2$，令</p>
+$$p(x)=ax+\frac{b}{2}x^2+\frac{c}{3}x^3\in P_3,$$
+<p>则 $D(p)=q$，故 $D$ 是满射。但 $D$ 不是单射，因为所有常数多项式都被映为 $0$。</p>
+<p><strong>解题策略：</strong> 先比较维数，若 $\dim V<\dim W$，立即否定；否则计算秩，或对任意目标元素直接构造原像。要否定满射，只需找出<strong>一个</strong>没有原像的元素。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

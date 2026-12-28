@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composition Of Surjective Transformations | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="composition-of-surjective-transformations">Composition Of Surjective Transformations</h2>
+<p><strong>定义。</strong> 设 $V, W, U$ 为向量空间。线性变换 $T: V\to W$ 称为<strong>满射</strong>，是指对每个 $\mathbf{w}\in W$，都存在 $\mathbf{v}\in V$ 使 $T(\mathbf{v})=\mathbf{w}$，即 $\operatorname{Im}T=W$。复合变换 $S\circ T: V\to U$ 定义为 $(S\circ T)(\mathbf{v})=S(T(\mathbf{v}))$。</p>
+<p><strong>定理。</strong> 若 $T: V\to W$ 与 $S: W\to U$ 都是满射线性变换，则 $S\circ T$ 也是满射线性变换。</p>
+<p><strong>证明。</strong> 线性变换的复合仍是线性的。任取 $\mathbf{u}\in U$。由 $S$ 满射，存在 $\mathbf{w}\in W$ 使 $S(\mathbf{w})=\mathbf{u}$；再由 $T$ 满射，存在 $\mathbf{v}\in V$ 使 $T(\mathbf{v})=\mathbf{w}$。于是 $(S\circ T)(\mathbf{v})=S(\mathbf{w})=\mathbf{u}$。$\qquad\blacksquare$</p>
+<p>证明的思路是<strong>逆向追踪</strong>：从目标 $\mathbf{u}$ 出发，先找 $S$ 的原像，再找 $T$ 的原像。</p>
+<h3 id="例题">例题</h3>
+<p>设 $T:\mathbb{R}^3\to\mathbb{R}^2$，$T(x,y,z)=(x+y,\;y+z)$；$S:\mathbb{R}^2\to\mathbb{R}$，$S(a,b)=a-b$。求 $(S\circ T)(\mathbf{v})=5$ 的一个解。</p>
+<p><strong>第一步：</strong> 解 $S(a,b)=5$，可取 $(a,b)=(5,0)$。</p>
+<p><strong>第二步：</strong> 解 $T(x,y,z)=(5,0)$，即 $x+y=5,\ y+z=0$。可取 $(x,y,z)=(5,0,0)$。</p>
+<p><strong>验证：</strong> $(S\circ T)(x,y,z)=x-z$，代入得 $5$。将 $5$ 换成任意实数 $c$，同样的步骤给出原像 $(c,0,0)$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $k$ 取何值时，矩阵乘积 $BA$ 所表示的变换 $\mathbb{R}^3\to\mathbb{R}^2$ 是满射？</p>
+$$A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix},\qquad B=\begin{pmatrix}1&2\\2&k\end{pmatrix}$$
+<p><strong>分析：</strong> 矩阵变换是满射，当且仅当其秩等于陪域的维数。$\operatorname{rank}A=2$，故 $A$ 满射。</p>
+<li>若 $k\neq 4$，则 $\det B=k-4\neq 0$，$B$ 满射。由定理知 $BA$ 满射，无需计算乘积。</li>
+<li>若 $k=4$，则 $\operatorname{rank}B=1$。由于 $\operatorname{Im}(BA)\subseteq\operatorname{Im}B$，$BA$ 不是满射。</li>
+<p>因此答案是 $k\neq 4$。</p>
+<p><strong>注意逆命题不成立。</strong> 若 $S\circ T$ 满射，可推出 $S$ 满射，但<strong>不能</strong>推出 $T$ 满射。例如 $T(x)=(x,0)$，$S(a,b)=a$，则 $(S\circ T)(x)=x$ 是满射，而 $T:\mathbb{R}\to\mathbb{R}^2$ 不是。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformation Composition | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformation-composition-线性变换的复合">Linear Transformation Composition（线性变换的复合）</h2>
+<p><strong>定义</strong>　设 $T:U\to V$ 与 $S:V\to W$ 都是线性变换。<strong>复合变换</strong> $S\circ T:U\to W$ 定义为</p>
+$$(S\circ T)(\mathbf{x})=S(T(\mathbf{x}))$$
+<p>即先施加 $T$，再施加 $S$（从右向左读）。$T$ 的输出空间必须是 $S$ 的输入空间。</p>
+<p><strong>定理</strong>　$S\circ T$ 仍是线性变换。若 $T(\mathbf{x})=A\mathbf{x}$，$S(\mathbf{y})=B\mathbf{y}$，则 $S\circ T$ 的标准矩阵为 $BA$。</p>
+<p><strong>证明</strong>　对任意向量 $\mathbf{u},\mathbf{v}$ 和标量 $c,d$，先用 $T$ 的线性，再用 $S$ 的线性：</p>
+$$S(T(c\mathbf{u}+d\mathbf{v}))=S(cT(\mathbf{u})+dT(\mathbf{v}))=cS(T(\mathbf{u}))+dS(T(\mathbf{v}))$$
+<p>故 $S\circ T$ 是线性的。又由矩阵乘法结合律，$S(T(\mathbf{x}))=B(A\mathbf{x})=(BA)\mathbf{x}$。$\qquad\blacksquare$</p>
+<p>若 $A$ 是 $m\times n$ 矩阵，$B$ 是 $p\times m$ 矩阵，则 $BA$ 是 $p\times n$ 矩阵。</p>
+<h3 id="例题">例题</h3>
+<p>在 $\mathbb{R}^2$ 中，$T$ 表示逆时针旋转 $90^\circ$，$S$ 表示关于 $x$ 轴的反射：</p>
+$$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad B=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$$
+<p>先旋转后反射：</p>
+$$BA=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$$
+<p>先反射后旋转：</p>
+$$AB=\begin{pmatrix}0&1\\1&0\end{pmatrix}$$
+<p>用 $\mathbf{x}=(1,0)^T$ 验证：先旋转得 $(0,1)^T$，再反射得 $(0,-1)^T$，正是 $BA$ 的第一列。由于 $BA\neq AB$，<strong>复合一般不满足交换律</strong>，顺序至关重要。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>　将平面向量连续逆时针旋转 $30^\circ$ 共 $100$ 次，求总变换的矩阵。</p>
+<p><strong>思路</strong>　重复复合对应矩阵的幂 $R_{30^\circ}^{100}$。直接相乘很繁琐，应利用几何意义：先旋转 $\beta$ 再旋转 $\alpha$，等于旋转 $\alpha+\beta$，即 $R_\alpha R_\beta=R_{\alpha+\beta}$。</p>
+<p><strong>求解</strong>　总转角为 $100\times30^\circ=3000^\circ$，而 $3000^\circ=8\times360^\circ+120^\circ$，所以</p>
+$$R_{30^\circ}^{100}=R_{120^\circ}=\begin{pmatrix}-\frac12&-\frac{\sqrt3}{2}\\[2pt]\frac{\sqrt3}{2}&-\frac12\end{pmatrix}$$
+<p><strong>方法总结</strong>　遇到复合问题时：① 确认各变换的维度相容；② 按“后施加者写在左边”的顺序排列矩阵；③ 计算前先寻找几何结构（旋转角相加、反射两次等于恒等变换），往往能大幅简化运算。</p>
+<p><strong>练习</strong>　展开 $R_\alpha R_\beta$ 并与 $R_{\alpha+\beta}$ 逐项比较，你能推出哪两个三角恒等式？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

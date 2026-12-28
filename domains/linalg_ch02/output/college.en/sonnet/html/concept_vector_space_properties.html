@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Space Properties | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-space-properties">Vector Space Properties</h2>
+<p>A <strong>vector space</strong> is a set $V$, with operations of addition and scalar multiplication, that satisfies ten properties (axioms) for all $\mathbf{u},\mathbf{v},\mathbf{w}\in V$ and all real scalars $c,d$.</p>
+<p>| Addition | Scalar multiplication | |---|---| | 1. $\mathbf{u}+\mathbf{v}\in V$ | 6. $c\mathbf{u}\in V$ | | 2. $\mathbf{u}+\mathbf{v}=\mathbf{v}+\mathbf{u}$ | 7. $c(\mathbf{u}+\mathbf{v})=c\mathbf{u}+c\mathbf{v}$ | | 3. $(\mathbf{u}+\mathbf{v})+\mathbf{w}=\mathbf{u}+(\mathbf{v}+\mathbf{w})$ | 8. $(c+d)\mathbf{u}=c\mathbf{u}+d\mathbf{u}$ | | 4. There is $\mathbf{0}\in V$ with $\mathbf{u}+\mathbf{0}=\mathbf{u}$ | 9. $c(d\mathbf{u})=(cd)\mathbf{u}$ | | 5. There is $-\mathbf{u}\in V$ with $\mathbf{u}+(-\mathbf{u})=\mathbf{0}$ | 10. $1\mathbf{u}=\mathbf{u}$ |</p>
+<p>The objects need not be arrows: polynomials, matrices, and functions can all be vectors. Anything proved from the axioms applies to every such space.</p>
+<p><strong>Theorem.</strong> $0\mathbf{u}=\mathbf{0}$.</p>
+<p><strong>Proof.</strong> By axiom 8, $0\mathbf{u}=(0+0)\mathbf{u}=0\mathbf{u}+0\mathbf{u}$. Add $-(0\mathbf{u})$ to both sides and use axioms 3, 5, and 4 to get $\mathbf{0}=0\mathbf{u}$. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $V$ be the positive real numbers, with "addition" $x\oplus y=xy$ and "scalar multiplication" $c\odot x=x^c$. Is this a vector space?</p>
+<li><strong>Closure (1, 6):</strong> $xy$ and $x^c$ are positive.</li>
+<li><strong>Zero vector (4):</strong> We need $x\oplus z=x$, so $xz=x$ and $z=1$.</li>
+<li><strong>Negatives (5):</strong> $x\oplus \frac1x=1$.</li>
+<li><strong>Distributivity (7, 8):</strong> $(xy)^c=x^cy^c$ and $x^{c+d}=x^cx^d$.</li>
+<p>The others (2, 3, 9, 10) follow from exponent and multiplication rules, so $V$ <strong>is</strong> a vector space. Its zero vector is the number $1$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> On $\mathbb{R}^2$, keep ordinary addition but define $c\odot(x,y)=(cx,\,y)$. Is this a vector space?</p>
+<p><strong>Strategy.</strong> To disprove, find one axiom and one specific counterexample. Addition is standard, so examine axioms involving scalar multiplication. Test axiom 8 with $c=d=1$ and $\mathbf{u}=(0,1)$:</p>
+$$(1+1)\odot(0,1)=(0,1)$$
+$$1\odot(0,1)+1\odot(0,1)=(0,2)$$
+<p>The results differ, so axiom 8 fails and this is <strong>not</strong> a vector space.</p>
+<p><strong>Takeaway.</strong> To prove that a set is a vector space, verify all ten axioms for arbitrary elements. To disprove it, one numerical counterexample is enough. For a subset of a known vector space using the same operations, you need only check that it contains $\mathbf{0}$ and is closed under addition and scalar multiplication.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

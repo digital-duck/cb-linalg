@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isomorphic Spaces Have Equal Dimension | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="isomorphic-spaces-have-equal-dimension">Isomorphic Spaces Have Equal Dimension</h2>
+<p><strong>定义。</strong> 设 $V,W$ 是同一数域 $F$ 上的向量空间。若线性映射 $T:V\to W$ 是双射，则称 $T$ 为<strong>同构</strong>，记作 $V\cong W$。同构意味着两个空间的线性结构完全一致，只是元素的“名字”不同。维数是基中向量的个数，因此应当在同构下保持不变。</p>
+<p><strong>定理。</strong> 若 $V$ 是有限维空间且 $V\cong W$，则 $\dim V=\dim W$。</p>
+<p><strong>证明。</strong> 取同构 $T:V\to W$ 和 $V$ 的一组基 $v_1,\dots,v_n$。只需证明 $T v_1,\dots,T v_n$ 是 $W$ 的基。</p>
+<li><strong>线性无关：</strong> 若 $\sum c_iTv_i=0$，由线性性得 $T\left(\sum c_iv_i\right)=0$。$T$ 是单射，故 $\sum c_iv_i=0$，从而所有 $c_i=0$。</li>
+<li><strong>张成 $W$：</strong> 任取 $w\in W$。$T$ 是满射，故存在 $v=\sum a_iv_i$ 使 $Tv=w$，于是 $w=\sum a_iTv_i$。</li>
+<p>因此 $\dim W=n=\dim V$。$\blacksquare$</p>
+<p>注意单射保证了无关性，满射保证了张成性，两者缺一不可。</p>
+<p><strong>例题。</strong> 设 $P_2$ 为次数不超过 $2$ 的实系数多项式空间。定义</p>
+$$T(a+bx+cx^2)=(a,b,c).$$
+<p>$T$ 是线性的；$\ker T=\{0\}$，故为单射；任意 $(a,b,c)$ 都有原像，故为满射。所以 $P_2\cong\mathbb{R}^3$，两者维数都是 $3$。</p>
+<p><strong>解题应用。</strong></p>
+<p><strong>问题 1：</strong> $2\times 2$ 实对称矩阵空间 $S$ 能否与 $\mathbb{R}^4$ 同构？</p>
+<p>$S$ 中矩阵形如 $\begin{pmatrix}a&b\\b&d\end{pmatrix}$，只有三个自由参数，故 $\dim S=3\neq 4$。由定理的逆否命题，$S\not\cong\mathbb{R}^4$。<strong>维数不同是排除同构最快的方法</strong>，无需逐一检验映射。</p>
+<p><strong>问题 2：</strong> 求 $U=\{p\in P_3 : p(1)=0\}$ 的维数。</p>
+<p>由因式定理，$p(x)=(x-1)q(x)$，其中 $q\in P_2$。映射 $q\mapsto (x-1)q$ 是从 $P_2$ 到 $U$ 的线性双射，所以 $\dim U=\dim P_2=3$。这里的策略是：把陌生空间与熟悉空间建立同构，直接“借用”其维数。</p>
+<p><strong>常见陷阱。</strong> 比较维数时必须固定数域。$\mathbb{C}$ 作为实向量空间与 $\mathbb{R}^2$ 同构，维数为 $2$；但作为复向量空间，它的维数是 $1$。</p>
+<p><strong>延伸。</strong> 对同一数域上的有限维空间，逆命题也成立：若 $\dim V=\dim W=n$，把 $V$ 的基逐一映到 $W$ 的基，再线性扩张，即得同构。因此维数完全决定了有限维向量空间的同构类型。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

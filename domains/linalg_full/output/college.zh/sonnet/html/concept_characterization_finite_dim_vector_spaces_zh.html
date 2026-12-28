@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Characterization Finite Dim Vector Spaces | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-linalg/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="characterization-finite-dim-vector-spaces">Characterization Finite Dim Vector Spaces</h2>
+<p><strong>定义（刻画定理）</strong> 设 $V$ 是复数域 $\mathbb{C}$ 上的 $n$ 维向量空间（$n\ge 1$），则 $V \cong \mathbb{C}^n$。即存在一个线性双射（同构）$T:V\to\mathbb{C}^n$。</p>
+<p><strong>证明</strong> 取 $V$ 的一组基 $\mathcal{B}=(v_1,\dots,v_n)$。每个 $v\in V$ 都能<strong>唯一</strong>写成 $v=\sum_{i=1}^n a_i v_i$。定义坐标映射</p>
+$$T(v)=[v]_{\mathcal{B}}=(a_1,\dots,a_n)^{\mathsf T}.$$
+<li><strong>线性</strong>：$T(\alpha u+\beta w)=\alpha T(u)+\beta T(w)$，因为线性组合的系数可以逐项相加、数乘。</li>
+<li><strong>单射</strong>：若 $T(v)=0$，则所有 $a_i=0$，故 $v=0$。</li>
+<li><strong>满射</strong>：任给 $(a_1,\dots,a_n)^{\mathsf T}$，向量 $\sum a_i v_i$ 即为其原像。$\qquad\blacksquare$</li>
+<p><strong>推论</strong> 两个有限维复向量空间同构，当且仅当它们维数相同。注意，同构依赖于基的选取，因此一般不是“天然”唯一的。</p>
+<p><strong>例题</strong> 设 $P_2$ 为次数不超过 2 的复系数多项式空间。判断 $p_1=1+x,\ p_2=x+x^2,\ p_3=1+x^2$ 是否构成基。</p>
+<p>取基 $(1,x,x^2)$，则 $P_2\cong\mathbb{C}^3$。把三个多项式的坐标排成列：</p>
+$$A=\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix},\qquad \det A=2\neq 0.$$
+<p>坐标向量线性无关且个数为 3，而同构保持线性无关与张成，所以 $p_1,p_2,p_3$ 是 $P_2$ 的基。</p>
+<p><strong>解题应用</strong> 抽象问题可按“选基 → 写坐标 → 矩阵计算 → 翻译回原空间”处理。</p>
+<p>例如，求微分算子 $D:P_2\to P_2$ 的核与像。由 $D(1)=0,\ D(x)=1,\ D(x^2)=2x$，得</p>
+$$[D]=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}.$$
+<p>该矩阵的零空间由 $e_1$ 张成，列空间由 $e_1,e_2$ 张成。翻译回多项式：$\ker D=\operatorname{span}\{1\}$，$\operatorname{Im}D=\operatorname{span}\{1,x\}$。秩 $2$ 加零化度 $1$ 等于 $3$，符合秩–零化度定理。</p>
+<p><strong>自测</strong> $2\times 2$ 复对称矩阵空间同构于哪个 $\mathbb{C}^n$？（提示：独立元素为 $a_{11},a_{12},a_{22}$，故 $n=3$。）</p>
+<pre class="mermaid">flowchart LR
+    A["抽象空间中的向量 v"] -->|"选定基，取坐标 T"| B["坐标向量"]
+    B -->|"矩阵运算"| C["结果坐标"]
+    C -->|"逆映射还原"| D["原问题的答案"]</pre>
+<p><em>图：利用坐标同构，把抽象向量空间中的问题转化为 $\mathbb{C}^n$ 中的矩阵计算。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adjoint | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="adjoint">Adjoint</h2>
+<p><strong>Definition.</strong> The <strong>adjoint</strong> (or conjugate transpose) of an $m \times n$ complex matrix $A$ is the $n \times m$ matrix $A^*$ obtained by transposing $A$ and conjugating every entry:</p>
+$$(A^*)_{ij} = \overline{A_{ji}}$$
+<p>For a real matrix, $A^<em> = A^T$. This is different from the </em>adjugate* (sometimes called the "classical adjoint"), which is built from cofactors.</p>
+<p><strong>Why it matters.</strong> Use the inner product $\langle u, v\rangle = v^*u = \sum_k u_k\overline{v_k}$. The adjoint is what lets you move a matrix from one side of an inner product to the other.</p>
+<p><strong>Theorem.</strong> For all $x \in \mathbb{C}^n$ and $y \in \mathbb{C}^m$, $\langle Ax, y\rangle = \langle x, A^*y\rangle$.</p>
+<p><strong>Proof.</strong> Since $(AB)^<em> = B^</em>A^<em>$ and $(A^</em>)^* = A$,</p>
+$$\langle x, A^*y\rangle = (A^*y)^*x = y^*Ax = \langle Ax, y\rangle. \qquad \blacksquare$$
+<p><strong>Worked example.</strong> Let</p>
+$$A = \begin{pmatrix} 1+i & 2 \\ 3i & 4-i \end{pmatrix}, \quad\text{so}\quad A^* = \begin{pmatrix} 1-i & -3i \\ 2 & 4+i \end{pmatrix}.$$
+<p>Test the theorem with $x = (1,0)^T$ and $y = (0,1)^T$. First, $Ax = (1+i,\ 3i)^T$, so $\langle Ax, y\rangle = 3i$. Next, $A^<em>y = (-3i,\ 4+i)^T$, so $\langle x, A^</em>y\rangle = \overline{-3i} = 3i$. The two sides agree.</p>
+<p><strong>Problem-solving application: least squares.</strong> Find the complex number $z$ that minimizes $\|Az - b\|$, where</p>
+$$A = \begin{pmatrix}1\\ i\end{pmatrix}, \qquad b = \begin{pmatrix}2\\ 0\end{pmatrix}.$$
+<p><em>Strategy.</em> At the best $z$, the residual $r = b - Az$ must be orthogonal to every vector $Aw$ that $A$ can produce. By the theorem, $\langle Aw, r\rangle = \langle w, A^<em>r\rangle$, which vanishes for every $w$ exactly when $A^</em>r = 0$. This gives the <strong>normal equations</strong>:</p>
+$$A^*Az = A^*b$$
+<p><em>Solve.</em> Here $A^<em> = (1,\ -i)$, so $A^</em>A = 1 + (-i)(i) = 2$ and $A^*b = 2$. Therefore $z = 1$.</p>
+<p><em>Check.</em> The residual is $r = (1,\ -i)^T$, and $A^*r = 1 + (-i)(-i) = 0$, as required. The minimum error is $\|r\| = \sqrt{2}$.</p>
+<p>Using $A^T$ instead would give $A^TA = 1 + i^2 = 0$ and $A^Tb = 2$, producing the impossible equation $0 = 2$. For complex problems, the conjugation is essential.</p>
+<p><strong>Try it.</strong> A matrix is <em>Hermitian</em> if $A^<em> = A$. Use the theorem to show that every eigenvalue $\lambda$ of a Hermitian matrix is real. </em>Hint:* evaluate $\langle Av, v\rangle$ two ways for an eigenvector $v$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

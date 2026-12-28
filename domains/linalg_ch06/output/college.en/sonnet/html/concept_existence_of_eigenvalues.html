@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Existence Of Eigenvalues | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="existence-of-eigenvalues">Existence Of Eigenvalues</h2>
+<p>A scalar $\lambda$ is an <strong>eigenvalue</strong> of a square matrix $A$ if $Av=\lambda v$ for some nonzero vector $v$, called an <strong>eigenvector</strong>. Equivalently, $A-\lambda I$ sends $v$ to zero.</p>
+<p><strong>Theorem.</strong> Every $n\times n$ complex matrix ($n\ge 1$) has at least one eigenvalue.</p>
+<p><strong>Proof.</strong> Pick any $v\neq 0$ in $\mathbb{C}^n$. The $n+1$ vectors $v, Av, A^2v,\dots,A^nv$ lie in an $n$-dimensional space, so they are linearly dependent:</p>
+$$c_0v+c_1Av+\cdots+c_mA^mv=0,\qquad c_m\neq 0,\ m\le n.$$
+<p>Since $v\neq0$, we have $m\ge1$. By the Fundamental Theorem of Algebra, the polynomial $p(z)=c_0+c_1z+\cdots+c_mz^m$ factors as $c_m(z-\lambda_1)\cdots(z-\lambda_m)$. Therefore</p>
+$$c_m(A-\lambda_1I)\cdots(A-\lambda_mI)v=0.$$
+<p>Apply the factors to $v$ one at a time, from right to left. We start with a nonzero vector and end at zero, so some factor $A-\lambda_jI$ must be the first to send a nonzero vector $w$ to zero. Then $Aw=\lambda_jw$. $\qquad\blacksquare$</p>
+<p>No determinants are needed. The proof is constructive once the roots of $p$ are known, although finding roots of high-degree polynomials generally requires numerical methods.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and $v=(1,0)^T$. Then $Av=(2,1)^T$ and $A^2v=(5,4)^T$.</p>
+<p>Solving $A^2v=\alpha Av+\beta v$ gives $\alpha=4$ and $\beta=-3$. Hence $p(z)=z^2-4z+3=(z-1)(z-3)$.</p>
+<p>Compute $w=(A-I)v=(1,1)^T\neq0$. The next factor must annihilate $w$, and indeed $Aw=(3,3)^T=3w$. So $\lambda=3$ with eigenvector $(1,1)^T$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> The matrix $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ rotates the plane by $90^\circ$. Does it have an eigenvector?</p>
+<p><strong>Solution.</strong> No nonzero real vector keeps its line under this rotation, but the theorem guarantees a complex one. Take $v=(1,0)^T$. Then $Rv=(0,1)^T$ and $R^2v=-v$, so</p>
+$$(R^2+I)v=(R-iI)(R+iI)v=0.$$
+<p>Set $w=(R+iI)v=(i,1)^T$. Checking, $Rw=(-1,i)^T=iw$, so $i$ is an eigenvalue.</p>
+<p><strong>Strategy.</strong> To find an eigenpair by hand: choose a simple $v$, compute successive powers $A^kv$, stop at the <strong>first</strong> dependency, factor the resulting polynomial, and apply all factors except one to $v$. Stopping at the first dependency guarantees that this product is nonzero, so whichever root you leave out is an eigenvalue. This procedure finds at least one eigenvalue, but a particular choice of $v$ may not reveal all of them.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

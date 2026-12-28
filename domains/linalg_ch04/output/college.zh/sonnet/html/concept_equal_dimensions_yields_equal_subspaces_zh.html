@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equal Dimensions Yields Equal Subspaces | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="equal-dimensions-yields-equal-subspaces-维数相等则子空间相等">Equal Dimensions Yields Equal Subspaces（维数相等则子空间相等）</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p><strong>定理</strong>　设 $U, V$ 是某向量空间的子空间，且 $V$ 是有限维的。若 $U \subseteq V$ 且 $\dim U = \dim V$，则 $U = V$。</p>
+<p><strong>证明</strong>　设 $\dim U = \dim V = n$，取 $U$ 的一组基 $B=\{u_1,\dots,u_n\}$。由于 $U\subseteq V$，$B$ 是 $V$ 中的线性无关组。在 $n$ 维空间中，任意 $n$ 个线性无关的向量都构成一组基，因此 $B$ 也是 $V$ 的基。于是</p>
+$$V=\operatorname{span}(B)=U. \qquad \blacksquare$$
+<p>（当 $n=0$ 时，$U=V=\{0\}$，结论同样成立。）</p>
+<p><strong>两个条件缺一不可：</strong></p>
+<li><strong>包含关系</strong>：$\mathbb{R}^2$ 中的 $x$ 轴与 $y$ 轴维数都是 $1$，但二者并不相等。</li>
+<li><strong>有限维</strong>：设 $V$ 为全体实系数多项式，$U$ 为只含偶次项的多项式。$U\subseteq V$，两者都有可数无限的基，但 $U\neq V$。</li>
+<p><strong>意义</strong>：证明集合相等通常需要验证两个方向的包含。有了本定理，只需验证一个方向，再比较维数即可。</p>
+<h3 id="例题">例题</h3>
+<p>设 $U=\operatorname{span}\{(1,1,0),\,(0,1,1)\}$，$V=\{(x,y,z): x-y+z=0\}$。证明 $U=V$。</p>
+<li><strong>包含</strong>：$1-1+0=0$，$0-1+1=0$。两个生成向量都在 $V$ 中，故 $U\subseteq V$。</li>
+<li><strong>$U$ 的维数</strong>：两个生成向量不成比例，线性无关，故 $\dim U=2$。</li>
+<li><strong>$V$ 的维数</strong>：由 $x=y-z$ 知有两个自由变量，故 $\dim V=2$。</li>
+<p>因此 $U=V$。我们无需再证明 $V$ 中的每个向量都能由这两个向量线性表出。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：令 $V=\{p\in P_3 : p(1)=0\}$，其中 $P_3$ 是次数不超过 $3$ 的实多项式空间。是否每个 $p\in V$ 都能写成 $x-1,\ x^2-1,\ x^3-1$ 的线性组合？</p>
+<p><strong>思路</strong>：记 $U=\operatorname{span}\{x-1,\,x^2-1,\,x^3-1\}$，问题即判断 $U=V$ 是否成立。</p>
+<li>三个生成元在 $x=1$ 处都为零，故 $U\subseteq V$。</li>
+<li>三者次数互不相同，因而线性无关，$\dim U=3$。</li>
+<li>线性映射 $T(p)=p(1)$ 从 $P_3$ 满射到 $\mathbb{R}$，且 $V=\ker T$。由秩–零化度定理，$\dim V=4-1=3$。</li>
+<p>所以 $U=V$，答案是<strong>肯定的</strong>。</p>
+<p><strong>解题模板</strong>：① 验证生成元落在目标空间中；② 求生成空间的维数；③ 独立地求目标空间的维数；④ 若两个维数相等，即得两空间相等。注意第③步不能借用待证的结论，否则就是循环论证。</p>
+<p><strong>自测</strong>：$k$ 取何值时，$\operatorname{span}\{(1,1,0),(1,k,1)\}$ 等于上面例题中的 $V$？（提示：先要求 $1-k+1=0$，得 $k=2$，再检验线性无关性。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

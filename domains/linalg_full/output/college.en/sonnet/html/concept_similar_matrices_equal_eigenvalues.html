@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Similar Matrices Equal Eigenvalues | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="similar-matrices-equal-eigenvalues">Similar Matrices Equal Eigenvalues</h2>
+<p><strong>Definition.</strong> Square $n \times n$ matrices $A$ and $B$ are <strong>similar</strong> if $B = P^{-1}AP$ for some invertible matrix $P$. Similar matrices represent the same linear transformation in different bases.</p>
+<p><strong>Theorem.</strong> If $A$ and $B$ are similar, they have the same characteristic polynomial, and therefore the same eigenvalues with the same algebraic multiplicities.</p>
+<p><strong>Proof.</strong> Write $\lambda I = P^{-1}(\lambda I)P$. Then</p>
+$$\det(B - \lambda I) = \det\big(P^{-1}(A - \lambda I)P\big) = \det(P^{-1})\det(A-\lambda I)\det(P) = \det(A - \lambda I),$$
+<p>since $\det(P^{-1})\det(P) = 1$. $\blacksquare$</p>
+<p>It follows that similar matrices also share their <strong>trace</strong> (sum of eigenvalues) and <strong>determinant</strong> (product of eigenvalues), counting multiplicity over $\mathbb{C}$.</p>
+<p><strong>Worked example.</strong> Let</p>
+$$A=\begin{pmatrix}4&1\\2&3\end{pmatrix},\quad P=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad B=P^{-1}AP=\begin{pmatrix}2&0\\2&5\end{pmatrix}.$$
+<p>Both have characteristic polynomial $\lambda^2 - 7\lambda + 10 = (\lambda-5)(\lambda-2)$, so both have eigenvalues $5$ and $2$.</p>
+<p>Eigen<em>vectors</em> usually differ. If $A\mathbf{v} = \lambda\mathbf{v}$, then $B(P^{-1}\mathbf{v}) = \lambda(P^{-1}\mathbf{v})$. For $\lambda = 5$, the eigenvector $\mathbf{v}=(1,1)^T$ of $A$ becomes $P^{-1}\mathbf{v} = (0,1)^T$ for $B$.</p>
+<p><strong>Problem-solving application.</strong> Find $x$ and $y$ such that these matrices are similar:</p>
+$$C=\begin{pmatrix}1&2\\3&x\end{pmatrix},\qquad D=\begin{pmatrix}-1&0\\0&y\end{pmatrix}.$$
+<p><em>Strategy:</em> Use invariants instead of searching for $P$.</p>
+<li>Equal traces: $1 + x = -1 + y$</li>
+<li>Equal determinants: $x - 6 = -y$</li>
+<p>Solving gives $x = 2$ and $y = 4$. These conditions are necessary, so we check sufficiency: $C$ and $D$ both have the distinct eigenvalues $-1$ and $4$. Each is therefore diagonalizable to the same diagonal matrix, so they are similar.</p>
+<p><strong>Warning: the converse is false.</strong> Consider</p>
+$$I=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad J=\begin{pmatrix}1&1\\0&1\end{pmatrix}.$$
+<p>Both have characteristic polynomial $(\lambda-1)^2$. However, $P^{-1}IP = I$ for every invertible $P$, so the only matrix similar to $I$ is $I$ itself. Hence $J$ is not similar to $I$.</p>
+<p><strong>Working rule:</strong> <em>different</em> eigenvalues prove that matrices are not similar, but <em>matching</em> eigenvalues alone do not prove that they are. When eigenvalues repeat, compare further invariants, such as $\operatorname{rank}(A-\lambda I)$. Here, $\operatorname{rank}(I-I)=0$, while $\operatorname{rank}(J-I)=1$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

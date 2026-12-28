@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Space Of Linear Transformations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-space-of-linear-transformations">Vector Space Of Linear Transformations</h2>
+<p><strong>定义</strong>　设 $V, W$ 是域 $F$ 上的向量空间，$\mathcal{L}(V,W)$ 表示所有从 $V$ 到 $W$ 的线性变换。对 $S,T\in\mathcal{L}(V,W)$ 与 $c\in F$，逐点定义：</p>
+$$(S+T)(v)=S(v)+T(v),\qquad (cT)(v)=c\,T(v)$$
+<p><strong>定理</strong>　$\mathcal{L}(V,W)$ 在这两种运算下是向量空间。若 $\dim V=n$，$\dim W=m$，则 $\dim\mathcal{L}(V,W)=mn$。</p>
+<p><strong>证明</strong>　先验证封闭性。对任意 $u,v\in V$ 与 $a\in F$：</p>
+$$(S+T)(au+v)=aS(u)+S(v)+aT(u)+T(v)=a(S+T)(u)+(S+T)(v)$$
+<p>同理可证 $cT$ 是线性的。零元是零变换，$T$ 的加法逆元是 $(-1)T$。其余公理逐点成立，因为它们在 $W$ 中成立。</p>
+<p>再看维数。取 $V$ 的基 $v_1,\dots,v_n$ 和 $W$ 的基 $w_1,\dots,w_m$。定义 $E_{ij}$ 为满足 $E_{ij}(v_j)=w_i$、且把其余基向量映为 $0$ 的线性变换。若 $T(v_j)=\sum_i a_{ij}w_i$，则 $T=\sum_{i,j}a_{ij}E_{ij}$，故 $\{E_{ij}\}$ 张成全空间。若 $\sum_{i,j} a_{ij}E_{ij}=0$，代入 $v_j$ 得 $\sum_i a_{ij}w_i=0$，故所有 $a_{ij}=0$。因此这 $mn$ 个变换构成一组基。$\blacksquare$</p>
+<p>选定基后，$T\mapsto (a_{ij})$ 给出同构 $\mathcal{L}(V,W)\cong M_{m\times n}(F)$：变换的加法与数乘对应矩阵的加法与数乘。</p>
+<p><strong>例题</strong>　设 $S,T:\mathbb{R}^3\to\mathbb{R}^2$，其中 $S(x,y,z)=(x+y,\;z)$，$T(x,y,z)=(2x,\;y-z)$。求 $2S-T$。</p>
+<p>逐点计算得 $(2S-T)(x,y,z)=(2y,\;-y+3z)$。用标准矩阵验算：</p>
+$$2\begin{pmatrix}1&1&0\\0&0&1\end{pmatrix}-\begin{pmatrix}2&0&0\\0&1&-1\end{pmatrix}=\begin{pmatrix}0&2&0\\0&-1&3\end{pmatrix}$$
+<p>两种方法结果一致。</p>
+<p><strong>解题应用</strong>　设 $U=\{T\in\mathcal{L}(\mathbb{R}^3,\mathbb{R}^2): T(1,1,1)=0\}$。证明 $U$ 是子空间，并求其维数。</p>
+<p><strong>思路</strong>：把约束条件看成另一个线性映射的核。定义求值映射 $\mathrm{ev}(T)=T(1,1,1)$。由逐点运算的定义，$\mathrm{ev}:\mathcal{L}(\mathbb{R}^3,\mathbb{R}^2)\to\mathbb{R}^2$ 是线性的，而 $U=\ker(\mathrm{ev})$，所以 $U$ 是子空间。</p>
+<p>对任意 $w\in\mathbb{R}^2$，令 $T(x,y,z)=xw$，则 $\mathrm{ev}(T)=w$，故 $\mathrm{ev}$ 是满射。由秩–零化度定理：</p>
+$$\dim U=\dim\mathcal{L}(\mathbb{R}^3,\mathbb{R}^2)-\dim\mathbb{R}^2=6-2=4$$
+<p><strong>检验</strong>：$T(1,1,1)=0$ 意味着矩阵每行元素之和为零。每行有 $2$ 个自由变量，两行共 $4$ 个，与上述结果相符。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

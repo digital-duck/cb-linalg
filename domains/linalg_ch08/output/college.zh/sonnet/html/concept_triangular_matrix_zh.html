@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triangular Matrix | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="triangular-matrix-三角矩阵">Triangular Matrix（三角矩阵）</h2>
+<p><strong>定义</strong> 设 $A=(a_{ij})$ 为 $n\times n$ 方阵。若当 $i>j$ 时恒有 $a_{ij}=0$（主对角线下方全为零），则称 $A$ 为<strong>上三角矩阵</strong>；若当 $i<j$ 时恒有 $a_{ij}=0$，则称为<strong>下三角矩阵</strong>。两者统称三角矩阵。对角线及另一侧的元素可以是任意值，包括零。</p>
+<p><strong>定理</strong> 三角矩阵的行列式等于对角元之积：$\det A=\prod_{i=1}^{n}a_{ii}$。</p>
+<p><strong>证明</strong>（上三角情形，对 $n$ 归纳）$n=1$ 时显然成立。对 $n>1$，第一列只有 $a_{11}$ 可能非零，按第一列展开得 $\det A=a_{11}\det M_{11}$。余子矩阵 $M_{11}$ 仍是上三角矩阵，由归纳假设即得结论。下三角情形可由 $\det A=\det A^{T}$ 推出。$\qquad\blacksquare$</p>
+<p><strong>推论</strong> $A$ 可逆当且仅当所有对角元非零；$A$ 的特征值就是其对角元，因为 $A-\lambda I$ 仍是三角矩阵。</p>
+<p><strong>例题</strong> 解方程组 $Ux=b$：</p>
+$$\begin{pmatrix}2&1&-1\\0&3&2\\0&0&4\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=\begin{pmatrix}3\\12\\12\end{pmatrix}$$
+<p>用<strong>回代法</strong>，自下而上求解：</p>
+<li>$4x_3=12$，得 $x_3=3$。</li>
+<li>$3x_2+2(3)=12$，得 $x_2=2$。</li>
+<li>$2x_1+2-3=3$，得 $x_1=2$。</li>
+<p>同时可知 $\det U=2\cdot3\cdot4=24$，特征值为 $2,3,4$。</p>
+<p>下三角方程组则自上而下求解，称为<strong>前代法</strong>。两种方法求第 $k$ 个未知数时约需 $2k$ 次运算，总计 $\sum_{k=1}^{n}(2k-1)=n^2$ 次，即 $O(n^2)$，远低于一般高斯消元的 $O(n^3)$。</p>
+<p><strong>解题应用：LU 分解</strong> 若需对同一个 $A$ 和多个右端向量 $b$ 求解，可先分解 $A=LU$（$L$ 下三角，$U$ 上三角），再依次解 $Ly=b$ 与 $Ux=y$。例如：</p>
+$$A=\begin{pmatrix}2&1\\6&8\end{pmatrix}=\begin{pmatrix}1&0\\3&1\end{pmatrix}\begin{pmatrix}2&1\\0&5\end{pmatrix},\quad b=\begin{pmatrix}4\\22\end{pmatrix}$$
+<p>前代：$y_1=4$，$y_2=22-3(4)=10$。回代：$x_2=10/5=2$，$x_1=(4-2)/2=1$。</p>
+<p>分解只需做一次，代价为 $O(n^3)$；此后每个新的 $b$ 只需 $O(n^2)$。注意并非每个方阵都能直接做 LU 分解，有时须先交换行，即 $PA=LU$，其中 $P$ 为置换矩阵。</p>
+<p><strong>练习</strong> 当 $k$ 取何值时，$\begin{pmatrix}k-1&5\\0&k+2\end{pmatrix}$ 不可逆？（答案：$k=1$ 或 $k=-2$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

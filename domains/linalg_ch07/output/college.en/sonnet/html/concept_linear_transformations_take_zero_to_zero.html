@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformations Take Zero To Zero | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformations-take-zero-to-zero">Linear Transformations Take Zero To Zero</h2>
+<p>A map $T: V \to W$ between vector spaces over the same scalar field is a <strong>linear transformation</strong> if, for all $\mathbf{u}, \mathbf{v} \in V$ and every scalar $c$,</p>
+$$T(\mathbf{u}+\mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad T(c\mathbf{u}) = cT(\mathbf{u}).$$
+<p>These two rules force a specific behavior at the origin.</p>
+<p><strong>Theorem.</strong> If $T: V \to W$ is linear, then $T(\mathbf{0}_V) = \mathbf{0}_W$.</p>
+<p><strong>Proof.</strong> Multiplying any vector by the scalar $0$ gives the zero vector, so $\mathbf{0}_V = 0\,\mathbf{0}_V$. Applying $T$ and using homogeneity,</p>
+$$T(\mathbf{0}_V) = T(0\,\mathbf{0}_V) = 0\,T(\mathbf{0}_V) = \mathbf{0}_W. \qquad \blacksquare$$
+<p>The contrapositive is a powerful test: <strong>if $T(\mathbf{0}_V) \neq \mathbf{0}_W$, then $T$ is not linear.</strong></p>
+<h3 id="worked-example">Worked example</h3>
+<p>Is $T(x, y) = (2x - y,\; x + 3)$ linear?</p>
+<p>Evaluate at the zero vector:</p>
+$$T(0,0) = (0,\; 3) \neq (0,0).$$
+<p>So $T$ is not linear. One substitution settles the question, with no need to test arbitrary vectors.</p>
+<p><strong>The converse is false.</strong> The function $f(x) = x^2$ satisfies $f(0) = 0$, yet $f(1+1) = 4$ while $f(1) + f(1) = 2$. Passing the zero test does not establish linearity; it only means you must go on to check both defining rules.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> For which values of $k$ is the following map $T: \mathbb{R}^3 \to \mathbb{R}^3$ linear?</p>
+$$T(x,y,z) = \big(x + 2y,\;\; z + k^2 - 4,\;\; (k-2)xy\big)$$
+<p><strong>Step 1: Use the zero test to narrow the candidates.</strong></p>
+$$T(0,0,0) = (0,\; k^2 - 4,\; 0)$$
+<p>Linearity requires $k^2 - 4 = 0$, so the only possibilities are $k = 2$ and $k = -2$.</p>
+<p><strong>Step 2: Check each candidate.</strong></p>
+<li>If $k = 2$, then $T(x,y,z) = (x+2y,\; z,\; 0)$. This is multiplication by a matrix:</li>
+$$T(x,y,z) = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix}$$
+<p> Matrix multiplication is linear, so $k=2$ works.</p>
+<li>If $k = -2$, the third component is $-4xy$. Then $T(2,2,0)$ has third component $-16$, but $2\,T(1,1,0)$ has third component $-8$. Homogeneity fails.</li>
+<p><strong>Answer:</strong> $T$ is linear only when $k = 2$.</p>
+<p><strong>Strategy to remember:</strong> test zero first. It is fast and can eliminate a map (or parameter values) immediately, but any survivor still needs a full linearity check.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

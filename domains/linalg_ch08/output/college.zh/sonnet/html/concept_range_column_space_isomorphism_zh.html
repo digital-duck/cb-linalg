@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Column Space Isomorphism | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-linalg/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-column-space-isomorphism">Range Column Space Isomorphism</h2>
+<p><strong>定义。</strong> 设 $V,W$ 是域 $F$ 上的有限维向量空间，$\dim V=n$，$\dim W=m$，$\beta=\{v_1,\dots,v_n\}$ 与 $\gamma$ 分别是它们的有序基。设 $T:V\to W$ 为线性变换，$A=[T]_\beta^\gamma$，$\phi_\gamma:W\to F^m$ 为坐标映射 $\phi_\gamma(w)=[w]_\gamma$。</p>
+<p><strong>定理。</strong> $\phi_\gamma$ 在值域 $R(T)$ 上的限制是从 $R(T)$ 到列空间 $\operatorname{Col}(A)$ 的同构，即 $R(T)\cong\operatorname{Col}(A)$。</p>
+<p><strong>证明。</strong> $\phi_\gamma$ 是线性单射，因此它的限制仍是线性单射，只需证明 $\phi_\gamma(R(T))=\operatorname{Col}(A)$。对任意 $v\in V$，有</p>
+$$\phi_\gamma(T(v))=A[v]_\beta .$$
+<p>当 $v$ 取遍 $V$ 时，$[v]_\beta$ 取遍 $F^n$，所以左边的全体是 $\phi_\gamma(R(T))$，右边的全体是 $\operatorname{Col}(A)$。$\qquad\blacksquare$</p>
+<p><strong>推论。</strong> $\operatorname{rank}(T)=\operatorname{rank}(A)$。此外，若向量组 $\{c_j\}$ 是 $\operatorname{Col}(A)$ 的基，则 $\{\phi_\gamma^{-1}(c_j)\}$ 是 $R(T)$ 的基。</p>
+<p><strong>例题。</strong> 设 $T:P_2(\mathbb{R})\to P_2(\mathbb{R})$，$T(p)=p'+p''$，取 $\beta=\gamma=\{1,x,x^2\}$。由 $T(1)=0$，$T(x)=1$，$T(x^2)=2x+2$ 得</p>
+$$A=\begin{pmatrix}0&1&2\\0&0&2\\0&0&0\end{pmatrix}.$$
+<p>主元在第 2、3 列，故 $\operatorname{Col}(A)$ 的基为 $(1,0,0)^T,(2,2,0)^T$。用 $\phi_\gamma^{-1}$ 译回多项式，得 $R(T)$ 的基 $\{1,\;2+2x\}$。因此 $\operatorname{rank}(T)=2$，且 $R(T)=P_1(\mathbb{R})$。</p>
+<p><strong>解题应用。</strong> 问题：$q(x)=3+4x$ 和 $r(x)=x^2$ 是否属于 $R(T)$？若属于，求一个原像。</p>
+<p>策略是“编码、计算、解码”：</p>
+<li><strong>编码：</strong> $[q]_\gamma=(3,4,0)^T$，$[r]_\gamma=(0,0,1)^T$。</li>
+<li><strong>计算：</strong> 解 $Ac=[q]_\gamma$，由第二行得 $c_3=2$，由第一行得 $c_2=3-4=-1$，$c_1$ 自由。解 $Ac=[r]_\gamma$ 时，第三行给出 $0=1$，无解。</li>
+<li><strong>解码：</strong> 取 $c_1=0$，得 $p=-x+2x^2$。验证：$p'+p''=(-1+4x)+4=3+4x$。而 $r\notin R(T)$。</li>
+<p><strong>易错点：</strong> $\operatorname{Col}(A)$ 是 $F^m$ 的子空间，$R(T)$ 是 $W$ 的子空间，两者同构但一般不相等。行化简后应回到<strong>原矩阵</strong> $A$ 选取主元列，最后还要用 $\gamma$ 将坐标向量译回 $W$ 中的元素。</p>
+<pre class="mermaid">flowchart LR
+    V["定义域 V"] -->|"T"| R["值域 R(T)"]
+    V -->|"β 坐标"| Fn["坐标空间 Fⁿ"]
+    Fn -->|"左乘 A"| C["列空间 Col(A)"]
+    R -->|"γ 坐标（同构）"| C</pre>
+<p><em>交换图：先作用 $T$ 再取坐标，等同于先取坐标再左乘 $A$。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

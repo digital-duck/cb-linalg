@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homogeneous System | Linalg Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="homogeneous-system">Homogeneous System</h2>
+<p><strong>定义。</strong> 若线性方程组 $LS(A,\mathbf{b})$ 的常数项全为零，即 $\mathbf{b}=\mathbf{0}$，则称 $LS(A,\mathbf{0})$ 为<strong>齐次线性方程组</strong>，也可写作 $A\mathbf{x}=\mathbf{0}$，其中 $A$ 是 $m\times n$ 矩阵。由于 $A\mathbf{0}=\mathbf{0}$，零向量必定是解（称为<strong>平凡解</strong>），所以齐次方程组总是相容的。真正要问的是：它是否有<strong>非平凡解</strong>？</p>
+<p><strong>定理。</strong> 设 $r=\operatorname{rank}(A)$，则 $LS(A,\mathbf{0})$ 有非平凡解当且仅当 $r<n$。</p>
+<p><strong>证明。</strong> 将 $A$ 化为行最简形，会得到 $r$ 个主元变量和 $n-r$ 个自由变量。若 $r<n$，令某个自由变量取 $1$，即得非零解；若 $r=n$，则没有自由变量，解唯一，只能是 $\mathbf{0}$。$\blacksquare$</p>
+<p><strong>推论：</strong> 若 $m<n$（方程数少于未知数），则 $r\le m<n$，必有无穷多解。</p>
+<p>此外，若 $A\mathbf{u}=\mathbf{0}$ 且 $A\mathbf{v}=\mathbf{0}$，则 $A(c\mathbf{u}+d\mathbf{v})=\mathbf{0}$。因此全体解构成 $\mathbb{R}^n$ 的子空间，称为 $A$ 的<strong>零空间</strong>，其维数为 $n-r$。</p>
+<h3 id="例题">例题</h3>
+<p>求解 $A\mathbf{x}=\mathbf{0}$，其中</p>
+$$A=\begin{bmatrix}1&2&-1\\2&4&1\\1&2&2\end{bmatrix}\xrightarrow{\text{行化简}}\begin{bmatrix}1&2&0\\0&0&1\\0&0&0\end{bmatrix}$$
+<p>这里 $r=2<3$，自由变量为 $x_2=t$。由行最简形得 $x_1=-2t$，$x_3=0$，故</p>
+$$\mathbf{x}=t\begin{bmatrix}-2\\1\\0\end{bmatrix},\quad t\in\mathbb{R}$$
+<p>几何上，解集是一条过原点的直线。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $k$ 取何值时，下列方程组有非平凡解？</p>
+$$\begin{cases}x+y+z=0\\x+2y+3z=0\\x+3y+kz=0\end{cases}$$
+<p><strong>思路：</strong> 要有非平凡解，需使 $r<3$。用第一行消去下面两行的 $x$，得 $y+2z=0$ 与 $2y+(k-1)z=0$。再用后者减去前者的两倍：</p>
+$$(k-5)z=0$$
+<p>若 $k\ne5$，则 $z=0$，进而 $y=x=0$，只有平凡解。若 $k=5$，令 $z=t$，得 $(x,y,z)=t(1,-2,1)$。因此答案是 $k=5$。</p>
+<p><strong>方法小结：</strong> 先行化简，再比较秩 $r$ 与未知数个数 $n$。对于方阵，条件 $r<n$ 等价于 $\det A=0$，可用来验算结果。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch1: Systems of Linear Equations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

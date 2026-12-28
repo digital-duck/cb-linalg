@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Form Of Solutions | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-form-of-solutions">Vector Form Of Solutions</h2>
+<p><strong>定义。</strong> 设线性方程组 $A\mathbf{x}=\mathbf{b}$ 相容。将增广矩阵化为简化行阶梯形（RREF）后，主元列对应<strong>主变量</strong>，其余为<strong>自由变量</strong>。若自由变量依次记为 $t_1,\dots,t_k$，则全部解可写成</p>
+$$\mathbf{x}=\mathbf{p}+t_1\mathbf{v}_1+\cdots+t_k\mathbf{v}_k,\qquad t_i\in\mathbb{R}$$
+<p>这称为解的<strong>向量形式</strong>。其中 $\mathbf{p}$ 是一个特解（令所有 $t_i=0$ 得到）。</p>
+<p><strong>定理。</strong> $\mathbf{v}_1,\dots,\mathbf{v}_k$ 构成齐次方程组 $A\mathbf{x}=\mathbf{0}$ 解空间的一组基。</p>
+<p><strong>证明。</strong> 若 $\mathbf{x}$ 是任一解，则 $A(\mathbf{x}-\mathbf{p})=\mathbf{b}-\mathbf{b}=\mathbf{0}$；反之，若 $A\mathbf{h}=\mathbf{0}$，则 $A(\mathbf{p}+\mathbf{h})=\mathbf{b}$。故解集等于 $\mathbf{p}$ 加上齐次解集。齐次解由自由变量的取值唯一确定，它恰为 $\sum t_i\mathbf{v}_i$。又因 $\mathbf{v}_i$ 在第 $i$ 个自由变量位置为 $1$、在其他自由变量位置为 $0$，所以它们线性无关。$\blacksquare$</p>
+<p><strong>例题。</strong> 设某方程组的 RREF 为</p>
+$$\left[\begin{array}{cccc|c}1&2&0&-1&3\\0&0&1&4&5\end{array}\right]$$
+<p>主变量为 $x_1,x_3$，自由变量为 $x_2=s,\ x_4=t$。于是 $x_1=3-2s+t$，$x_3=5-4t$，即</p>
+$$\mathbf{x}=\begin{bmatrix}3\\0\\5\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}1\\0\\-4\\1\end{bmatrix}$$
+<p>几何上，这是 $\mathbb{R}^4$ 中一个经过点 $\mathbf{p}$ 的二维平面。</p>
+<p><strong>解题应用。</strong> 问题：在上述解集中，是否存在满足 $x_1=0$ 且 $x_3=1$ 的解？</p>
+<p>由 $x_3=5-4t=1$ 得 $t=1$；再由 $x_1=3-2s+1=0$ 得 $s=2$。代入得 $\mathbf{x}=(0,2,1,1)^T$。向量形式把“在无穷多个解中搜索”转化为“求解少数几个参数”。</p>
+<p><strong>检验技巧。</strong> 分别验证 $A\mathbf{p}=\mathbf{b}$ 与 $A\mathbf{v}_i=\mathbf{0}$。例如对 $\mathbf{v}_2=(1,0,-4,1)^T$：第一行 $1-1=0$，第二行 $-4+4=0$。</p>
+<p><strong>常见错误。</strong> 遗漏自由变量自身所在的分量（如 $x_2=s$），或把参数错误地乘到 $\mathbf{p}$ 上。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

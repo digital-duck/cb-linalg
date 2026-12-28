@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinant Row Column Swap | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="determinant-row-column-swap">Determinant Row Column Swap</h2>
+<p><strong>Property.</strong> Let $A$ be an $n\times n$ matrix with $n\ge 2$, and let $B$ be obtained from $A$ by interchanging two rows or two columns. Then</p>
+$$\det B=-\det A.$$
+<p><strong>Why it is true.</strong> The Leibniz formula defines the determinant as</p>
+$$\det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^{n}a_{i,\sigma(i)},$$
+<p>where $S_n$ is the set of all permutations of $\{1,\dots,n\}$, and $\operatorname{sgn}(\sigma)=\pm1$ records whether $\sigma$ is even or odd.</p>
+<p><em>Proof.</em> Swap rows $r$ and $s$, and let $\tau$ be the transposition exchanging $r$ and $s$. Then $b_{i,j}=a_{\tau(i),j}$, so each product for $B$ is $\prod_i a_{\tau(i),\sigma(i)}$. Reindexing with $k=\tau(i)$ gives $\prod_k a_{k,\pi(k)}$, where $\pi=\sigma\circ\tau$. As $\sigma$ runs over $S_n$, so does $\pi$, and $\operatorname{sgn}(\sigma)=-\operatorname{sgn}(\pi)$. Every term therefore changes sign. Since $\det A^T=\det A$, the result also holds for columns. $\blacksquare$</p>
+<p><strong>Corollary.</strong> If two rows of $A$ are identical, swapping them leaves $A$ unchanged, so $\det A=-\det A$, which gives $\det A=0$ (for real or complex entries).</p>
+<p><strong>Worked example.</strong> Compute</p>
+$$\det A,\qquad A=\begin{pmatrix}0&0&3\\0&2&5\\4&1&7\end{pmatrix}.$$
+<p>Swapping rows 1 and 3 produces an upper triangular matrix:</p>
+$$B=\begin{pmatrix}4&1&7\\0&2&5\\0&0&3\end{pmatrix},\qquad \det B=4\cdot2\cdot3=24.$$
+<p>One swap was used, so $\det A=-24$.</p>
+<p><strong>Problem-solving application.</strong> Gaussian elimination often requires swaps to place a nonzero pivot. If you use $k$ swaps, along with row replacements (which do not change the determinant), to reach an upper triangular matrix $U$, then</p>
+$$\det A=(-1)^k\prod_{i=1}^n u_{ii}.$$
+<p><em>Problem.</em> Evaluate $\det M$ for</p>
+$$M=\begin{pmatrix}0&1&2\\1&0&3\\2&3&4\end{pmatrix}.$$
+<p><em>Solution.</em> The top-left entry is $0$, so swap rows 1 and 2:</p>
+$$\begin{pmatrix}1&0&3\\0&1&2\\2&3&4\end{pmatrix}.$$
+<p>Apply $R_3\to R_3-2R_1$, then $R_3\to R_3-3R_2$:</p>
+$$U=\begin{pmatrix}1&0&3\\0&1&2\\0&0&-8\end{pmatrix}.$$
+<p>With $k=1$, $\det M=(-1)^1(1)(1)(-8)=8$.</p>
+<p><strong>Watch for this.</strong> Count <em>interchanges</em>, not rows moved. Cycling three rows, $(R_1,R_2,R_3)\to(R_2,R_3,R_1)$, moves every row but equals two swaps, so the determinant is unchanged. Also, swapping one pair of rows <em>and</em> one pair of columns gives $(-1)^2=1$ times the original determinant.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

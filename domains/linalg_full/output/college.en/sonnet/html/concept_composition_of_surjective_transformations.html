@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composition Of Surjective Transformations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="composition-of-surjective-transformations">Composition Of Surjective Transformations</h2>
+<p>A linear transformation $T: U \to V$ is <strong>surjective</strong> (onto) if every $\mathbf{v} \in V$ equals $T(\mathbf{u})$ for at least one $\mathbf{u} \in U$. The <strong>composition</strong> of $T$ with $S: V \to W$ is the map $S \circ T: U \to W$ given by $(S \circ T)(\mathbf{u}) = S(T(\mathbf{u}))$.</p>
+<p><strong>Theorem.</strong> If $T: U \to V$ and $S: V \to W$ are surjective linear transformations, then $S \circ T$ is a surjective linear transformation.</p>
+<p><strong>Proof.</strong> A composition of linear maps is linear, so only surjectivity needs checking. Take any $\mathbf{w} \in W$. Since $S$ is surjective, there is a $\mathbf{v} \in V$ with $S(\mathbf{v}) = \mathbf{w}$. Since $T$ is surjective, there is a $\mathbf{u} \in U$ with $T(\mathbf{u}) = \mathbf{v}$. Therefore $(S \circ T)(\mathbf{u}) = S(\mathbf{v}) = \mathbf{w}$. $\blacksquare$</p>
+<p>The proof works <strong>backward</strong>: start at the target, pull it back through $S$, then pull that result back through $T$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $T: \mathbb{R}^3 \to \mathbb{R}^2$ and $S: \mathbb{R}^2 \to \mathbb{R}$ be</p>
+$$T(x,y,z) = (x+z,\; y-z), \qquad S(a,b) = a+2b.$$
+<p>Then $(S \circ T)(x,y,z) = x + 2y - z$. To find an input that produces an arbitrary $c \in \mathbb{R}$, work backward:</p>
+<li>Solve $S(a,b) = c$. One choice is $(a,b) = (c,0)$.</li>
+<li>Solve $T(x,y,z) = (c,0)$. One choice is $(x,y,z) = (c,0,0)$.</li>
+<p>Check: $(S \circ T)(c,0,0) = c$. Since $c$ was arbitrary, $S \circ T$ is surjective.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1.</strong> Let $A$ be a $3 \times 4$ matrix of rank $3$ and $B$ a $2 \times 3$ matrix of rank $2$. Does $BA\mathbf{x} = \mathbf{w}$ have a solution for every $\mathbf{w} \in \mathbb{R}^2$?</p>
+<p><strong>Solution.</strong> A matrix map is surjective exactly when its rank equals its number of rows. Thus $\mathbf{x} \mapsto A\mathbf{x}$ and $\mathbf{y} \mapsto B\mathbf{y}$ are both surjective. By the theorem, so is $\mathbf{x} \mapsto BA\mathbf{x}$. A solution always exists, and $\operatorname{rank}(BA) = 2$, without computing any entries.</p>
+<p><strong>Problem 2.</strong> If $S \circ T$ is surjective, must both $S$ and $T$ be surjective?</p>
+<p><strong>Solution.</strong> $S$ must be: every $\mathbf{w}$ can be written as $S(T(\mathbf{u}))$, so it is an output of $S$. However, $T$ need not be. Define $T: \mathbb{R} \to \mathbb{R}^2$ by $T(t) = (t,0)$ and $S: \mathbb{R}^2 \to \mathbb{R}$ by $S(a,b) = a$. Then $(S \circ T)(t) = t$ is surjective, but $T$ misses $(0,1)$. The converse of the theorem is therefore false.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

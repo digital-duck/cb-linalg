@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Multiplication Properties | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matrix-multiplication-properties">Matrix Multiplication Properties</h2>
+<p><strong>Definition.</strong> Let $A$ be $m\times n$, let $c$ be a scalar, and let $B, C$ have sizes for which each expression below is defined. The product is $(AB)_{ij}=\sum_{k} A_{ik}B_{kj}$.</p>
+<p><strong>Theorem.</strong></p>
+<li><strong>Zero and identity:</strong> $A0=0$, $0A=0$, and $AI_n=A=I_mA$.</li>
+<li><strong>Distributivity:</strong> $A(B+C)=AB+AC$ and $(B+C)D=BD+CD$.</li>
+<li><strong>Scalars:</strong> $c(AB)=(cA)B=A(cB)$.</li>
+<li><strong>Associativity:</strong> $(AB)C=A(BC)$.</li>
+<li><strong>Conjugation and transpose:</strong> $\overline{AB}=\bar A\,\bar B$, $(AB)^T=B^TA^T$, and $(AB)^<em>=B^</em>A^<em>$, where $A^</em>=\bar A^{\,T}$.</li>
+<li><strong>Inner products:</strong> with $\langle u,v\rangle=u^<em>v$, we have $\langle Au,v\rangle=\langle u,A^</em>v\rangle$.</li>
+<p><strong>Proof of associativity.</strong> Finite sums may be reordered, so</p>
+$$[(AB)C]_{ij}=\sum_l\Big(\sum_k A_{ik}B_{kl}\Big)C_{lj}=\sum_k A_{ik}\Big(\sum_l B_{kl}C_{lj}\Big)=[A(BC)]_{ij}.$$
+<p>Property 6 then follows from property 5: $\langle Au,v\rangle=(Au)^<em>v=u^</em>(A^*v)$.</p>
+<p>Commutativity is <strong>not</strong> on the list: in general $AB\neq BA$. Also, $AB=0$ does not force $A=0$ or $B=0$.</p>
+<p><strong>Worked example.</strong> Let</p>
+$$A=\begin{pmatrix}1&i\\0&2\end{pmatrix},\quad u=\begin{pmatrix}1\\1\end{pmatrix},\quad v=\begin{pmatrix}i\\1\end{pmatrix}.$$
+<p>Then $Au=(1+i,\;2)^T$, so $\langle Au,v\rangle=(1-i)(i)+(2)(1)=3+i$.</p>
+<p>Alternatively, $A^<em>=\begin{pmatrix}1&0\\-i&2\end{pmatrix}$ and $A^</em>v=(i,\;3)^T$, so $\langle u,A^*v\rangle=i+3$. The two sides agree.</p>
+<p><strong>Problem-solving application.</strong> Suppose $A$ and $B$ are $n\times n$ and $x$ is in $\mathbb{C}^n$. How should you compute $ABx$?</p>
+<li>$(AB)x$ forms a matrix product first, using $n^3$ scalar multiplications, then $n^2$ more.</li>
+<li>$A(Bx)$ uses two matrix–vector products, for only $2n^2$.</li>
+<p>Associativity guarantees identical answers in exact arithmetic. For $n=1000$, the second method needs $2\times10^6$ multiplications instead of about $10^9$, roughly 500 times fewer.</p>
+<p><strong>Try it.</strong> Show that $A^<em>A$ is Hermitian and that $\langle x,A^</em>Ax\rangle\ge 0$.</p>
+<p><em>Solution:</em> By property 5, $(A^<em>A)^</em>=A^<em>(A^</em>)^<em>=A^</em>A$. By property 6,</p>
+$$\langle x,A^*Ax\rangle=\langle Ax,Ax\rangle=\|Ax\|^2\ge0.$$
+<p>No entries were needed. This fact underlies least-squares fitting, where $A^<em>A$ appears in the normal equations $A^</em>Ax=A^*b$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Diagonalization | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-linalg/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-diagonalization">Orthonormal Diagonalization</h2>
+<p><strong>定义.</strong> 设 $A\in\mathbb{C}^{n\times n}$。若存在酉矩阵 $U$（即 $U^*U=I$）和对角矩阵 $D$，使得</p>
+$$A = UDU^*,$$
+<p>则称 $A$ <strong>可酉对角化</strong>（正交规范对角化）。$U$ 的列是 $A$ 的一组标准正交特征向量，$D$ 的对角元是对应的特征值。实矩阵情形下，若 $U$ 可取实正交矩阵 $Q$，则 $A=QDQ^T$。</p>
+<p><strong>定理（谱定理）.</strong> $A$ 可酉对角化 $\iff$ $A$ 是正规矩阵，即 $A^<em>A=AA^</em>$。</p>
+<p><strong>证明.</strong> $(\Rightarrow)$ 若 $A=UDU^<em>$，则 $A^</em>A=U\bar{D}DU^<em>$，$AA^</em>=UD\bar{D}U^*$。对角矩阵可交换，故两者相等。</p>
+<p>$(\Leftarrow)$ 由 Schur 分解，$A=UTU^<em>$，其中 $T$ 为上三角矩阵，且 $T$ 也是正规的。比较 $T^</em>T$ 与 $TT^*$ 的第 $(1,1)$ 元：</p>
+$$|t_{11}|^2=\sum_{j=1}^n |t_{1j}|^2,$$
+<p>故第一行的非对角元全为零。对其余行依次归纳，可知 $T$ 是对角矩阵。$\qquad\blacksquare$</p>
+<p>因此，Hermite 矩阵、实对称矩阵、酉矩阵都可酉对角化。</p>
+<p><strong>例题.</strong> 对角化 $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$。</p>
+<p>$A$ 实对称，故正规。由 $\det(A-\lambda I)=(\lambda-1)(\lambda-3)=0$ 得 $\lambda_1=3,\ \lambda_2=1$。对应的单位特征向量为 $q_1=\tfrac{1}{\sqrt2}(1,1)^T$ 和 $q_2=\tfrac{1}{\sqrt2}(1,-1)^T$。于是</p>
+$$Q=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad D=\begin{pmatrix}3&0\\0&1\end{pmatrix},\quad A=QDQ^T.$$
+<p><strong>解题应用.</strong> 求 $A^{10}$。由于 $Q^TQ=I$，有 $A^{10}=QD^{10}Q^T$，无需求逆，也无需反复做矩阵乘法：</p>
+$$A^{10}=\frac12\begin{pmatrix}3^{10}+1&3^{10}-1\\3^{10}-1&3^{10}+1\end{pmatrix}=\begin{pmatrix}29525&29524\\29524&29525\end{pmatrix}.$$
+<p><strong>解题步骤：</strong></p>
+<li>检验 $A^<em>A=AA^</em>$。若不成立，则不能酉对角化（但仍可能普通对角化）。</li>
+<li>求特征值。</li>
+<li>求每个特征空间的基；重特征值对应的基需用 Gram–Schmidt 正交化。</li>
+<li>将全部单位特征向量按列组成 $U$，特征值按相同顺序排入 $D$。</li>
+<p><strong>练习.</strong> 判断 $B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 能否酉对角化。提示：$B$ 是实正交矩阵，故正规；但其特征值为 $\pm i$，所以必须在 $\mathbb{C}$ 上进行。</p>
+<pre class="mermaid">flowchart TD
+    A["方阵 A"] --> B{"A*A = AA* ?"}
+    B -->|否| C["不能酉对角化"]
+    B -->|是| D["求特征值"]
+    D --> E["求各特征空间的基"]
+    E --> F["组内正交化并单位化"]
+    F --> G["得到 A = UDU*"]</pre>
+<p><em>图：判断并构造酉对角化的流程。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

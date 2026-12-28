@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformations Take Zero To Zero | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformations-take-zero-to-zero">Linear Transformations Take Zero To Zero</h2>
+<p><strong>定义回顾.</strong> 设 $V, W$ 是同一数域上的向量空间。映射 $T: V \to W$ 称为<strong>线性变换</strong>，如果对所有 $\mathbf{u}, \mathbf{v} \in V$ 和任意标量 $c$，都有</p>
+$$T(\mathbf{u}+\mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad T(c\mathbf{v}) = cT(\mathbf{v}).$$
+<p><strong>定理.</strong> 若 $T: V \to W$ 是线性变换，则 $T(\mathbf{0}_V) = \mathbf{0}_W$。</p>
+<p><strong>证明.</strong> 任何向量乘以标量 $0$ 都得到零向量。利用齐次性：</p>
+$$T(\mathbf{0}_V) = T(0 \cdot \mathbf{0}_V) = 0 \cdot T(\mathbf{0}_V) = \mathbf{0}_W. \qquad \blacksquare$$
+<p>注意两个零向量可能属于不同的空间。例如 $T: \mathbb{R}^3 \to \mathbb{R}^2$ 把 $(0,0,0)$ 送到 $(0,0)$。</p>
+<p><strong>逆否命题是一个快速判别法：</strong> 若 $T(\mathbf{0}_V) \neq \mathbf{0}_W$，则 $T$ 一定不是线性的。</p>
+<h3 id="例题">例题</h3>
+<p>判断 $T(x,y) = (x+1,\ 2y)$ 是否为线性变换。</p>
+<p>代入零向量：$T(0,0) = (1,0) \neq (0,0)$。因此 $T$ 不是线性变换，无需再检验加法和数乘。</p>
+<p><strong>警告：逆命题不成立。</strong> 考虑 $S: \mathbb{R} \to \mathbb{R}$，$S(x) = x^2$。虽然 $S(0)=0$，但 $S(2\cdot 1) = 4$，而 $2S(1) = 2$，所以 $S$ 不是线性的。“零映到零”只是线性的<strong>必要条件</strong>，而非充分条件。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题.</strong> 常数 $a, b$ 取何值时，下面的映射 $T: \mathbb{R}^3 \to \mathbb{R}^2$ 是线性变换？</p>
+$$T(x,y,z) = \big(x + 2y + a,\ \ 3z + (b-2)xy\big)$$
+<p><strong>第一步：用零向量筛选。</strong> $T(0,0,0) = (a, 0)$，故必须有 $a = 0$。</p>
+<p><strong>第二步：检查零向量测试看不到的部分。</strong> 参数 $b$ 在原点处消失了，需要另行检验。取 $\mathbf{v} = (1,1,0)$，比较第二个分量：</p>
+<li>$T(2\mathbf{v})$ 的第二个分量为 $4(b-2)$；</li>
+<li>$2T(\mathbf{v})$ 的第二个分量为 $2(b-2)$。</li>
+<p>两者相等当且仅当 $b = 2$。</p>
+<p><strong>第三步：验证充分性。</strong> 当 $a=0,\ b=2$ 时，$T(x,y,z) = (x+2y,\ 3z)$，可写成矩阵乘法：</p>
+$$T(\mathbf{v}) = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}\mathbf{v}.$$
+<p>矩阵乘法满足可加性和齐次性，所以 $T$ 是线性的。</p>
+<p><strong>解题策略：</strong> 先用 $T(\mathbf{0})$ 做排除；通过测试后，仍须证明两条线性性质，或找出一个反例。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

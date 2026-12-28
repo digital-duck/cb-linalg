@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformation Scalar Multiplication | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformation-scalar-multiplication">Linear Transformation Scalar Multiplication</h2>
+<p><strong>Definition.</strong> Let $V$ and $W$ be vector spaces over the same field of scalars $F$ (such as $\mathbb{R}$), let $T: V \to W$ be a linear transformation, and let $c \in F$. The <strong>scalar multiple</strong> $cT: V \to W$ is defined pointwise by</p>
+$$(cT)(\mathbf{v}) = c\,T(\mathbf{v}) \quad \text{for all } \mathbf{v} \in V.$$
+<p>In words, apply $T$ first, then scale the output by $c$.</p>
+<p><strong>Theorem.</strong> $cT$ is linear.</p>
+<p><strong>Proof.</strong> For any $\mathbf{u}, \mathbf{v} \in V$ and $a \in F$,</p>
+$$(cT)(a\mathbf{u}+\mathbf{v}) = c\,\big(aT(\mathbf{u}) + T(\mathbf{v})\big) = a\,(cT)(\mathbf{u}) + (cT)(\mathbf{v}).$$
+<p>The first equality uses the linearity of $T$. The second uses distributivity and the fact that scalars commute ($ca = ac$). $\blacksquare$</p>
+<p>It follows that if $T$ has matrix $A$ in chosen bases, then $cT$ has matrix $cA$ in the same bases: every entry is multiplied by $c$.</p>
+<p><strong>Worked example.</strong> Let $T: \mathbb{R}^2 \to \mathbb{R}^3$ be $T(x,y) = (x+2y,\; 3x,\; -y)$. Find $-2T$ and evaluate it at $(4,1)$.</p>
+<p>Scaling each output component gives $(-2T)(x,y) = (-2x-4y,\; -6x,\; 2y)$. In matrix form,</p>
+$$-2A = \begin{bmatrix} -2 & -4 \\ -6 & 0 \\ 0 & 2 \end{bmatrix}.$$
+<p>Therefore $(-2T)(4,1) = (-12, -24, 2)$. As a check, $T(4,1) = (6, 12, -1)$, and multiplying by $-2$ gives the same result.</p>
+<p><strong>Problem-solving application.</strong> A <em>projection</em> is a linear map $P: V \to V$ satisfying $P(P(\mathbf{v})) = P(\mathbf{v})$: projecting twice changes nothing. If $P$ is a nonzero projection, for which scalars $c$ is $cP$ also a projection?</p>
+<p><em>Strategy:</em> apply the defining condition to $cP$ and use linearity to pull out the scalars:</p>
+$$(cP)\big((cP)(\mathbf{v})\big) = c^2 P(P(\mathbf{v})) = c^2 P(\mathbf{v}).$$
+<p>We need this to equal $cP(\mathbf{v})$ for every $\mathbf{v}$, so $(c^2 - c)P(\mathbf{v}) = \mathbf{0}$. Since $P$ is nonzero, some $P(\mathbf{v}) \neq \mathbf{0}$, which forces $c(c-1) = 0$. Thus only $c = 0$ or $c = 1$ works.</p>
+<p>The lesson is that scalar multiplication always preserves <em>linearity</em>, but not necessarily other properties.</p>
+<p><strong>Try it.</strong> Show that if $c \neq 0$, then $cT$ has the same kernel and image as $T$. What happens to each when $c = 0$?</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

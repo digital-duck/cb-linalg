@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subspace | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="subspace">Subspace</h2>
+<p><strong>Definition.</strong> Let $V$ be a vector space over a field of scalars $F$ (think $F=\mathbb{R}$). A subset $W \subseteq V$ is a <strong>subspace</strong> of $V$ if $W$ is itself a vector space under the addition and scalar multiplication of $V$.</p>
+<p>Checking every vector space axiom would be tedious. Most of them, such as commutativity and distributivity, are automatically inherited from $V$, which leaves a short test.</p>
+<p><strong>Theorem TSS (Testing Subsets for Subspaces).</strong> $W \subseteq V$ is a subspace if and only if:</p>
+<li>$W \neq \varnothing$,</li>
+<li>$\mathbf{u},\mathbf{v}\in W \implies \mathbf{u}+\mathbf{v}\in W$,</li>
+<li>$\alpha\in F,\ \mathbf{u}\in W \implies \alpha\mathbf{u}\in W$.</li>
+<p><em>Proof.</em> A subspace satisfies all three by definition. Conversely, assume all three and pick $\mathbf{u}\in W$. By (3), $0\mathbf{u}=\mathbf{0}\in W$ and $(-1)\mathbf{u}=-\mathbf{u}\in W$. So $W$ has a zero vector and additive inverses, (2) and (3) give closure, and the remaining axioms are inherited from $V$. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Is $W=\{(x,y,z)\in\mathbb{R}^3 : x-2y+z=0\}$ a subspace?</p>
+<li><strong>Nonempty:</strong> $(0,0,0)$ satisfies the equation.</li>
+<li><strong>Addition:</strong> Take $\mathbf{u}=(x_1,y_1,z_1)$ and $\mathbf{v}=(x_2,y_2,z_2)$ in $W$. Then</li>
+$$(x_1+x_2)-2(y_1+y_2)+(z_1+z_2) = (x_1-2y_1+z_1)+(x_2-2y_2+z_2)=0.$$
+<li><strong>Scaling:</strong> $\alpha x_1-2\alpha y_1+\alpha z_1=\alpha(x_1-2y_1+z_1)=0$.</li>
+<p>So $W$ is a subspace: a plane through the origin.</p>
+<p><strong>Problem-solving application.</strong> To disprove that a set is a subspace, one concrete failure is enough. Check $\mathbf{0}$ first, then look for a closure counterexample.</p>
+<p>| Set | Verdict | Reason | |---|---|---| | $\{(x,y): y=x+1\}$ | No | Misses $(0,0)$ | | $\{(x,y): x\ge 0,\ y\ge 0\}$ | No | $(-1)(1,1)$ leaves the set | | $\{(x,y): xy=0\}$ | No | $(1,0)+(0,1)=(1,1)$ leaves the set |</p>
+<p>The last two contain $\mathbf{0}$, so passing that check alone proves nothing.</p>
+<p>A powerful shortcut is to recognize a set as the solution set of a <strong>homogeneous</strong> system $A\mathbf{x}=\mathbf{0}$. It is always a subspace of $\mathbb{R}^n$, where $n$ is the number of columns of $A$, because $A\mathbf{0}=\mathbf{0}$ and $A(\alpha\mathbf{u}+\mathbf{v})=\alpha A\mathbf{u}+A\mathbf{v}=\mathbf{0}$.</p>
+<p><strong>Try it:</strong> Is the set of polynomials $p$ of degree at most 2 with $p(1)=0$ a subspace of $P_2$? (Yes: the zero polynomial qualifies, and $(\alpha p+q)(1)=\alpha p(1)+q(1)=0$.) What if the condition is $p(1)=3$? (No: the zero polynomial fails.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

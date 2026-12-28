@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inverse Of Invertible Transformation Is Linear | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inverse-of-invertible-transformation-is-linear">Inverse Of Invertible Transformation Is Linear</h2>
+<p><strong>Theorem.</strong> Let $T: V \to W$ be a linear transformation between vector spaces over the same field. If $T$ is invertible, then $T^{-1}: W \to V$ is also linear.</p>
+<p>Invertible means there is a function $T^{-1}$ with $T^{-1}(T(\mathbf{v})) = \mathbf{v}$ for all $\mathbf{v} \in V$ and $T(T^{-1}(\mathbf{w})) = \mathbf{w}$ for all $\mathbf{w} \in W$. The definition only promises that $T^{-1}$ is a <em>function</em>. The theorem says it automatically respects addition and scalar multiplication.</p>
+<p><strong>Proof.</strong> Take $\mathbf{w}_1, \mathbf{w}_2 \in W$ and a scalar $c$. Let $\mathbf{v}_i = T^{-1}(\mathbf{w}_i)$, so $T(\mathbf{v}_i) = \mathbf{w}_i$. By linearity of $T$,</p>
+$$T(c\mathbf{v}_1 + \mathbf{v}_2) = cT(\mathbf{v}_1) + T(\mathbf{v}_2) = c\mathbf{w}_1 + \mathbf{w}_2.$$
+<p>Applying $T^{-1}$ to both sides gives</p>
+$$c\,T^{-1}(\mathbf{w}_1) + T^{-1}(\mathbf{w}_2) = T^{-1}(c\mathbf{w}_1 + \mathbf{w}_2). \qquad \blacksquare$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $T(x, y) = (2x + y,\; 5x + 3y)$. Its standard matrix is</p>
+$$A = \begin{bmatrix} 2 & 1 \\ 5 & 3 \end{bmatrix}, \qquad \det A = 1 \neq 0,$$
+<p>so $T$ is invertible. Since the theorem guarantees $T^{-1}$ is linear, it must also have a matrix, namely $A^{-1}$:</p>
+$$A^{-1} = \begin{bmatrix} 3 & -1 \\ -5 & 2 \end{bmatrix}, \qquad T^{-1}(a, b) = (3a - b,\; -5a + 2b).$$
+<p>Check: $T(1, 2) = (4, 11)$, and $T^{-1}(4, 11) = (1, 2)$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> An invertible linear map $T: \mathbb{R}^2 \to \mathbb{R}^2$ satisfies $T(\mathbf{p}) = (1, 0)$ and $T(\mathbf{q}) = (0, 1)$, where $\mathbf{p} = (4, 1)$ and $\mathbf{q} = (7, 2)$. Find the input that produces the output $(3, -2)$.</p>
+<p><strong>Solution.</strong> You do not need a formula for $T$. We want $T^{-1}(3, -2)$, and because $T^{-1}$ is linear,</p>
+$$T^{-1}(3, -2) = 3\,T^{-1}(1, 0) - 2\,T^{-1}(0, 1) = 3\mathbf{p} - 2\mathbf{q} = (-2, -1).$$
+<p><strong>Strategy.</strong> When you know which inputs produce the basis vectors, decompose the target output in that basis and combine those inputs with the same coefficients. This also shows that the columns of $A^{-1}$ are $\mathbf{p}$ and $\mathbf{q}$.</p>
+<p><strong>Caution.</strong> The theorem assumes invertibility. The projection $P(x, y) = (x, 0)$ is linear, but it sends both $(1, 0)$ and $(1, 1)$ to $(1, 0)$. It therefore has no inverse function, linear or otherwise.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

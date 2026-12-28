@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Four Subspace Dimensions | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="four-subspace-dimensions">Four Subspace Dimensions</h2>
+<p><strong>Definition.</strong> Let $A$ be a real $m \times n$ matrix of rank $r$. It has four fundamental subspaces:</p>
+<p>| Subspace | Notation | Lives in | Dimension | |---|---|---|---| | Column space | $C(A)$ | $\mathbb{R}^m$ | $r$ | | Null space | $N(A)$ | $\mathbb{R}^n$ | $n-r$ | | Row space | $C(A^T)$ | $\mathbb{R}^n$ | $r$ | | Left null space | $N(A^T)$ | $\mathbb{R}^m$ | $m-r$ |</p>
+<p><strong>Theorem.</strong> The dimensions are those in the table.</p>
+<p><strong>Proof.</strong> Row reduce $A$ to reduced row echelon form $R$, and let $r$ be the number of pivots.</p>
+<li>The pivot columns of $A$ form a basis for $C(A)$, so its dimension is $r$.</li>
+<li>Row operations preserve the row space, and the $r$ nonzero rows of $R$ are independent, so $\dim C(A^T)=r$.</li>
+<li>Each of the $n-r$ free variables gives one independent special solution of $A\mathbf{x}=\mathbf{0}$, and these span $N(A)$.</li>
+<li>Applying this result to $A^T$, which has $m$ columns and rank $r$, gives $\dim N(A^T)=m-r$. $\blacksquare$</li>
+<p><strong>Worked example.</strong> Find all four dimensions and a basis for each null space:</p>
+$$A=\begin{bmatrix}1&2&0&1\\0&0&1&3\\1&2&1&4\end{bmatrix} \;\longrightarrow\; R=\begin{bmatrix}1&2&0&1\\0&0&1&3\\0&0&0&0\end{bmatrix}$$
+<p>There are two pivots, so $r=2$ with $m=3$ and $n=4$. Thus $C(A)$ and $C(A^T)$ each have dimension $2$, $N(A)$ has dimension $4-2=2$, and $N(A^T)$ has dimension $3-2=1$.</p>
+<p>Setting the free variables $(x_2,x_4)$ to $(1,0)$ and then $(0,1)$ gives the basis $(-2,1,0,0)$ and $(-1,0,-3,1)$ for $N(A)$. Since row 3 equals row 1 plus row 2, the vector $\mathbf{y}=(1,1,-1)$ satisfies $\mathbf{y}^TA=\mathbf{0}$, so it is a basis for $N(A^T)$.</p>
+<p><strong>Problem-solving application.</strong> These dimensions let you predict how a system behaves, often without knowing its entries.</p>
+<p><em>Problem:</em> $A$ is $5\times 7$, and the solutions of $A\mathbf{x}=\mathbf{0}$ have $3$ free parameters. Is $A\mathbf{x}=\mathbf{b}$ solvable for every $\mathbf{b}$?</p>
+<p><em>Solution:</em></p>
+<li>From $n-r=3$, we get $r=7-3=4$.</li>
+<li>$C(A)$ is a 4-dimensional subspace of $\mathbb{R}^5$, so it cannot fill $\mathbb{R}^5$. The answer is <strong>no</strong>.</li>
+<li>Since $m-r=1$, a valid $\mathbf{b}$ must satisfy exactly one independent condition, $\mathbf{y}^T\mathbf{b}=0$.</li>
+<li>When a solution exists, there are infinitely many, because $N(A)$ is nontrivial.</li>
+<p>For the worked example, that solvability condition is $b_1+b_2-b_3=0$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Power Via Diagonalization | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matrix-power-via-diagonalization">Matrix Power Via Diagonalization</h2>
+<p>A square matrix $A$ is <strong>diagonalizable</strong> if $A = SDS^{-1}$, where the columns of $S$ are linearly independent eigenvectors of $A$ and $D$ is the diagonal matrix of the corresponding eigenvalues, in the same order.</p>
+<p><strong>Theorem.</strong> If $A = SDS^{-1}$, then $A^k = SD^kS^{-1}$ for every integer $k \ge 1$.</p>
+<p><strong>Proof.</strong> The case $k=1$ is given. If the formula holds for $k$, then</p>
+$$A^{k+1} = A^kA = (SD^kS^{-1})(SDS^{-1}) = SD^k(S^{-1}S)DS^{-1} = SD^{k+1}S^{-1}. \qquad \blacksquare$$
+<p>The payoff is that $D^k$ only requires raising each diagonal entry $\lambda_i$ to the $k$th power. Instead of repeated matrix multiplication, you compute scalar powers and then multiply by $S$ and $S^{-1}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find $A^k$ for $A = \begin{pmatrix}4&1\\2&3\end{pmatrix}$.</p>
+<p><strong>Eigenvalues:</strong> $\det(A-\lambda I) = \lambda^2-7\lambda+10 = 0$, so $\lambda = 5, 2$.</p>
+<p><strong>Eigenvectors:</strong> $(1,1)^T$ for $\lambda=5$ and $(1,-2)^T$ for $\lambda=2$. Therefore</p>
+$$S=\begin{pmatrix}1&1\\1&-2\end{pmatrix},\quad D=\begin{pmatrix}5&0\\0&2\end{pmatrix},\quad S^{-1}=\frac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}.$$
+<p><strong>Multiply:</strong></p>
+$$A^k = SD^kS^{-1} = \frac13\begin{pmatrix}2\cdot5^k+2^k & 5^k-2^k\\ 2\cdot5^k-2^{k+1} & 5^k+2^{k+1}\end{pmatrix}.$$
+<p><strong>Check:</strong> setting $k=1$ recovers $A$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Find a closed formula for the Fibonacci numbers, where $F_0=0$, $F_1=1$, and $F_{k+1}=F_k+F_{k-1}$.</p>
+<p><strong>Model it as a matrix power.</strong> Let $Q=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. By induction,</p>
+$$Q^k=\begin{pmatrix}F_{k+1}&F_k\\F_k&F_{k-1}\end{pmatrix}.$$
+<p><strong>Diagonalize.</strong> The characteristic equation $\lambda^2-\lambda-1=0$ gives $\varphi=\frac{1+\sqrt5}{2}$ and $\psi=\frac{1-\sqrt5}{2}$, with eigenvectors $(\varphi,1)^T$ and $(\psi,1)^T$.</p>
+<p><strong>Extract the needed entry.</strong> You don't need all of $Q^k$. The lower-left entry of $SD^kS^{-1}$ is</p>
+$$F_k=\frac{\varphi^k-\psi^k}{\sqrt5}.$$
+<p>For $k=10$, this gives $F_{10}=55$.</p>
+<p><strong>Interpret.</strong> Since $|\psi|<1$, the $\psi^k$ term fades, so $F_k$ grows like $\varphi^k/\sqrt5$.</p>
+<p><strong>Watch the limits.</strong> Not every matrix is diagonalizable: $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has only one independent eigenvector. Also, floating-point powers of irrational eigenvalues accumulate rounding error. For exact large Fibonacci numbers, apply the recurrence $F_{k+1}=F_k+F_{k-1}$ using integer arithmetic.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

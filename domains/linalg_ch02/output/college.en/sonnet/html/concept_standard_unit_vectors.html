@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Unit Vectors | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-unit-vectors">Standard Unit Vectors</h2>
+<p><strong>Definition.</strong> In $\mathbb{R}^n$, the <strong>standard unit vector</strong> $\mathbf{e}_j$ (for $j = 1, \dots, n$) has a $1$ in position $j$ and $0$ elsewhere. Its $i$-th entry is the Kronecker delta:</p>
+$$(\mathbf{e}_j)_i = \delta_{ij} = \begin{cases} 1 & i = j \\ 0 & i \neq j \end{cases}$$
+<p>These vectors are the columns of the identity matrix, $I_n = [\,\mathbf{e}_1 \; \mathbf{e}_2 \; \cdots \; \mathbf{e}_n\,]$. Each has length $1$, and distinct ones are perpendicular: $\mathbf{e}_i \cdot \mathbf{e}_j = \delta_{ij}$.</p>
+<p><strong>Theorem.</strong> Every $\mathbf{x} \in \mathbb{R}^n$ can be written in exactly one way as a linear combination of $\mathbf{e}_1, \dots, \mathbf{e}_n$.</p>
+<p><em>Proof.</em> For any scalars $c_j$, the sum $\sum_j c_j \mathbf{e}_j$ has $i$-th entry $\sum_j c_j \delta_{ij} = c_i$. So the sum equals $\mathbf{x}$ if and only if $c_i = x_i$ for every $i$. $\blacksquare$</p>
+<p>Thus the standard unit vectors form a <strong>basis</strong> for $\mathbb{R}^n$. Two consequences make them powerful tools:</p>
+<li>$\mathbf{e}_j \cdot \mathbf{x} = x_j$ (they extract components).</li>
+<li>$A\mathbf{e}_j$ is the $j$-th column of the matrix $A$.</li>
+<p><strong>Worked example.</strong> Write $\mathbf{x} = (4, -2, 7)$ in terms of standard unit vectors, and find $A\mathbf{e}_2$ for</p>
+$$A = \begin{bmatrix} 1 & 5 & 0 \\ 3 & -1 & 2 \\ 6 & 4 & 8 \end{bmatrix}.$$
+<p>Reading off the components gives $\mathbf{x} = 4\mathbf{e}_1 - 2\mathbf{e}_2 + 7\mathbf{e}_3$. Since $\mathbf{e}_2 = (0,1,0)$, the product $A\mathbf{e}_2$ selects the second column: $(5, -1, 4)$. Similarly, $\mathbf{e}_3 \cdot \mathbf{x} = 7$.</p>
+<p><strong>Problem-solving application.</strong> <em>A linear transformation $T: \mathbb{R}^2 \to \mathbb{R}^3$ satisfies $T(1,0) = (2,1,0)$ and $T(0,1) = (-1,3,5)$. Find $T(3,4)$ and a formula for $T$.</em></p>
+<p><strong>Strategy:</strong> A linear map is completely determined by what it does to the standard unit vectors, because</p>
+$$T(\mathbf{x}) = T\Big(\sum_j x_j \mathbf{e}_j\Big) = \sum_j x_j T(\mathbf{e}_j).$$
+<p>So place the images $T(\mathbf{e}_j)$ in the columns of a matrix:</p>
+$$A = \begin{bmatrix} 2 & -1 \\ 1 & 3 \\ 0 & 5 \end{bmatrix}.$$
+<p>Then $T(3,4) = 3(2,1,0) + 4(-1,3,5) = (2, 15, 20)$, and in general</p>
+$$T(x_1, x_2) = (2x_1 - x_2,\; x_1 + 3x_2,\; 5x_2).$$
+<p><strong>Takeaway:</strong> To find the matrix of any linear transformation, ask where each $\mathbf{e}_j$ goes. For example, a $90^\circ$ counterclockwise rotation sends $\mathbf{e}_1 \to \mathbf{e}_2$ and $\mathbf{e}_2 \to -\mathbf{e}_1$, so its matrix is $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Representation Of Combinations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matrix-representation-of-combinations">Matrix Representation Of Combinations</h2>
+<p><strong>Definition.</strong> Fix ordered bases $\mathcal{B}, \mathcal{C}, \mathcal{D}$ for finite-dimensional vector spaces $U, V, W$. For a linear map $T: U \to V$, the matrix $[T]_{\mathcal{B}}^{\mathcal{C}}$ is defined by</p>
+$$[T(u)]_{\mathcal{C}} = [T]_{\mathcal{B}}^{\mathcal{C}}\,[u]_{\mathcal{B}} \quad \text{for all } u \in U.$$
+<p><strong>Theorem.</strong> For linear maps $S, T: U \to V$, a scalar $c$, and $R: V \to W$:</p>
+<li>$[S+T]_{\mathcal{B}}^{\mathcal{C}} = [S]_{\mathcal{B}}^{\mathcal{C}} + [T]_{\mathcal{B}}^{\mathcal{C}}$</li>
+<li>$[cT]_{\mathcal{B}}^{\mathcal{C}} = c\,[T]_{\mathcal{B}}^{\mathcal{C}}$</li>
+<li>$[R \circ T]_{\mathcal{B}}^{\mathcal{D}} = [R]_{\mathcal{C}}^{\mathcal{D}}\,[T]_{\mathcal{B}}^{\mathcal{C}}$</li>
+<p><strong>Proof of (3).</strong> For every $u \in U$,</p>
+$$[R(T(u))]_{\mathcal{D}} = [R]_{\mathcal{C}}^{\mathcal{D}}[T(u)]_{\mathcal{C}} = [R]_{\mathcal{C}}^{\mathcal{D}}[T]_{\mathcal{B}}^{\mathcal{C}}[u]_{\mathcal{B}}.$$
+<p>A matrix satisfying this for all $u$ is unique, so (3) follows. Parts (1) and (2) follow similarly because taking coordinates is linear. Note that the middle basis $\mathcal{C}$ must match.</p>
+<p><strong>Worked example.</strong> In $\mathbb{R}^2$ with the standard basis, let $T$ rotate vectors $90^\circ$ counterclockwise and let $R$ reflect across the $x$-axis:</p>
+$$[T] = \begin{pmatrix}0&-1\\1&0\end{pmatrix}, \qquad [R] = \begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+<p>"Rotate, then reflect" is $R \circ T$, so the rightmost matrix acts first:</p>
+$$[R\circ T] = [R][T] = \begin{pmatrix}0&-1\\-1&0\end{pmatrix}.$$
+<p>Reversing the order gives $[T][R] = \begin{pmatrix}0&1\\1&0\end{pmatrix}$, a different transformation.</p>
+<p><strong>Problem-solving application.</strong> Let $P_2$ be the polynomials of degree at most 2, with basis $\{1, x, x^2\}$. Find all $p \in P_2$ satisfying $L(p) = p'' + 2p' - 3p = -3x^2 + x$.</p>
+<p>Rather than guessing, build $L$ from the differentiation operator $D$. Since $D(1)=0$, $D(x)=1$, and $D(x^2)=2x$, these coordinates form the columns of $[D]$:</p>
+$$[D]=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}.$$
+<p>By the theorem,</p>
+$$[L] = [D]^2 + 2[D] - 3I = \begin{pmatrix}-3&2&2\\0&-3&4\\0&0&-3\end{pmatrix}.$$
+<p>Now solve $[L](a,b,c)^T = (0,1,-3)^T$ by back substitution:</p>
+<li>$-3c=-3$, so $c=1$.</li>
+<li>$-3b+4c=1$, so $b=1$.</li>
+<li>$-3a+2b+2c=0$, so $a=\tfrac{4}{3}$.</li>
+<p>Thus $p(x) = x^2 + x + \tfrac43$. It is the only solution in $P_2$, since the triangular matrix $[L]$ has nonzero diagonal entries and is therefore invertible. A differential equation has become a small linear system.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

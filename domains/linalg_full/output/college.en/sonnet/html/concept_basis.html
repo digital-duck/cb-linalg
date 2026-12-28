@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basis | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="basis">Basis</h2>
+<p><strong>Definition.</strong> Let $V$ be a vector space over a field $F$ (here usually $\mathbb{R}$). A set $B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\} \subset V$ is a <strong>basis</strong> if:</p>
+<li><strong>It is linearly independent:</strong> $c_1\mathbf{b}_1 + \cdots + c_n\mathbf{b}_n = \mathbf{0}$ forces every $c_i = 0$.</li>
+<li><strong>It spans $V$:</strong> every $\mathbf{v} \in V$ can be written as $\mathbf{v} = c_1\mathbf{b}_1 + \cdots + c_n\mathbf{b}_n$.</li>
+<p>Spanning means you have <em>enough</em> raw materials; independence means none are <em>redundant</em>.</p>
+<p><strong>Unique Representation Theorem.</strong> If $B$ is a basis, each $\mathbf{v} \in V$ has exactly one set of coefficients.</p>
+<p><em>Proof.</em> Spanning gives existence. If $\mathbf{v} = \sum c_i\mathbf{b}_i = \sum d_i\mathbf{b}_i$, then $\sum (c_i - d_i)\mathbf{b}_i = \mathbf{0}$. Independence forces $c_i = d_i$. $\blacksquare$</p>
+<p>These coefficients are the <strong>coordinates</strong> $[\mathbf{v}]_B$. Every basis of a finite-dimensional space has the same number of vectors, called its <strong>dimension</strong>.</p>
+<p><strong>Worked example.</strong> Is $B = \{(1,1), (1,-1)\}$ a basis of $\mathbb{R}^2$? Find the coordinates of $\mathbf{v} = (5,1)$.</p>
+<p>Solve $c_1(1,1) + c_2(1,-1) = (x,y)$:</p>
+$$c_1 + c_2 = x, \qquad c_1 - c_2 = y \;\;\Rightarrow\;\; c_1 = \tfrac{x+y}{2},\; c_2 = \tfrac{x-y}{2}.$$
+<p>A solution exists for every $(x,y)$, so $B$ spans. Setting $x=y=0$ gives only $c_1=c_2=0$, so $B$ is independent. Thus $B$ is a basis, and $[\mathbf{v}]_B = (3,2)$. Check: $3(1,1) + 2(1,-1) = (5,1)$.</p>
+<p><strong>Problem-solving application.</strong> <em>Find a basis for the solution space of $x + 2y - z = 0$ in $\mathbb{R}^3$.</em></p>
+<p><em>Step 1: Parametrize.</em> Solve for $x = -2y + z$, with $y = s$ and $z = t$ free.</p>
+<p><em>Step 2: Separate the parameters.</em></p>
+$$(x,y,z) = s(-2,1,0) + t(1,0,1).$$
+<p><em>Step 3: Verify.</em> The two vectors span the solution space by construction. They are independent because $s(-2,1,0) + t(1,0,1) = \mathbf{0}$ forces $s=0$ (second entry) and $t=0$ (third entry).</p>
+<p>So $\{(-2,1,0), (1,0,1)\}$ is a basis, and the solution space is a plane of dimension 2.</p>
+<p><strong>Strategy to remember.</strong> For $n$ vectors in $\mathbb{R}^n$, place them as columns of a matrix $A$. They form a basis exactly when $\det A \neq 0$. In the worked example, $\det A = -2 \neq 0$. If the number of vectors is not $n$, they cannot be a basis of $\mathbb{R}^n$: too few cannot span, and too many cannot be independent.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

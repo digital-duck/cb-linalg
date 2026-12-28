@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Set | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-set">Orthonormal Set</h2>
+<p><strong>定义。</strong> 设 $V$ 是实内积空间。若向量组 $\{v_1,\dots,v_k\}$ 满足</p>
+$$\langle v_i,v_j\rangle=\delta_{ij}=\begin{cases}1, & i=j\\ 0, & i\neq j\end{cases}$$
+<p>则称它为<strong>标准正交集</strong>（orthonormal set）：向量两两正交，且每个向量的范数都等于 1。非零向量组成的正交集，只需将每个向量除以自身范数（归一化），即可化为标准正交集。</p>
+<p><strong>定理。</strong> 若 $u=\sum_{i=1}^k c_iv_i$，则 $c_i=\langle u,v_i\rangle$。</p>
+<p><strong>证明。</strong> 两边与 $v_j$ 作内积：$\langle u,v_j\rangle=\sum_i c_i\langle v_i,v_j\rangle=c_j$。$\qquad\blacksquare$</p>
+<p><strong>推论：</strong> 取 $u=0$，得所有 $c_j=0$，故标准正交集必线性无关。</p>
+<h3 id="例题">例题</h3>
+<p>在 $\mathbb{R}^3$ 中取</p>
+$$v_1=\tfrac13(1,2,2),\quad v_2=\tfrac13(2,1,-2),\quad v_3=\tfrac13(2,-2,1)$$
+<p>验证：$\|v_1\|^2=\frac{1+4+4}{9}=1$，$v_1\cdot v_2=\frac{2+2-4}{9}=0$；其余同理。三个线性无关的向量构成 $\mathbb{R}^3$ 的一组<strong>标准正交基</strong>。</p>
+<p>将 $u=(3,6,9)$ 用这组基表示时，无需解线性方程组，只要计算三个点积：</p>
+$$c_1=u\cdot v_1=11,\quad c_2=u\cdot v_2=-2,\quad c_3=u\cdot v_3=1$$
+<p>所以 $u=11v_1-2v_2+v_3$。检验长度：$11^2+(-2)^2+1^2=126=\|u\|^2$。</p>
+<h3 id="解题应用-投影与最短距离">解题应用：投影与最短距离</h3>
+<p><strong>问题：</strong> 求 $u$ 到平面 $W=\mathrm{span}\{v_1,v_2\}$ 的最近点及距离。</p>
+<p><strong>思路：</strong> 当 $\{v_1,\dots,v_k\}$ 是 $W$ 的标准正交基时，正交投影为</p>
+$$\mathrm{proj}_W u=\sum_{i=1}^k\langle u,v_i\rangle v_i$$
+<p>余量 $u-\mathrm{proj}_W u$ 与每个 $v_i$ 都正交，由勾股定理可知该投影就是 $W$ 中离 $u$ 最近的点。</p>
+<p><strong>求解：</strong></p>
+$$\mathrm{proj}_W u=11v_1-2v_2=\tfrac13(7,20,26)$$
+$$\text{距离}=\|u-\mathrm{proj}_W u\|=\|v_3\|=1$$
+<p><strong>易错提醒：</strong> 上述投影公式要求基是标准正交的。若直接使用正交但未归一化的向量 $w_i$，每一项必须改为 $\dfrac{\langle u,w_i\rangle}{\langle w_i,w_i\rangle}w_i$。</p>
+<p><strong>练习：</strong> 将 $\{(1,1,0),(1,-1,0)\}$ 归一化，并求 $(4,2,5)$ 在其张成平面上的投影。（答案：$(4,2,0)$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

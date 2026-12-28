@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More Vectors Than Size | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="more-vectors-than-size">More Vectors Than Size</h2>
+<p><strong>定理（向量个数超过维数）</strong>：设 $v_1,\dots,v_n\in\mathbb{C}^m$。若 $n>m$，则这组向量必定<strong>线性相关</strong>，即存在不全为零的复数 $c_1,\dots,c_n$，使得</p>
+$$c_1v_1+c_2v_2+\cdots+c_nv_n=0.$$
+<p><strong>证明</strong>：以这些向量为列，构造 $m\times n$ 矩阵 $A=[\,v_1\ \cdots\ v_n\,]$，上式即齐次方程组 $Ac=0$。对 $A$ 做行化简，每行至多有一个主元，所以主元个数 $r\le m<n$。因此至少有 $n-r\ge n-m\ge 1$ 个自由变量。令某个自由变量等于 $1$，就得到一个非零解 $c$。$\qquad\blacksquare$</p>
+<p>直观地说，$n$ 个未知数只受至多 $m$ 个独立方程约束，必然留有自由度。</p>
+<h3 id="例题">例题</h3>
+<p>在 $\mathbb{C}^2$ 中取</p>
+$$v_1=\begin{pmatrix}1\\ i\end{pmatrix},\quad v_2=\begin{pmatrix}i\\ 1\end{pmatrix},\quad v_3=\begin{pmatrix}2\\ 0\end{pmatrix}.$$
+<p>这里 $3>2$，所以它们一定线性相关。下面找出具体的相关关系。由 $c_1v_1+c_2v_2+c_3v_3=0$ 得</p>
+$$\begin{cases}c_1+ic_2+2c_3=0\\ ic_1+c_2=0\end{cases}$$
+<p>由第二式得 $c_2=-ic_1$，代入第一式得 $2c_1+2c_3=0$，即 $c_3=-c_1$。取 $c_1=1$，得</p>
+$$v_1-iv_2-v_3=0.$$
+<p>代回原向量验算，两个分量都为零。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：不计算即可判断。</strong> $\mathbb{C}^4$ 中的任意 $5$ 个向量必线性相关，与具体数值无关。</p>
+<p><strong>应用二：判断解是否唯一。</strong> 设 $A$ 是 $3\times 5$ 矩阵，且 $Ax=b$ 有一个解 $x_0$。由于 $5$ 个列向量位于 $\mathbb{C}^3$ 中，存在 $z\ne 0$ 使 $Az=0$。于是对任意 $t\in\mathbb{C}$，</p>
+$$A(x_0+tz)=b,$$
+<p>所以该方程组有无穷多个解。注意前提是解存在：定理本身并不保证 $Ax=b$ 有解。</p>
+<p><strong>常见误区</strong>：逆命题不成立。$n\le m$ <strong>并不</strong>保证线性无关。例如 $\mathbb{C}^3$ 中的两个向量 $u$ 与 $iu$ 满足 $i\cdot u-1\cdot(iu)=0$，仍然线性相关。</p>
+<p><strong>练习</strong>：$\mathbb{C}^m$ 中一组线性无关的向量最多有几个？ <strong>解答</strong>：由定理知不超过 $m$ 个；而标准基 $e_1,\dots,e_m$ 恰好是 $m$ 个线性无关的向量，故最大值为 $m$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

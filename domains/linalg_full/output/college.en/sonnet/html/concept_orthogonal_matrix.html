@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthogonal Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthogonal-matrix">Orthogonal Matrix</h2>
+<p>A real $n \times n$ matrix $Q$ is <strong>orthogonal</strong> if</p>
+$$Q^{T}Q = I.$$
+<p>It is the real-entry case of a unitary matrix. Entry $(i,j)$ of $Q^TQ$ is the dot product $\mathbf{q}_i \cdot \mathbf{q}_j$ of columns $i$ and $j$, so the condition says the columns are <strong>orthonormal</strong>: each has length 1, and different columns are perpendicular. Since $Q$ is square, it follows that $Q^{-1} = Q^T$ and $QQ^T = I$, so the rows are orthonormal too.</p>
+<p><strong>Theorem.</strong> An orthogonal matrix preserves dot products, and therefore lengths and angles.</p>
+<p><strong>Proof.</strong> $(Q\mathbf{x})\cdot(Q\mathbf{y}) = (Q\mathbf{x})^T(Q\mathbf{y}) = \mathbf{x}^TQ^TQ\mathbf{y} = \mathbf{x}\cdot\mathbf{y}$. Setting $\mathbf{y}=\mathbf{x}$ gives $\|Q\mathbf{x}\| = \|\mathbf{x}\|$. $\blacksquare$</p>
+<p>Also, $1 = \det(Q^TQ) = (\det Q)^2$, so $\det Q = \pm 1$. A value of $+1$ indicates a rotation, while $-1$ indicates an orientation-reversing map, such as a reflection. The converse fails: a determinant of $\pm1$ does not guarantee orthogonality.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Is this matrix orthogonal?</p>
+$$Q = \frac13\begin{pmatrix}2&-2&1\\1&2&2\\2&1&-2\end{pmatrix}$$
+<p>Each column has length $\frac13\sqrt{9}=1$. The column dot products are</p>
+$$\mathbf{q}_1\cdot\mathbf{q}_2=\tfrac19(-4+2+2)=0,\quad \mathbf{q}_1\cdot\mathbf{q}_3=\tfrac19(2+2-4)=0,$$
+$$\mathbf{q}_2\cdot\mathbf{q}_3=\tfrac19(-2+4-2)=0.$$
+<p>So $Q$ is orthogonal. Expanding the determinant gives $\det Q=-1$, so $Q$ is not a pure rotation.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1.</strong> Solve $Q\mathbf{x}=\mathbf{b}$ for $\mathbf{b}=(3,6,9)^T$.</p>
+<p>No row reduction is needed. Multiply both sides by $Q^T$:</p>
+$$\mathbf{x}=Q^T\mathbf{b}=\frac13\begin{pmatrix}2&1&2\\-2&2&1\\1&2&-2\end{pmatrix}\begin{pmatrix}3\\6\\9\end{pmatrix}=\begin{pmatrix}10\\5\\-1\end{pmatrix}$$
+<p><strong>Check:</strong> $\|\mathbf{x}\|^2=126=\|\mathbf{b}\|^2$, as the theorem requires.</p>
+<p>For a general dense matrix, solving by elimination costs $O(n^3)$ operations. With a known orthogonal matrix, computing $Q^T\mathbf{b}$ costs only $O(n^2)$.</p>
+<p><strong>Problem 2.</strong> Find all $(a,b)$ that make $M=\begin{pmatrix}0.6&a\\0.8&b\end{pmatrix}$ orthogonal.</p>
+<p>The first column already has length 1. Perpendicularity requires $0.6a+0.8b=0$, so $(a,b)=t(-0.8,\,0.6)$. Unit length forces $t=\pm1$:</p>
+<li>$(a,b)=(-0.8,\,0.6)$ gives $\det M=+1$, a rotation.</li>
+<li>$(a,b)=(0.8,\,-0.6)$ gives $\det M=-1$, a reflection.</li>
+<p><strong>Strategy:</strong> impose perpendicularity first, then normalize, and use the determinant to classify the result.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rank Plus Nullity Is Domain Dimension | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rank-plus-nullity-is-domain-dimension">Rank Plus Nullity Is Domain Dimension</h2>
+<p><strong>定义。</strong> 设 $T:V\to W$ 是线性变换。其<strong>核</strong>为 $\ker T=\{v\in V: T(v)=0\}$，<strong>像</strong>为 $\operatorname{Im}T=\{T(v):v\in V\}$。<strong>零度</strong> $\operatorname{nullity}T=\dim\ker T$，<strong>秩</strong> $\operatorname{rank}T=\dim\operatorname{Im}T$。</p>
+<p><strong>定理（秩-零度定理）。</strong> 若 $V$ 是有限维的，则</p>
+$$\operatorname{rank}T+\operatorname{nullity}T=\dim V.$$
+<p><strong>证明。</strong> 设 $\dim V=n$，取 $\ker T$ 的一组基 $u_1,\dots,u_k$，并扩充为 $V$ 的基 $u_1,\dots,u_k,v_1,\dots,v_{n-k}$。只需证明 $T(v_1),\dots,T(v_{n-k})$ 是像的一组基。</p>
+<li><strong>张成：</strong> 任取 $v=\sum a_iu_i+\sum b_jv_j$。由于 $T(u_i)=0$，故 $T(v)=\sum b_jT(v_j)$。</li>
+<li><strong>线性无关：</strong> 若 $\sum c_jT(v_j)=0$，则 $\sum c_jv_j\in\ker T$，因而可写成 $\sum c_jv_j=\sum d_iu_i$。由 $V$ 的基线性无关，所有 $c_j=0$。</li>
+<p>因此 $\operatorname{rank}T=n-k$。$\qquad\blacksquare$</p>
+<p>直观上，定义域的 $n$ 个独立方向中，有些被压缩为零，其余的在像中保持独立。注意等式右边是<strong>定义域</strong>的维数，而不是陪域的维数。</p>
+<h3 id="例题">例题</h3>
+<p>设 $T(x)=Ax$，其中</p>
+$$A=\begin{pmatrix}1&2&0&1\\0&0&1&1\\1&2&1&2\end{pmatrix}.$$
+<p>第三行等于前两行之和，而前两行线性无关，故秩为 $2$。定义域是 $\mathbb R^4$，所以零度为 $4-2=2$。</p>
+<p>验证：解 $Ax=0$ 得 $x_1=-2x_2-x_4$，$x_3=-x_4$。核的一组基为 $(-2,1,0,0)^T$ 和 $(-1,0,-1,1)^T$，确实有两个向量。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>策略：</strong> 先找秩和零度中较容易求的那个，再用定理求另一个。</p>
+<p><strong>问题：</strong> 设 $P_3$ 为次数不超过 $3$ 的多项式空间，$T(p)=(p(0),p(1))$。求 $\ker T$ 的一组基。</p>
+<li>$\dim P_3=4$。</li>
+<li>对任意 $(a,b)$，多项式 $p(x)=a+(b-a)x$ 满足 $T(p)=(a,b)$，故 $T$ 是满射，秩为 $2$。</li>
+<li>因此零度为 $4-2=2$。</li>
+<li>$x(x-1)$ 和 $x^2(x-1)$ 都在核中且线性无关。个数恰好为 $2$，所以它们就是一组基，无需再解方程组。</li>
+<p><strong>快速判断：</strong> 对 $T:\mathbb R^5\to\mathbb R^3$，秩至多为 $3$，故零度至少为 $2$，$T$ 不可能是单射。对 $S:\mathbb R^4\to\mathbb R^6$，秩至多为 $4$，故 $S$ 不可能是满射。</p>
+<p><strong>练习：</strong> 求导算子 $D:P_3\to P_3$ 的核是什么？先求零度，再推出秩，并检验它是否与 $\operatorname{Im}D=P_2$ 一致。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

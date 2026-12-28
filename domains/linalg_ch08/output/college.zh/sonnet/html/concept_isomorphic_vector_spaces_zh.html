@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isomorphic Vector Spaces | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="isomorphic-vector-spaces">Isomorphic Vector Spaces</h2>
+<p><strong>定义.</strong> 设 $V,W$ 是同一数域 $F$ 上的向量空间。若线性变换 $T:V\to W$ 可逆（即既单射又满射），则称 $T$ 为<strong>同构</strong>（isomorphism）。存在同构时，称 $V$ 与 $W$ <strong>同构</strong>，记作 $V\cong W$。由于 $T$ 保持加法与数乘，线性相关性、基、维数等性质都能在两个空间之间原样对应。</p>
+<p><strong>定理.</strong> 对 $F$ 上的有限维向量空间，$V\cong W \iff \dim V=\dim W$。</p>
+<p><strong>证明.</strong> ($\Rightarrow$) 设 $T$ 是同构，$\{v_1,\dots,v_n\}$ 是 $V$ 的基。若 $\sum c_iT(v_i)=0$，则 $T(\sum c_iv_i)=0$。由单射性得 $\sum c_iv_i=0$，故所有 $c_i=0$。又由满射性，任意 $w\in W$ 可写成 $w=T(v)$，因此 $T(v_i)$ 张成 $W$。所以它们是 $W$ 的基，$\dim W=n$。</p>
+<p>($\Leftarrow$) 取两组基 $\{v_i\}_{i=1}^n$ 与 $\{w_i\}_{i=1}^n$，定义 $T(\sum c_iv_i)=\sum c_iw_i$。坐标的唯一性保证 $T$ 定义良好且为单射，线性与满射性可直接验证。$\qquad\blacksquare$</p>
+<p><strong>推论：</strong> 任何 $n$ 维空间都同构于 $F^n$。</p>
+<p><strong>例题.</strong> 设 $P_2$ 为次数不超过 2 的实系数多项式空间。定义</p>
+$$T(a+bx+cx^2)=(a,b,c)$$
+<p>$T$ 保持加法与数乘；$\ker T=\{0\}$，故为单射；任意 $(a,b,c)$ 都有原像，故为满射。因此 $P_2\cong\mathbb{R}^3$。</p>
+<p><strong>解题应用.</strong> 判断 $p_1=1+x,\ p_2=x+x^2,\ p_3=1+2x+x^2$ 是否线性无关。</p>
+<p><strong>思路：</strong> 通过同构把多项式问题转化为矩阵问题。将坐标向量按列排成矩阵并行化简：</p>
+$$\begin{pmatrix}1&0&1\\1&1&2\\0&1&1\end{pmatrix}\sim\begin{pmatrix}1&0&1\\0&1&1\\0&0&0\end{pmatrix}$$
+<p>秩为 $2<3$，故线性相关。第三列等于前两列之和，映回 $P_2$ 即得 $p_3=p_1+p_2$。这三个多项式张成的子空间维数为 2。</p>
+<p><strong>练习.</strong> 实 $2\times2$ 对称矩阵空间是否同构于 $P_2$？</p>
+<p><strong>提示与解答：</strong> 对称矩阵形如 $\begin{pmatrix}a&b\\b&c\end{pmatrix}$，有 3 个自由参数，维数为 3，因此与 $P_2$ 同构。相比之下，全体 $2\times2$ 实矩阵的维数为 4，不可能与 $P_2$ 同构。</p>
+<p><strong>注意：</strong> 同构只保证线性结构相同。多项式的求导、矩阵的乘法等额外运算，不会因为同构而自动在另一个空间中具有自然含义。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

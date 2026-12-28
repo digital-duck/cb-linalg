@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Basis Normal Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-basis-normal-matrix">Orthonormal Basis Normal Matrix</h2>
+<p><strong>定义。</strong> 若方阵 $A\in\mathbb{C}^{n\times n}$ 满足 $A^<em>A=AA^</em>$（$A^*$ 为共轭转置），则称 $A$ 为<strong>正规矩阵</strong>。厄米矩阵、酉矩阵和实反对称矩阵都是正规矩阵。</p>
+<p><strong>定理（谱定理）。</strong> $A$ 是正规矩阵，当且仅当 $\mathbb{C}^n$ 存在由 $A$ 的特征向量组成的标准正交基。等价地，$A=U\Lambda U^*$，其中 $U$ 为酉矩阵，$\Lambda$ 为对角矩阵。</p>
+<p><strong>证明。</strong>（⇒）由 Schur 分解，任意方阵都可写成 $A=UTU^<em>$，其中 $T$ 为上三角矩阵。由 $A$ 正规可得 $T^</em>T=TT^*$。比较两边的 $(1,1)$ 元：</p>
+$$|t_{11}|^2=\sum_{j=1}^{n}|t_{1j}|^2,$$
+<p>故 $t_{12}=\cdots=t_{1n}=0$。依次比较第 $2,\dots,n$ 个对角元，可知 $T$ 是对角矩阵。于是 $AU=UT$，即 $U$ 的各列就是标准正交的特征向量。</p>
+<p>（⇐）若 $A=U\Lambda U^<em>$，则 $A^</em>A=U\bar\Lambda\Lambda U^<em>=U\Lambda\bar\Lambda U^</em>=AA^*$。$\qquad\blacksquare$</p>
+<p><strong>例题。</strong> 取 $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。因 $A^*=-A$，故 $A$ 正规。解 $\det(A-\lambda I)=\lambda^2+1=0$，得 $\lambda=\pm i$。对应的单位特征向量为</p>
+$$u_1=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix},\qquad u_2=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}.$$
+<p>验证正交性：复内积 $u_1^*u_2=\tfrac12\,(1\cdot1+i\cdot i)=0$。注意第一个向量必须取共轭。</p>
+<p><strong>解题应用。</strong> 求 $A^{100}x$，其中 $x=(1,0)^T$。</p>
+<li><strong>投影求坐标。</strong> 基是标准正交的，无需解线性方程组，直接取 $c_k=u_k^*x$，得 $c_1=c_2=\tfrac{1}{\sqrt2}$。</li>
+<li><strong>逐方向作用。</strong></li>
+$$A^{100}x=\sum_k c_k\lambda_k^{100}u_k.$$
+<li><strong>化简。</strong> 由于 $i^{100}=(-i)^{100}=1$，所以 $A^{100}x=c_1u_1+c_2u_2=x$。</li>
+<p>这与几何直观一致：$A$ 表示旋转 $90^\circ$，旋转 $100$ 次恰好是 $25$ 整圈。</p>
+<p><strong>易错提醒。</strong> 若某个特征值是重根，在其特征子空间内任选的基未必正交，需先做 Gram–Schmidt 正交化。不同特征值对应的特征向量则自动正交。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Representation And Similarity | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-linalg/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matrix-representation-and-similarity">Matrix Representation And Similarity</h2>
+<p><strong>定义。</strong> 设 $V$ 是域 $F$ 上的 $n$ 维向量空间，$T:V\to V$ 是线性变换，$\mathcal B=\{b_1,\dots,b_n\}$ 是一组基。$T$ 在 $\mathcal B$ 下的<strong>矩阵表示</strong> $[T]_{\mathcal B}$，其第 $j$ 列是 $T(b_j)$ 的坐标向量 $[T(b_j)]_{\mathcal B}$，因此</p>
+$$[T(v)]_{\mathcal B}=[T]_{\mathcal B}[v]_{\mathcal B}.$$
+<p>若存在可逆矩阵 $P$ 使 $B=P^{-1}AP$，则称 $A$ 与 $B$ <strong>相似</strong>。</p>
+<p><strong>定理。</strong> 设 $\mathcal C=\{c_1,\dots,c_n\}$ 是另一组基，$P$ 的第 $j$ 列为 $[c_j]_{\mathcal B}$，则</p>
+$$[T]_{\mathcal C}=P^{-1}[T]_{\mathcal B}P.$$
+<p><strong>证明。</strong> 对任意 $v$，有 $[v]_{\mathcal B}=P[v]_{\mathcal C}$。于是</p>
+$$P[T(v)]_{\mathcal C}=[T(v)]_{\mathcal B}=[T]_{\mathcal B}[v]_{\mathcal B}=[T]_{\mathcal B}P[v]_{\mathcal C}.$$
+<p>两边左乘 $P^{-1}$ 即得结论。$\qquad\blacksquare$</p>
+<p>相似矩阵描述的是同一个变换，所以行列式、迹、秩和特征多项式都相同。反过来，这些量相同并不保证两个矩阵相似。</p>
+<p><strong>例题。</strong> 在标准基 $\mathcal B$ 下，$A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$。取新基 $c_1=(1,1)^T$，$c_2=(1,-2)^T$，求 $[T]_{\mathcal C}$。</p>
+<p>计算得 $Ac_1=(5,5)^T=5c_1$，$Ac_2=(2,-4)^T=2c_2$。逐列写出坐标：</p>
+$$[T]_{\mathcal C}=P^{-1}AP=\begin{pmatrix}5&0\\0&2\end{pmatrix},\quad P=\begin{pmatrix}1&1\\1&-2\end{pmatrix}.$$
+<p>选用特征向量作基，矩阵就化为对角形。</p>
+<p><strong>解题应用：计算高次幂。</strong> 求 $A^{5}(3,0)^T$。</p>
+<li><strong>换坐标：</strong> 解 $(3,0)^T=\alpha c_1+\beta c_2$，得 $\alpha=2,\ \beta=1$。</li>
+<li><strong>在新基下作用：</strong> 每个坐标分别乘以 $5^5$ 和 $2^5$。</li>
+<li><strong>换回原坐标：</strong></li>
+$$A^5\begin{pmatrix}3\\0\end{pmatrix}=2\cdot 3125\,c_1+32\,c_2=\begin{pmatrix}6282\\6186\end{pmatrix}.$$
+<p>一般地，$A^k=PD^kP^{-1}$，其中 $D=[T]_{\mathcal C}$。</p>
+<p><strong>自测。</strong> $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 与单位矩阵 $I$ 相似吗？两者的迹和行列式都相同，但对任意可逆 $P$ 都有 $P^{-1}IP=I$，所以它们<strong>不相似</strong>。判断时，不变量不同可以否定相似，不变量相同却不能证明相似。</p>
+<pre class="mermaid">flowchart LR
+    A["C 坐标下的 v"] -->|"左乘 P"| B["B 坐标下的 v"]
+    B -->|"左乘 B 基矩阵"| C["B 坐标下的 T(v)"]
+    C -->|"左乘 P 的逆"| D["C 坐标下的 T(v)"]
+    A -->|"左乘 C 基矩阵"| D</pre>
+<p><em>图示：直接用 $\mathcal C$ 基下的矩阵计算，与“换到 $\mathcal B$ 基、作用、再换回”两条路径结果相同。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

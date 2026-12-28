@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimension | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dimension-维数">Dimension（维数）</h2>
+<h3 id="定义">定义</h3>
+<p>若向量空间 $V$ 有一组由有限个向量组成的基，则基中向量的个数称为 $V$ 的<strong>维数</strong>，记作 $\dim V$。若 $V$ 不存在有限基，则称它是<strong>无限维</strong>的。约定 $\dim\{\mathbf 0\}=0$（空集是它的基）。</p>
+<p>这个定义要成立，必须保证不同的基含有同样多的向量。</p>
+<p><strong>定理（维数不变性）</strong> 有限维空间的任意两组基所含向量个数相同。</p>
+<p><strong>证明</strong> 先证：若 $v_1,\dots,v_m$ 张成 $V$，则任何 $n>m$ 个向量 $w_1,\dots,w_n$ 必线性相关。记 $w_j=\sum_{i=1}^m a_{ij}v_i$，则</p>
+$$\sum_{j=1}^n c_jw_j=\sum_{i=1}^m\Big(\sum_{j=1}^n a_{ij}c_j\Big)v_i .$$
+<p>齐次方程组 $\sum_j a_{ij}c_j=0$ 有 $m$ 个方程、$n>m$ 个未知数，故有非零解，因此各 $w_j$ 线性相关。现设两组基分别有 $m$ 和 $n$ 个向量。基既能张成空间又线性无关，所以 $n\le m$ 且 $m\le n$，即 $m=n$。$\blacksquare$</p>
+<p>例如 $\dim\mathbb R^n=n$；次数不超过 $n$ 的多项式空间 $P_n$ 的维数为 $n+1$；全体多项式构成的空间是无限维的。</p>
+<h3 id="例题">例题</h3>
+<p>求解空间 $W$ 的维数：</p>
+$$x+2y-z+w=0,\qquad 2x+4y-z+3w=0$$
+<p>第二式减去第一式的两倍，得 $z+w=0$。取自由变量 $y=s,\ w=t$，则 $z=-t$，$x=-2s-2t$，于是</p>
+$$(x,y,z,w)=s(-2,1,0,0)+t(-2,0,-1,1).$$
+<p>这两个向量张成 $W$ 且线性无关，故 $\dim W=2$。可见 $4$ 个未知数受到 $2$ 个独立约束，剩下 $2$ 个自由度。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>技巧一：个数对了，只需验证一半。</strong> 在 $n$ 维空间中，$n$ 个线性无关的向量自动构成基。</p>
+<p>问：$1,\ x-1,\ (x-1)^2$ 是否为 $P_2$ 的基？三者次数各不相同，因而线性无关；又 $\dim P_2=3$，所以是基，无需另证它们张成 $P_2$。例如 $x^2=1+2(x-1)+(x-1)^2$。</p>
+<p><strong>技巧二：用维数证明存在性。</strong> 对有限维子空间 $U,W$，有公式</p>
+$$\dim(U+W)=\dim U+\dim W-\dim(U\cap W).$$
+<p>问：$\mathbb R^3$ 中两个过原点的平面能否只交于原点？由于 $\dim(U+W)\le 3$，故</p>
+$$\dim(U\cap W)\ge 2+2-3=1.$$
+<p>因此不能，它们至少共享一条直线。整个推理无需写出任何平面方程。</p>
+<p><strong>注意：</strong> 维数依赖于标量域。$\mathbb C$ 作为复向量空间是 $1$ 维的，作为实向量空间则是 $2$ 维的（基为 $1,i$）。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

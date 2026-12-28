@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reduced Row Echelon Form | Linalg Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="reduced-row-echelon-form">Reduced Row Echelon Form</h2>
+<p>A matrix is in <strong>reduced row echelon form</strong> (RREF) when:</p>
+<li>All zero rows are at the bottom.</li>
+<li>The first nonzero entry of each nonzero row is a $1$, called a <strong>pivot</strong>.</li>
+<li>Each pivot lies to the right of the pivot in the row above.</li>
+<li>Each pivot is the only nonzero entry in its column.</li>
+<p><strong>Gauss-Jordan elimination</strong> reaches this form using three row operations: swapping rows, scaling a row by a nonzero number, and adding a multiple of one row to another. None of these changes a linear system's solutions.</p>
+<p><strong>Theorem (uniqueness).</strong> Every matrix $A$ is row-equivalent to exactly one RREF matrix $R$.</p>
+<p><em>Proof idea.</em> Elimination shows that $R$ exists. Row operations preserve the solutions of $A\mathbf{x}=\mathbf{0}$, and therefore all linear relations among the columns. Those relations determine $R$: pivot columns are the nonzero columns that are not combinations of earlier columns, the $j$-th pivot column has a $1$ in row $j$ and zeros elsewhere, and every other column's entries are the weights that build it from earlier pivot columns. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Solve $x+2y+z=4$, $2x+4y+3z=11$, $3x+6y+4z=15$.</p>
+$$\left[\begin{array}{ccc|c}1&2&1&4\\2&4&3&11\\3&6&4&15\end{array}\right]\xrightarrow[R_3-3R_1]{R_2-2R_1}\left[\begin{array}{ccc|c}1&2&1&4\\0&0&1&3\\0&0&1&3\end{array}\right]\xrightarrow[R_3-R_2]{R_1-R_2}\left[\begin{array}{ccc|c}1&2&0&1\\0&0&1&3\\0&0&0&0\end{array}\right]$$
+<p>Columns 1 and 3 contain pivots, so $x$ and $z$ are determined. The variable $y$ is <strong>free</strong>. Setting $y=t$ gives $(x,y,z)=(1-2t,\ t,\ 3)$, a line of solutions.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> For which $h$ and $k$ does this system have one, none, or infinitely many solutions?</p>
+$$x+y+z=2,\quad x+2y+3z=5,\quad 2x+3y+hz=k$$
+<p>Eliminate below the first pivot, then below the second:</p>
+$$\left[\begin{array}{ccc|c}1&1&1&2\\0&1&2&3\\0&0&h-4&k-7\end{array}\right]$$
+<p>Do not divide by $h-4$ until you know it is nonzero.</p>
+<li><strong>$h\neq 4$:</strong> There are three pivots, so the solution is <strong>unique</strong>.</li>
+<li><strong>$h=4,\ k\neq 7$:</strong> The last row says $0=k-7\neq 0$, so there is <strong>no solution</strong>.</li>
+<li><strong>$h=4,\ k=7$:</strong> The last row vanishes. Applying $R_1-R_2$ gives $x-z=-1$ and $y+2z=3$. With $z=t$, there are <strong>infinitely many solutions</strong>: $(-1+t,\ 3-2t,\ t)$.</li>
+<p><strong>Strategy.</strong> A pivot in the constant column means the system is inconsistent. Otherwise, it has a unique solution if every variable column has a pivot, and infinitely many (over $\mathbb{R}$) if any variable is free.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch1: Systems of Linear Equations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

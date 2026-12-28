@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equation Operations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="equation-operations">Equation Operations</h2>
+<p><strong>Definition.</strong> Two linear systems are <em>equivalent</em> if they have the same solution set. The three <strong>equation operations</strong> turn a system into an equivalent one:</p>
+<li><strong>Swap:</strong> interchange equations $E_i$ and $E_j$.</li>
+<li><strong>Scale:</strong> replace $E_i$ with $cE_i$, where $c \neq 0$.</li>
+<li><strong>Replace:</strong> replace $E_i$ with $E_i + cE_j$, where $j \neq i$.</li>
+<p><strong>Theorem.</strong> Each equation operation preserves the solution set.</p>
+<p><strong>Proof.</strong> Any solution of the old system satisfies the new one, since reordering, multiplying equal quantities by $c$, and adding equal quantities all preserve equality. Conversely, each operation can be undone by another: swap again, scale by $1/c$, or replace $E_i$ with $E_i + (-c)E_j$. So any solution of the new system also satisfies the old one. $\blacksquare$</p>
+<p>The conditions $c \neq 0$ and $j \neq i$ matter. Scaling by $0$ produces $0 = 0$, erasing information. "Adding" $-1$ times an equation to itself does the same.</p>
+<p><strong>Worked example.</strong> Solve</p>
+$$\begin{aligned} E_1&: & 2y + z &= 7\\ E_2&: & x + y + z &= 6\\ E_3&: & 2x + 3y + z &= 11 \end{aligned}$$
+<p>$E_1$ has no $x$, so <strong>swap</strong> $E_1 \leftrightarrow E_2$:</p>
+$$x+y+z=6,\quad 2y+z=7,\quad 2x+3y+z=11$$
+<p><strong>Replace</strong> $E_3$ with $E_3 - 2E_1$, giving $y - z = -1$. Then <strong>replace</strong> $E_2$ with $E_2 - 2E_3$, giving $3z = 9$. <strong>Scale</strong> by $\tfrac13$ to get $z = 3$. Back-substitution into $y - z = -1$ gives $y = 2$, and then $x + 2 + 3 = 6$ gives $x = 1$.</p>
+<p>Check in the original third equation: $2(1) + 3(2) + 3 = 11$ ✓.</p>
+<p><strong>Problem-solving application.</strong> For which $k$ does this system have solutions?</p>
+$$\begin{aligned} x + 2y &= 3\\ 3x + 6y &= k \end{aligned}$$
+<p>Replacing $E_2$ with $E_2 - 3E_1$ gives $0 = k - 9$.</p>
+<li>If $k \neq 9$, the equation is false, so the equivalent original system has <strong>no solution</strong>.</li>
+<li>If $k = 9$, it reads $0 = 0$, leaving only $x + 2y = 3$. There are <strong>infinitely many solutions</strong>: $(x, y) = (3 - 2t,\; t)$ for any real $t$.</li>
+<p><strong>Strategy.</strong> Use a leading variable with coefficient $1$ (swap or scale to get one), eliminate it from the equations below, and repeat with the remaining equations. This procedure is <em>Gaussian elimination</em>. Perform operations one at a time, or make sure each uses the <em>current</em> equations. Simultaneously replacing $E_1$ with $E_1 - E_2$ and $E_2$ with $E_2 - E_1$ yields two copies of the same information and can enlarge the solution set.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

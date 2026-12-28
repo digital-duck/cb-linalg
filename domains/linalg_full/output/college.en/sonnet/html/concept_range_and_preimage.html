@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range And Preimage | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-and-preimage">Range And Preimage</h2>
+<p>Let $T:V\to W$ be a linear transformation. The <strong>preimage</strong> of a vector $\mathbf{b}\in W$ is the set of all inputs that $T$ sends to $\mathbf{b}$:</p>
+$$T^{-1}(\{\mathbf{b}\})=\{\mathbf{x}\in V : T(\mathbf{x})=\mathbf{b}\}$$
+<p>The <strong>range</strong> of $T$ is the set of all outputs, $\operatorname{range}(T)=\{T(\mathbf{x}):\mathbf{x}\in V\}$. So $\mathbf{b}\in\operatorname{range}(T)$ exactly when its preimage is nonempty. The notation $T^{-1}$ here does <em>not</em> assume that $T$ is invertible.</p>
+<p><strong>Theorem.</strong> If $T(\mathbf{p})=\mathbf{b}$, then $T^{-1}(\{\mathbf{b}\})=\{\mathbf{p}+\mathbf{k}:\mathbf{k}\in\ker T\}$.</p>
+<p><strong>Proof.</strong> By linearity, $T(\mathbf{x})=\mathbf{b}$ holds exactly when $T(\mathbf{x}-\mathbf{p})=\mathbf{b}-\mathbf{b}=\mathbf{0}$, that is, when $\mathbf{x}-\mathbf{p}\in\ker T$. $\blacksquare$</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Let $T(\mathbf{x})=A\mathbf{x}$, where</p>
+$$A=\begin{bmatrix}1&2&1\\2&4&0\\3&6&1\end{bmatrix}$$
+<p>Find the preimage of $\mathbf{b}=(3,2,5)$.</p>
+<p>We solve $A\mathbf{x}=\mathbf{b}$. The second equation gives $x_1+2x_2=1$. The first then gives $x_3=2$. The third checks out: $3(1)+2=5$. Setting $x_2=t$,</p>
+$$T^{-1}(\{\mathbf{b}\})=\{(1,0,2)+t(-2,1,0):t\in\mathbb{R}\}$$
+<p>The preimage is a line, so $\mathbf{b}$ is in the range. For $(3,2,4)$, the third equation would require $5=4$. Its preimage is empty, so it is not in the range.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> For which $k$ is $(1,4,k)$ reachable by $T$? Among all inputs that produce it, which is shortest?</p>
+<p><strong>Step 1: Describe the range.</strong> For a general output $(b_1,b_2,b_3)$, the first two equations give $x_1+2x_2=b_2/2$ and $x_3=b_1-b_2/2$. Substituting into the third shows that a solution exists exactly when $b_3=b_1+b_2$. The range is therefore a plane in $\mathbb{R}^3$, and we need $k=5$.</p>
+<p><strong>Step 2: Find the preimage.</strong> Here $x_1+2x_2=2$ and $x_3=-1$, so $\mathbf{x}(t)=(2-2t,\;t,\;-1)$.</p>
+<p><strong>Step 3: Optimize over the preimage.</strong> Minimize</p>
+$$\|\mathbf{x}(t)\|^2=(2-2t)^2+t^2+1$$
+<p>Setting the derivative $10t-8$ to zero gives $t=0.8$. The shortest input is $(0.4,\,0.8,\,-1)$.</p>
+<p>Notice that this vector is orthogonal to the kernel direction $(-2,1,0)$. This is the geometric condition for the point on a solution line that is closest to the origin.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

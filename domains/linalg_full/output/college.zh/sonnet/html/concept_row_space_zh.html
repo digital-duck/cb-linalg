@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Row Space | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="row-space">Row Space</h2>
+<p><strong>定义</strong>　设 $A$ 是 $m\times n$ 矩阵，其行向量为 $\mathbf r_1,\dots,\mathbf r_m\in\mathbb R^n$。$A$ 的<strong>行空间</strong>是这些行的全部线性组合：</p>
+$$\operatorname{Row}(A)=\operatorname{span}\{\mathbf r_1,\dots,\mathbf r_m\}=\operatorname{Col}(A^{T})\subseteq\mathbb R^n$$
+<p><strong>定理</strong>　初等行变换不改变行空间。</p>
+<p><strong>证明</strong>　设 $B$ 由 $A$ 经一次行变换（交换两行、某行乘非零常数、某行加上另一行的倍数）得到。$B$ 的每一行都是 $A$ 各行的线性组合，故 $\operatorname{Row}(B)\subseteq\operatorname{Row}(A)$。行变换可逆，同理 $\operatorname{Row}(A)\subseteq\operatorname{Row}(B)$，所以两者相等。$\blacksquare$</p>
+<p>因此，$A$ 的行最简形 $R$ 中的<strong>非零行</strong>构成 $\operatorname{Row}(A)$ 的一组基，其个数就是秩 $\operatorname{rank}(A)$。</p>
+<p><strong>例题</strong>　求下列矩阵行空间的基与维数：</p>
+$$A=\begin{bmatrix}1&2&1&3\\2&4&0&2\\3&6&1&5\end{bmatrix}\longrightarrow R=\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{bmatrix}$$
+<p>所以一组基为 $\mathbf v_1=(1,2,0,1)$、$\mathbf v_2=(0,0,1,2)$，$\dim\operatorname{Row}(A)=2$。第三行化为零，是因为原矩阵中 $\mathbf r_3=\mathbf r_1+\mathbf r_2$。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题 1</strong>：$\mathbf b=(2,4,3,8)$ 是否属于 $\operatorname{Row}(A)$？</p>
+<p>设 $\mathbf b=c_1\mathbf v_1+c_2\mathbf v_2$。观察主元所在的第 1、3 个分量，只能有 $c_1=2$、$c_2=3$。再验证全部分量：$2\mathbf v_1+3\mathbf v_2=(2,4,3,8)$，因此 $\mathbf b$ 属于行空间。</p>
+<p><strong>问题 2</strong>：求与 $A$ 的每一行都正交的所有向量。</p>
+<p>这就是解 $A\mathbf x=\mathbf 0$。由 $R$ 得 $x_1=-2x_2-x_4$，$x_3=-2x_4$，故</p>
+$$\mathbf x=s(-2,1,0,0)+t(-1,0,-2,1)$$
+<p>这说明零空间是行空间的<strong>正交补</strong>：$\operatorname{Null}(A)=\operatorname{Row}(A)^{\perp}$。两者维数之和为 $2+2=4=n$。</p>
+<p><strong>易错提醒</strong>：行变换保持行空间，但一般<strong>会改变列空间</strong>。求列空间的基时，应回到原矩阵 $A$ 中选取主元列，而不能直接用 $R$ 的列。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

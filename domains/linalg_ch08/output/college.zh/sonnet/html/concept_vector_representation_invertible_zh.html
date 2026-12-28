@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Representation Invertible | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-representation-invertible">Vector Representation Invertible</h2>
+<p><strong>定义。</strong> 设 $V$ 是数域 $F$ 上的 $n$ 维向量空间，$B=\{\mathbf v_1,\dots,\mathbf v_n\}$ 是它的一组有序基。每个 $\mathbf v\in V$ 都可写成 $\mathbf v=c_1\mathbf v_1+\cdots+c_n\mathbf v_n$。<strong>向量表示</strong>映射 $\rho_B:V\to F^n$ 定义为</p>
+$$\rho_B(\mathbf v)=(c_1,\dots,c_n)^{T}.$$
+<p><strong>定理。</strong> $\rho_B$ 是可逆线性变换，即同构 $V\cong F^n$。</p>
+<p><strong>证明。</strong></p>
+<li><strong>线性：</strong> 设 $\mathbf u=\sum a_i\mathbf v_i$，$\mathbf w=\sum b_i\mathbf v_i$，则 $k\mathbf u+\mathbf w=\sum(ka_i+b_i)\mathbf v_i$，故 $\rho_B(k\mathbf u+\mathbf w)=k\rho_B(\mathbf u)+\rho_B(\mathbf w)$。</li>
+<li><strong>单射：</strong> 若 $\rho_B(\mathbf v)=\mathbf 0$，则 $\mathbf v=\sum 0\,\mathbf v_i=\mathbf 0$，即 $\ker\rho_B=\{\mathbf 0\}$。</li>
+<li><strong>满射：</strong> 任取 $(c_1,\dots,c_n)^T\in F^n$，向量 $\sum c_i\mathbf v_i$ 属于 $V$，且其表示正是该列向量。</li>
+<p>因此逆映射存在：$\rho_B^{-1}(c_1,\dots,c_n)^T=\sum c_i\mathbf v_i$。$\blacksquare$</p>
+<p><strong>意义。</strong> 线性相关性、张成、维数等问题，都可以从抽象空间 $V$ 搬到 $F^n$ 中用行化简解决，再用 $\rho_B^{-1}$ 翻译回来，结论保持不变。</p>
+<p><strong>例题。</strong> 在次数不超过 2 的多项式空间 $P_2$ 中取 $B=\{1,\,1+x,\,1+x+x^2\}$，求 $p(x)=4+3x+x^2$ 的表示。</p>
+<p>设 $p=c_1(1)+c_2(1+x)+c_3(1+x+x^2)$，比较系数：</p>
+$$c_1+c_2+c_3=4,\quad c_2+c_3=3,\quad c_3=1.$$
+<p>回代得 $\rho_B(p)=(1,2,1)^T$。验证：$1+2(1+x)+(1+x+x^2)=4+3x+x^2$。</p>
+<p><strong>解题应用。</strong> 判断 $q_1=1+x$，$q_2=x+x^2$，$q_3=1+2x+x^2$ 是否线性无关。</p>
+<p>改用标准基 $S=\{1,x,x^2\}$，将三个表示排成矩阵的列并行化简：</p>
+$$\begin{bmatrix}1&0&1\\1&1&2\\0&1&1\end{bmatrix}\sim\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}.$$
+<p>第三列没有主元，且第三列等于前两列之和。由于 $\rho_S$ 是单射，$F^3$ 中的关系可以拉回 $P_2$：$q_3=q_1+q_2$，所以三者<strong>线性相关</strong>。又因主元列有两个，$\dim\operatorname{span}\{q_1,q_2,q_3\}=2$，其一组基为 $\{q_1,q_2\}$。</p>
+<p><strong>方法小结：</strong> 选一组方便计算的基，用 $\rho_B$ 编码，在 $F^n$ 中运算，最后用 $\rho_B^{-1}$ 解码。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

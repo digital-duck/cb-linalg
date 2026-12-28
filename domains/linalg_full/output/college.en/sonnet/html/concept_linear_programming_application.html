@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Programming Application | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-programming-application">Linear Programming Application</h2>
+<p><strong>Linear programming</strong> finds the maximum or minimum of a linear <strong>objective function</strong> subject to linear <strong>constraints</strong>. In production problems, limited resources give inequalities. Turning pairs of them into equations locates the corners of the set of allowable plans, called the <strong>feasible region</strong>.</p>
+<p><strong>Corner Point Theorem.</strong> If the feasible region is nonempty and bounded, a linear objective attains its maximum and minimum at a corner.</p>
+<p><em>Why:</em> Along any line segment, a linear function changes at a constant rate, so one of the two endpoints is at least as large as every point between them. From any interior point, you can therefore move to the boundary without lowering the value, then along an edge to a corner. The same argument applies to minima.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A shop sells two trail mixes using 300 oz of nuts and 260 oz of dried fruit.</p>
+<p>| Per bag | Mix A ($x$ bags) | Mix B ($y$ bags) | |---|---|---| | Nuts | 6 oz | 3 oz | | Fruit | 2 oz | 5 oz | | Profit | \$4 | \$3 |</p>
+<p>Maximize $P = 4x + 3y$ subject to</p>
+$$6x + 3y \le 300,\qquad 2x + 5y \le 260,\qquad x, y \ge 0.$$
+<p>To find where both ingredients run out, solve the system $6x+3y=300$ and $2x+5y=260$. The solution is $(30, 40)$. The other corners come from intersecting boundary lines with the axes.</p>
+<p>| Corner | Profit | |---|---| | $(0,0)$ | \$0 | | $(50,0)$ | \$200 | | $(30,40)$ | <strong>\$240</strong> | | $(0,52)$ | \$156 |</p>
+<p>The shop should make 30 bags of A and 40 of B. Bag counts must be whole numbers, and this solution already is.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>New constraint.</strong> Suppose customers will buy at most 20 bags of Mix A, so $x \le 20$. The point $(30,40)$ is no longer feasible. Setting $x=20$ in the fruit equation gives $y=44$, and nut use is $252 \le 300$. The corners are now $(0,0)$, $(20,0)$, $(20,44)$, and $(0,52)$. The maximum is $P(20,44) = \$212$, with 48 oz of nuts left over.</p>
+<p><strong>Price change.</strong> Return to the original constraints, but raise Mix A's profit to \$7. Now $P(30,40)=\$330$, while $P(50,0)=\$350$. The best plan shifts to making only Mix A.</p>
+<p><strong>Strategy:</strong> define variables, write every constraint, find the feasible corners, and evaluate the objective at each. Always check that an intersection satisfies <em>all</em> the inequalities, because two boundary lines can cross outside the feasible region.</p>
+<p><strong>Try it:</strong> With the original constraints, what is the best plan if each mix earns \$5 per bag? Check your corner values: the maximum should be \$350.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

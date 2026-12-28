@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermitian Matrix | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hermitian-matrix">Hermitian Matrix</h2>
+<p><strong>定义。</strong> 复方阵 $A$ 若等于自身的伴随（即共轭转置 $A^\dagger=\overline{A}^{\mathsf T}$），即</p>
+$$A=A^\dagger\quad(\text{等价地 } a_{ij}=\overline{a_{ji}}),$$
+<p>则称 $A$ 为<strong>厄米矩阵</strong>（Hermitian matrix）。由此可知，对角元必为实数，非对角元关于主对角线互为共轭。实对称矩阵是它的特例。注意，这里的“伴随”不是由代数余子式构成的“伴随矩阵”。</p>
+<p><strong>核心定理。</strong> 厄米矩阵的特征值都是实数，且不同特征值对应的特征向量相互正交。</p>
+<p><strong>证明。</strong> 设 $A\mathbf v=\lambda\mathbf v$ 且 $\mathbf v\neq 0$，则 $\mathbf v^\dagger A\mathbf v=\lambda\,\mathbf v^\dagger\mathbf v$。左边的共轭等于 $\mathbf v^\dagger A^\dagger\mathbf v=\mathbf v^\dagger A\mathbf v$，故左边为实数。又 $\mathbf v^\dagger\mathbf v>0$，所以 $\lambda\in\mathbb R$。</p>
+<p>再设 $A\mathbf w=\mu\mathbf w$ 且 $\mu\neq\lambda$。一方面 $\mathbf v^\dagger A\mathbf w=\mu\,\mathbf v^\dagger\mathbf w$；另一方面 $\mathbf v^\dagger A\mathbf w=(A\mathbf v)^\dagger\mathbf w=\lambda\,\mathbf v^\dagger\mathbf w$。因此 $(\lambda-\mu)\mathbf v^\dagger\mathbf w=0$，即 $\mathbf v^\dagger\mathbf w=0$。$\blacksquare$</p>
+<p><strong>例题。</strong> 设</p>
+$$A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}.$$
+<p>它满足 $A=A^\dagger$。特征方程为</p>
+$$(2-\lambda)(3-\lambda)-(1-i)(1+i)=\lambda^2-5\lambda+4=0,$$
+<p>故 $\lambda_1=1,\ \lambda_2=4$。对应的特征向量可取</p>
+$$\mathbf v_1=\begin{pmatrix}1-i\\-1\end{pmatrix},\qquad \mathbf v_2=\begin{pmatrix}1\\1+i\end{pmatrix}.$$
+<p>验证正交性：$\mathbf v_1^\dagger\mathbf v_2=(1+i)(1)+(-1)(1+i)=0$。</p>
+<p><strong>解题应用：量子测量。</strong> 在量子力学中，可观测量用厄米算符表示，特征值就是可能的测量结果。若上述 $A$ 是某可观测量，系统处于态 $\psi=(1,0)^{\mathsf T}$，求各结果的概率与期望值。</p>
+<li>归一化特征向量：$\mathbf u_k=\mathbf v_k/\sqrt3$。</li>
+<li>由玻恩规则 $P(\lambda_k)=|\mathbf u_k^\dagger\psi|^2$，得 $P(1)=\dfrac{|1+i|^2}{3}=\dfrac23$，$P(4)=\dfrac13$。</li>
+<li>期望值为 $1\cdot\dfrac23+4\cdot\dfrac13=2$。</li>
+<li>检验：$\psi^\dagger A\psi=a_{11}=2$，结果一致。</li>
+<p><strong>练习。</strong> 利用谱分解 $A=\lambda_1\mathbf u_1\mathbf u_1^\dagger+\lambda_2\mathbf u_2\mathbf u_2^\dagger$ 计算 $A^n$。提示：正交归一性使交叉项全部为零，因此只需将每个特征值取 $n$ 次幂。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coefficient Matrix | Linalg Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coefficient-matrix-系数矩阵">Coefficient Matrix（系数矩阵）</h2>
+<p><strong>定义</strong>　对于含 $m$ 个方程、$n$ 个未知数的线性方程组</p>
+$$a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n=b_i,\qquad i=1,\dots,m$$
+<p>由系数 $a_{ij}$ 排成的 $m\times n$ 矩阵 $A=[a_{ij}]$ 称为<strong>系数矩阵</strong>。第 $i$ 行对应第 $i$ 个方程，第 $j$ 列对应未知数 $x_j$。于是整个方程组可简写为 $A\mathbf{x}=\mathbf{b}$。在 $A$ 右侧添上常数列 $\mathbf{b}$，得到<strong>增广矩阵</strong> $[A\mid\mathbf{b}]$。</p>
+<p><strong>例题</strong>　写出下列方程组的系数矩阵：</p>
+$$\begin{cases}2x-y+z=3\\ x+3z=10\\ 4y-z=5\end{cases}$$
+<p>先将未知数统一按 $x,y,z$ 的顺序对齐，缺失项的系数记为 $0$：</p>
+$$A=\begin{bmatrix}2&-1&1\\1&0&3\\0&4&-1\end{bmatrix},\quad \mathbf{x}=\begin{bmatrix}x\\y\\z\end{bmatrix},\quad \mathbf{b}=\begin{bmatrix}3\\10\\5\end{bmatrix}$$
+<p><strong>定理</strong>　当 $A$ 为 $n\times n$ 方阵时，$A\mathbf{x}=\mathbf{b}$ 有唯一解当且仅当 $\det A\neq 0$。</p>
+<p><em>证明</em>：若 $\det A\neq0$，则 $A$ 可逆，解只能是 $\mathbf{x}=A^{-1}\mathbf{b}$。反之，若 $\det A=0$，则存在 $\mathbf{v}\neq\mathbf{0}$ 使 $A\mathbf{v}=\mathbf{0}$。此时只要 $\mathbf{x}_0$ 是一个解，$\mathbf{x}_0+t\mathbf{v}$（$t$ 为任意实数）也都是解，因此解不可能唯一。$\blacksquare$</p>
+<p>上例中 $\det A=-21\neq0$，故有唯一解，可验证为 $(x,y,z)=(1,2,3)$。</p>
+<p><strong>解题应用</strong>　讨论 $k$ 和 $c$ 取何值时，下列方程组有唯一解、无解或有无穷多解：</p>
+$$\begin{cases}x+2y=3\\3x+ky=c\end{cases}$$
+<p>第一步，只看系数矩阵：</p>
+$$\det\begin{bmatrix}1&2\\3&k\end{bmatrix}=k-6$$
+<p>因此当 $k\neq6$ 时，无论 $c$ 为何值，都有唯一解。</p>
+<p>第二步，当 $k=6$ 时行列式为零，需结合常数项判断。对增广矩阵作行变换 $R_2\to R_2-3R_1$：</p>
+$$\left[\begin{array}{cc|c}1&2&3\\0&0&c-9\end{array}\right]$$
+<li>若 $c\neq9$：第二行表示 $0=c-9$，矛盾，<strong>无解</strong>。</li>
+<li>若 $c=9$：两个方程等价，令 $y=t$，得<strong>无穷多解</strong> $(3-2t,\;t)$。</li>
+<p><strong>方法要点</strong>：系数矩阵决定解是否唯一；当它不能保证唯一性时，再由常数项区分无解与无穷多解。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch1: Systems of Linear Equations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

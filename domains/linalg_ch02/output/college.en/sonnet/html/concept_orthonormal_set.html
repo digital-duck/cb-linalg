@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Set | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-set">Orthonormal Set</h2>
+<p><strong>Definition.</strong> Let $V$ be an inner product space with norm $\|v\| = \sqrt{\langle v, v\rangle}$. A set $\{e_1, \dots, e_k\} \subset V$ is <strong>orthonormal</strong> if</p>
+$$\langle e_i, e_j\rangle = \delta_{ij} = \begin{cases}1 & i=j\\ 0 & i\neq j\end{cases}$$
+<p>The case $i \neq j$ says the vectors are mutually orthogonal. The case $i=j$ says each has unit length. In $\mathbb{R}^n$, $\langle u, v\rangle = u\cdot v$.</p>
+<p><strong>Key theorem.</strong> If $v = \sum_{i=1}^k c_i e_i$, then $c_j = \langle v, e_j\rangle$ and $\|v\|^2 = \sum_i c_i^2$ (real case).</p>
+<p><em>Proof.</em> Take the inner product with $e_j$: $\langle v, e_j\rangle = \sum_i c_i \delta_{ij} = c_j$. Similarly, $\langle v, v\rangle = \sum_i\sum_j c_i c_j \delta_{ij} = \sum_i c_i^2$. $\qquad\blacksquare$</p>
+<p>Setting $v = 0$ forces every $c_j = 0$, so orthonormal sets are automatically linearly independent. Thus $n$ orthonormal vectors in an $n$-dimensional space form a basis.</p>
+<p><strong>Worked example.</strong> Turn the orthogonal set $u_1 = (3,4)$, $u_2 = (-4,3)$ into an orthonormal set, then express $v = (10,5)$ in it.</p>
+<li>Check orthogonality: $u_1\cdot u_2 = -12+12 = 0$.</li>
+<li>Normalize, using $\|u_1\| = \|u_2\| = 5$: $e_1 = (\tfrac35, \tfrac45)$, $e_2 = (-\tfrac45, \tfrac35)$.</li>
+<li>Find coordinates with dot products: $c_1 = v\cdot e_1 = 10$, $c_2 = v\cdot e_2 = -5$.</li>
+<p>So $v = 10e_1 - 5e_2$. As a check, $10^2 + (-5)^2 = 125 = 10^2 + 5^2$. No system of equations was needed.</p>
+<p><strong>Problem-solving application: closest point.</strong> For a subspace $W$ with orthonormal basis $\{e_i\}$, the point of $W$ closest to $v$ is the projection</p>
+$$\hat v = \sum_i \langle v, e_i\rangle e_i.$$
+<p><em>Problem:</em> Find the distance from $v = (1,2,3)$ to the plane spanned by $e_1 = \tfrac{1}{\sqrt2}(1,1,0)$ and $e_2 = (0,0,1)$.</p>
+<p><em>Solution:</em> These vectors are orthonormal. The coefficients are $\langle v,e_1\rangle = \tfrac{3}{\sqrt2}$ and $\langle v,e_2\rangle = 3$, so $\hat v = (1.5, 1.5, 3)$. The residual is $v - \hat v = (-0.5, 0.5, 0)$, which is orthogonal to both $e_1$ and $e_2$. The distance is $\|v-\hat v\| = \tfrac{1}{\sqrt2}$.</p>
+<p><strong>Watch out:</strong> the projection formula requires orthonormality. If the vectors are orthogonal but not unit length, divide each term by $\|u_i\|^2$. If they are not orthogonal, first apply the Gram–Schmidt process.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

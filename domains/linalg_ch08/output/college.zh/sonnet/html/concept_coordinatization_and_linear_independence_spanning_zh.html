@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinatization And Linear Independence Spanning | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-linalg/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coordinatization-and-linear-independence-spanning">Coordinatization And Linear Independence Spanning</h2>
+<p><strong>定义</strong>　设 $V$ 是 $n$ 维向量空间，$B=\{\mathbf{b}_1,\dots,\mathbf{b}_n\}$ 是一组有序基。每个 $\mathbf{v}\in V$ 可唯一写成 $\mathbf{v}=c_1\mathbf{b}_1+\dots+c_n\mathbf{b}_n$。<strong>坐标映射</strong> $\rho_B:V\to\mathbb{C}^n$ 定义为 $\rho_B(\mathbf{v})=[\mathbf{v}]_B=(c_1,\dots,c_n)^T$。</p>
+<p><strong>定理</strong>　设 $S=\{\mathbf{v}_1,\dots,\mathbf{v}_k\}\subseteq V$，$\mathbf{w}\in V$。则：</p>
+<li>$S$ 线性无关 $\iff$ $\{[\mathbf{v}_i]_B\}$ 线性无关；</li>
+<li>$\mathbf{w}\in\operatorname{span}S$ $\iff$ $[\mathbf{w}]_B\in\operatorname{span}\{[\mathbf{v}_i]_B\}$；</li>
+<li>$S$ 张成 $V$ $\iff$ $\{[\mathbf{v}_i]_B\}$ 张成 $\mathbb{C}^n$。</li>
+<p><strong>证明</strong>　$\rho_B$ 是线性双射（同构），因此</p>
+$$\sum a_i\mathbf{v}_i=\mathbf{w}\iff \sum a_i[\mathbf{v}_i]_B=[\mathbf{w}]_B.$$
+<p>“$\Rightarrow$”由线性性得到，“$\Leftarrow$”由单射性得到。两边的系数 $a_i$ 完全相同：取 $\mathbf{w}=\mathbf{0}$ 即得结论 1，结论 2 直接成立；再由 $\rho_B$ 为满射得结论 3。$\qquad\blacksquare$</p>
+<pre class="mermaid">flowchart LR
+    A["抽象问题：V 中的向量"] -->|"取坐标"| B["列向量：C^n"]
+    B -->|"行化简"| C["主元与解"]
+    C -->|"系数相同"| D["V 中的结论"]</pre>
+<p><em>图示：借助坐标把抽象问题转化为矩阵计算，再把结论带回原空间。</em></p>
+<p><strong>例题</strong>　在次数不超过 2 的复系数多项式空间 $P_2$ 中，判断 $p_1=1+x,\ p_2=x+x^2,\ p_3=1+2x+x^2$ 是否线性无关。</p>
+<p>取基 $B=\{1,x,x^2\}$，将坐标向量排成矩阵的列并行化简：</p>
+$$\begin{bmatrix}1&0&1\\1&1&2\\0&1&1\end{bmatrix}\sim\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}$$
+<p>只有两个主元，故线性<strong>相关</strong>。由第三列读出 $p_3=p_1+p_2$。</p>
+<p><strong>解题应用</strong>　沿用上述 $p_1,p_2$。问：$q=2+5x+hx^2$ 中的 $h$ 取何值时，$q\in\operatorname{span}\{p_1,p_2\}$？此时 $\{p_1,p_2\}$ 能否张成 $P_2$？</p>
+<p>对增广矩阵行化简：</p>
+$$\left[\begin{array}{cc|c}1&0&2\\1&1&5\\0&1&h\end{array}\right]\sim\left[\begin{array}{cc|c}1&0&2\\0&1&3\\0&0&h-3\end{array}\right]$$
+<p>方程组相容当且仅当 $h=3$，此时 $q=2p_1+3p_2$。由于两个向量最多产生两个主元，无法张成三维空间 $P_2$。</p>
+<p><strong>解题步骤</strong>　① 选定一组方便的基；② 所有向量都用<strong>同一组有序基</strong>写出坐标；③ 行化简：每列都有主元表示线性无关，每行都有主元表示张成全空间；④ 将结论翻译回 $V$。</p>
+<p><strong>练习</strong>　判断 $M_{2\times2}$ 中的矩阵 $\begin{bmatrix}1&0\\0&1\end{bmatrix}$、$\begin{bmatrix}0&1\\1&0\end{bmatrix}$、$\begin{bmatrix}1&1\\1&1\end{bmatrix}$ 是否线性无关。（提示：坐标向量属于 $\mathbb{C}^4$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

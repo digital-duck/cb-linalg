@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinant 2X2 | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="determinant-2x2">Determinant 2X2</h2>
+<h3 id="定义">定义</h3>
+<p>对二阶矩阵 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，其<strong>行列式</strong>定义为</p>
+$$\det(A)=ad-bc$$
+<p>即“主对角线乘积减去副对角线乘积”。</p>
+<p>几何上，$|\det(A)|$ 是两个列向量 $(a,c)$ 与 $(b,d)$ 所张成的平行四边形的面积。行列式为正，表示变换保持定向；为负，表示定向翻转；为零，表示两个列向量共线，平面被“压扁”到一条直线或一个点上。</p>
+<p><strong>定理</strong>：$A$ 可逆当且仅当 $ad-bc\neq 0$。</p>
+<p><strong>证明</strong>：令 $B=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$，直接相乘得 $AB=(ad-bc)I$。若 $ad-bc\neq0$，则</p>
+$$A^{-1}=\frac{1}{ad-bc}B$$
+<p>若 $ad-bc=0$，则 $AB=O$。假设 $A$ 可逆，两边左乘 $A^{-1}$ 得 $B=O$，从而 $a=b=c=d=0$，即 $A=O$，这与 $A$ 可逆矛盾。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>设 $A=\begin{pmatrix}3&5\\2&4\end{pmatrix}$，求 $\det(A)$ 和 $A^{-1}$。</p>
+$$\det(A)=3\times4-5\times2=2\neq0$$
+<p>因此 $A$ 可逆：</p>
+$$A^{-1}=\frac12\begin{pmatrix}4&-5\\-2&3\end{pmatrix}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：含参数的方程组。</strong> $k$ 取何值时，下列方程组没有唯一解？</p>
+$$\begin{cases}kx+2y=1\\8x+ky=2\end{cases}$$
+<p>系数行列式为 $k^2-16$。令其为零，得 $k=\pm4$。注意，行列式为零只说明“没有唯一解”，还需代回判断：</p>
+<li>$k=4$：第二个方程恰为第一个的 2 倍，有<strong>无穷多解</strong>。</li>
+<li>$k=-4$：第一个方程乘以 $-2$ 得 $8x-4y=-2$，与 $8x-4y=2$ 矛盾，<strong>无解</strong>。</li>
+<p><strong>问题二：三角形面积。</strong> 求顶点为 $P(1,1)$、$Q(4,2)$、$R(2,5)$ 的三角形面积。</p>
+<p>先取边向量 $\overrightarrow{PQ}=(3,1)$，$\overrightarrow{PR}=(1,4)$。三角形是对应平行四边形的一半，故</p>
+$$S=\frac12\left|\det\begin{pmatrix}3&1\\1&4\end{pmatrix}\right|=\frac12\,|12-1|=\frac{11}{2}$$
+<p><strong>易错提醒</strong>：计算面积时要取绝对值；另外，对二阶矩阵有 $\det(kA)=k^2\det(A)$，而不是 $k\det(A)$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

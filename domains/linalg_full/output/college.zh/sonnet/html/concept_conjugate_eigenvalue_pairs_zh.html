@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conjugate Eigenvalue Pairs | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="conjugate-eigenvalue-pairs">Conjugate Eigenvalue Pairs</h2>
+<p><strong>定义与定理</strong>　设 $A$ 是 $n\times n$ <strong>实</strong>矩阵。若 $A\mathbf{x}=\lambda\mathbf{x}$ 且 $\mathbf{x}\neq\mathbf{0}$，则</p>
+$$A\bar{\mathbf{x}}=\bar{\lambda}\,\bar{\mathbf{x}}.$$
+<p>即 $\bar\lambda$ 也是 $A$ 的特征值，$\bar{\mathbf{x}}$ 是对应的特征向量。$(\lambda,\bar\lambda)$ 称为<strong>共轭特征值对</strong>。</p>
+<p><strong>证明</strong>　对 $A\mathbf{x}=\lambda\mathbf{x}$ 两边取共轭，得 $\bar A\,\bar{\mathbf{x}}=\bar\lambda\,\bar{\mathbf{x}}$。由于 $A$ 是实矩阵，$\bar A=A$，故 $A\bar{\mathbf{x}}=\bar\lambda\bar{\mathbf{x}}$。又因 $\mathbf{x}\neq\mathbf{0}$，所以 $\bar{\mathbf{x}}\neq\mathbf{0}$。$\blacksquare$</p>
+<p>由此可知，实矩阵的非实特征值必然成对出现，因此<strong>奇数阶实矩阵至少有一个实特征值</strong>。</p>
+<p><strong>例题</strong>　求 $A=\begin{pmatrix}1&-2\\1&3\end{pmatrix}$ 的特征值与特征向量。</p>
+<p>特征方程为</p>
+$$\det(A-\lambda I)=\lambda^2-4\lambda+5=0,$$
+<p>解得 $\lambda=2\pm i$。</p>
+<p>取 $\lambda=2+i$，方程组 $(A-\lambda I)\mathbf{x}=\mathbf{0}$ 的第二行为 $x_1+(1-i)x_2=0$。令 $x_2=1$，得</p>
+$$\mathbf{x}=\begin{pmatrix}-1+i\\1\end{pmatrix}.$$
+<p>对于 $\lambda=2-i$ 无需重新解方程，直接取共轭即可：</p>
+$$\bar{\mathbf{x}}=\begin{pmatrix}-1-i\\1\end{pmatrix}.$$
+<p><strong>解题应用</strong>　已知 $3\times3$ 实矩阵 $B$ 有一个特征值 $1+2i$，且 $\operatorname{tr}(B)=5$。求 $\det(B)$。</p>
+<li><strong>补全共轭</strong>：$B$ 是实矩阵，所以 $1-2i$ 也是特征值。</li>
+<li><strong>利用迹</strong>：特征值之和等于迹，即 $(1+2i)+(1-2i)+\lambda_3=5$，故 $\lambda_3=3$。</li>
+<li><strong>利用行列式</strong>：特征值之积等于行列式。共轭对的积为 $|1+2i|^2=5$，所以 $\det(B)=5\times3=15$。</li>
+<p><strong>常见陷阱</strong>　使用该定理前，务必确认矩阵元素全为实数。例如 $1\times1$ 矩阵 $(i)$ 的特征值是 $i$，但 $-i$ 并不是它的特征值。</p>
+<p><strong>练习</strong>　某 $4\times4$ 实矩阵有特征值 $i$ 和 $2-i$，求它的行列式。 （提示：先写出全部四个特征值。答案：$1\times5=5$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

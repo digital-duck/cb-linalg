@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Particular Plus Homogeneous | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="particular-plus-homogeneous">Particular Plus Homogeneous</h2>
+<p><strong>定义。</strong> 设线性方程组 $A\mathbf{x}=\mathbf{b}$ 相容，$\mathbf{x}_p$ 是它的任意一个解（称为<strong>特解</strong>）。对应的<strong>齐次方程组</strong>是 $A\mathbf{x}=\mathbf{0}$，其解集称为零空间 $N(A)$。</p>
+<p><strong>定理。</strong> $A\mathbf{x}=\mathbf{b}$ 的解集为</p>
+$$\{\mathbf{x}_p+\mathbf{x}_h : \mathbf{x}_h\in N(A)\}.$$
+<p><strong>证明。</strong> 需要证明两个方向。</p>
+<li>若 $A\mathbf{x}_h=\mathbf{0}$，则 $A(\mathbf{x}_p+\mathbf{x}_h)=\mathbf{b}+\mathbf{0}=\mathbf{b}$，所以 $\mathbf{x}_p+\mathbf{x}_h$ 是解。</li>
+<li>若 $\mathbf{x}$ 是任一解，则 $A(\mathbf{x}-\mathbf{x}_p)=\mathbf{b}-\mathbf{b}=\mathbf{0}$。令 $\mathbf{x}_h=\mathbf{x}-\mathbf{x}_p$，即得 $\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h$。$\qquad\blacksquare$</li>
+<p>几何上，解集是把零空间平移 $\mathbf{x}_p$ 得到的。当 $\mathbf{b}\neq\mathbf{0}$ 时，它不含零向量，因而不是子空间。</p>
+<p><strong>例题。</strong> 解方程组</p>
+$$\begin{cases}x_1+2x_2-x_3=3\\2x_1+4x_2+x_3=9\end{cases}$$
+<p>用第二个方程减去第一个方程的 2 倍，得 $3x_3=3$，即 $x_3=1$。代回得 $x_1=4-2x_2$。令自由变量 $x_2=t$：</p>
+$$\mathbf{x}=\underbrace{\begin{pmatrix}4\\0\\1\end{pmatrix}}_{\mathbf{x}_p}+\underbrace{t\begin{pmatrix}-2\\1\\0\end{pmatrix}}_{\mathbf{x}_h},\qquad t\in\mathbb{R}.$$
+<p>这表示 $\mathbb{R}^3$ 中一条不过原点的直线。</p>
+<p><strong>解题应用。</strong> 已知 $A$ 是 $3\times3$ 矩阵，$\operatorname{rank}A=2$，且 $\mathbf{u}=(1,2,0)^T$ 和 $\mathbf{v}=(3,1,1)^T$ 都满足 $A\mathbf{x}=\mathbf{b}$，其中 $\mathbf{b}\neq\mathbf{0}$。不知道 $A$ 和 $\mathbf{b}$，能否求出全部解？</p>
+<p><strong>思路：</strong> 两个特解之差必是齐次解：</p>
+$$\mathbf{v}-\mathbf{u}=(2,-1,1)^T\in N(A).$$
+<p>由秩-零化度定理，$\dim N(A)=3-2=1$，所以这个非零向量就是 $N(A)$ 的一组基。因此全部解为</p>
+$$\mathbf{x}=(1,2,0)^T+t\,(2,-1,1)^T,\qquad t\in\mathbb{R}.$$
+<p><strong>易错点：</strong> $\mathbf{u}+\mathbf{v}$ 不是解，因为 $A(\mathbf{u}+\mathbf{v})=2\mathbf{b}\neq\mathbf{b}$。一般地，$A(c\mathbf{u}+d\mathbf{v})=(c+d)\mathbf{b}$，所以当 $\mathbf{b}\neq\mathbf{0}$ 时，$c\mathbf{u}+d\mathbf{v}$ 是解当且仅当 $c+d=1$。</p>
+<p><strong>练习：</strong> 在上题中，$(5,0,2)^T$ 是解吗？（提示：检查它与 $\mathbf{u}$ 的差是否为 $(2,-1,1)^T$ 的倍数。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injective Transformations And Linear Independence | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="injective-transformations-and-linear-independence">Injective Transformations And Linear Independence</h2>
+<p>A linear transformation $T: V \to W$ is <strong>injective</strong> (one-to-one) if $T(\mathbf{u}) = T(\mathbf{v})$ implies $\mathbf{u} = \mathbf{v}$. By linearity, this is equivalent to having a trivial kernel: $\ker T = \{\mathbf{0}\}$. An injective map never collapses a nonzero vector to zero, so it cannot create a dependence relation that was not already there.</p>
+<p><strong>Theorem 1.</strong> If $T$ is injective and $\{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ is linearly independent, then $\{T(\mathbf{v}_1), \dots, T(\mathbf{v}_n)\}$ is linearly independent.</p>
+<p><em>Proof.</em> Suppose $\sum c_i T(\mathbf{v}_i) = \mathbf{0}$. Linearity gives $T\left(\sum c_i \mathbf{v}_i\right) = \mathbf{0}$. Since the kernel is trivial, $\sum c_i \mathbf{v}_i = \mathbf{0}$, and independence forces every $c_i = 0$. $\blacksquare$</p>
+<p><strong>Theorem 2.</strong> Let $\{\mathbf{b}_1, \dots, \mathbf{b}_n\}$ be a basis of $V$. Then $T$ is injective if and only if $T(\mathbf{b}_1), \dots, T(\mathbf{b}_n)$ are linearly independent.</p>
+<p><em>Proof.</em> The forward direction is Theorem 1. For the converse, take $\mathbf{v} = \sum c_i \mathbf{b}_i$ in $\ker T$. Then $\mathbf{0} = T(\mathbf{v}) = \sum c_i T(\mathbf{b}_i)$, so every $c_i = 0$ and $\mathbf{v} = \mathbf{0}$. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $T: \mathbb{R}^2 \to \mathbb{R}^3$ be $T(x, y) = (x+y,\; x-y,\; 2x)$. The standard basis maps to</p>
+$$T(\mathbf{e}_1) = (1, 1, 2), \qquad T(\mathbf{e}_2) = (1, -1, 0).$$
+<p>Neither vector is a scalar multiple of the other, so they are independent. By Theorem 2, $T$ is injective. Checking two images settles the question for infinitely many inputs.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A linear map $T: \mathbb{R}^3 \to \mathbb{R}^3$ satisfies</p>
+$$T(\mathbf{e}_1) = (1,0,1), \quad T(\mathbf{e}_2) = (0,1,1), \quad T(\mathbf{e}_3) = (1,2,k).$$
+<p>For which $k$ is $T$ injective?</p>
+<p><strong>Strategy.</strong> Test whether the basis images are independent. Set</p>
+$$c_1(1,0,1) + c_2(0,1,1) + c_3(1,2,k) = (0,0,0).$$
+<p>The first two coordinates give $c_1 = -c_3$ and $c_2 = -2c_3$. Substituting into the third gives $(k-3)c_3 = 0$.</p>
+<li>If $k \neq 3$, then $c_3 = 0$, so all coefficients vanish and $T$ is <strong>injective</strong>.</li>
+<li>If $k = 3$, choosing $c_3 = 1$ gives $(-1, -2, 1) \in \ker T$, so $T$ is <strong>not injective</strong>.</li>
+<p>When $k = 3$, the independent set $\{\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3\}$ is sent to a dependent one, since $T(\mathbf{e}_3) = T(\mathbf{e}_1) + 2T(\mathbf{e}_2)$.</p>
+<p><strong>Takeaway.</strong> To test injectivity on a finite-dimensional space, apply $T$ to any one basis and row-reduce the images. A pivot in every column means $T$ is injective.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

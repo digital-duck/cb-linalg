@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norm | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="norm">Norm</h2>
+<p><strong>定义。</strong> 设向量 $\mathbf{v}=(v_1,v_2,\dots,v_n)\in\mathbb{C}^n$，它的<strong>范数</strong>（norm，这里指欧几里得范数，即 2-范数）定义为各分量模的平方和的平方根：</p>
+$$\|\mathbf{v}\| = \sqrt{\sum_{i=1}^{n}|v_i|^2}=\sqrt{\langle \mathbf{v},\mathbf{v}\rangle},\qquad \langle \mathbf{u},\mathbf{v}\rangle=\sum_{i=1}^n \overline{u_i}\,v_i$$
+<p>范数度量向量的“长度”。对复数 $v=a+bi$，必须使用 $|v|^2=\bar v v=a^2+b^2$，而不是 $v^2$。否则 $(1,i)$ 的“长度平方”会是 $1+i^2=0$，非零向量竟然长度为零。</p>
+<p>范数满足三条基本性质：</p>
+<li><strong>正定性</strong>：$\|\mathbf{v}\|\ge 0$，且仅当 $\mathbf{v}=\mathbf{0}$ 时取等号。</li>
+<li><strong>齐次性</strong>：$\|c\mathbf{v}\|=|c|\,\|\mathbf{v}\|$。</li>
+<li><strong>三角不等式</strong>：$\|\mathbf{u}+\mathbf{v}\|\le\|\mathbf{u}\|+\|\mathbf{v}\|$。</li>
+<p><strong>三角不等式的证明。</strong> 展开内积：</p>
+$$\|\mathbf{u}+\mathbf{v}\|^2=\|\mathbf{u}\|^2+2\,\mathrm{Re}\langle\mathbf{u},\mathbf{v}\rangle+\|\mathbf{v}\|^2$$
+<p>由柯西–施瓦茨不等式 $|\langle\mathbf{u},\mathbf{v}\rangle|\le\|\mathbf{u}\|\,\|\mathbf{v}\|$，右边不超过 $(\|\mathbf{u}\|+\|\mathbf{v}\|)^2$。两边开方即得证。$\blacksquare$</p>
+<p><strong>例题。</strong> 求 $\mathbf{v}=(3+4i,\;-2,\;i)$ 的范数，并将其归一化。</p>
+<p>各分量的模平方为 $|3+4i|^2=25$，$|-2|^2=4$，$|i|^2=1$，因此</p>
+$$\|\mathbf{v}\|=\sqrt{30}$$
+<p>单位向量为 $\hat{\mathbf{v}}=\mathbf{v}/\sqrt{30}$。由齐次性可知 $\|\hat{\mathbf{v}}\|=1$。</p>
+<p><strong>解题应用。</strong> 量子态 $\psi=c\,(1,\;2i,\;-2)$ 要求总概率为 1，即 $\|\psi\|=1$。求正实数 $c$，以及测得第二个状态的概率。</p>
+<li><strong>建立方程</strong>：由齐次性，$\|\psi\|=c\sqrt{1+4+4}=3c$。</li>
+<li><strong>求解</strong>：$3c=1$，故 $c=\tfrac13$。</li>
+<li><strong>计算概率</strong>：$P_2=|2i/3|^2=\tfrac49$。</li>
+<li><strong>检验</strong>：$\tfrac19+\tfrac49+\tfrac49=1$。</li>
+<p><strong>解题要点。</strong> 两点间距离可写成 $\|\mathbf{u}-\mathbf{v}\|$。计算时通常先处理 $\|\cdot\|^2$，避免根号，最后再开方。计算复杂度为 $O(n)$。在浮点编程中，直接平方很大的分量可能溢出；可先除以最大模 $M>0$，再用 $M\sqrt{\sum|v_i/M|^2}$ 计算。</p>
+<p><strong>练习。</strong> 设 $\mathbf{w}=(1,\;1-i,\;k)$，且 $\|\mathbf{w}\|=4$，求实数 $k$。（答案：$k=\pm\sqrt{13}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

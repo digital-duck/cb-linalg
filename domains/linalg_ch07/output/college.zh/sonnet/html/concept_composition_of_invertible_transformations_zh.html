@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composition Of Invertible Transformations | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="composition-of-invertible-transformations">Composition Of Invertible Transformations</h2>
+<p><strong>定义与定理。</strong> 线性变换 $T:V\to W$ 称为<strong>可逆的</strong>，是指存在 $T^{-1}:W\to V$，使得 $T^{-1}T=I_V$ 且 $TT^{-1}=I_W$。</p>
+<p><strong>定理：</strong> 若 $T:U\to V$ 与 $S:V\to W$ 都是可逆线性变换，则复合 $ST:U\to W$ 也可逆，且</p>
+$$(ST)^{-1}=T^{-1}S^{-1}.$$
+<p><strong>证明：</strong> 只需验证两个方向的复合都是恒等变换。利用结合律：</p>
+$$(T^{-1}S^{-1})(ST)=T^{-1}(S^{-1}S)T=T^{-1}I_VT=I_U,$$
+$$(ST)(T^{-1}S^{-1})=S(TT^{-1})S^{-1}=SI_VS^{-1}=I_W.\qquad\blacksquare$$
+<p>顺序之所以反过来，是因为撤销操作要从最后一步开始：先穿袜子再穿鞋，脱的时候必须先脱鞋。矩阵形式为 $(AB)^{-1}=B^{-1}A^{-1}$。</p>
+<p><strong>例题。</strong> 在 $\mathbb{R}^2$ 中，$T$ 是水平剪切，$S$ 是沿 $x$ 轴拉伸 2 倍：</p>
+$$B=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad A=\begin{pmatrix}2&0\\0&1\end{pmatrix},\quad AB=\begin{pmatrix}2&2\\0&1\end{pmatrix}.$$
+<p>于是</p>
+$$(AB)^{-1}=B^{-1}A^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\begin{pmatrix}\tfrac12&0\\0&1\end{pmatrix}=\begin{pmatrix}\tfrac12&-1\\0&1\end{pmatrix}.$$
+<p>注意 $A^{-1}B^{-1}=\begin{pmatrix}\tfrac12&-\tfrac12\\0&1\end{pmatrix}$ 并不相同，可见顺序至关重要。</p>
+<p><strong>解题应用。</strong> 某图形程序依次对点执行两步：先逆时针旋转 $90^\circ$（矩阵 $R$），再沿 $y$ 轴放大 3 倍（矩阵 $D$）。屏幕上某点的最终坐标为 $(2,6)$，求原坐标。</p>
+<p><strong>思路：</strong> 总变换是 $DR$（先作用者写在右边），所以还原时用 $R^{-1}D^{-1}$，即先缩小，再反向旋转。</p>
+<li>撤销缩放：$D^{-1}(2,6)^{T}=(2,2)^{T}$。</li>
+<li>撤销旋转（顺时针 $90^\circ$，即 $(x,y)\mapsto(y,-x)$）：得 $(2,-2)^{T}$。</li>
+<p><strong>检验：</strong> $(2,-2)$ 旋转后为 $(2,2)$，放大后为 $(2,6)$，正确。</p>
+<p><strong>推广与注意。</strong> 由归纳法可得 $(T_1T_2\cdots T_k)^{-1}=T_k^{-1}\cdots T_2^{-1}T_1^{-1}$。但反过来要小心：当中间空间维数更大时，$ST$ 可逆并不能推出 $S$、$T$ 各自可逆。例如 $T(x)=(x,0)$，$S(x,y)=x$，则 $ST$ 是 $\mathbb{R}$ 上的恒等变换，而 $S$ 与 $T$ 都不可逆。若 $A,B$ 是同阶方阵，则 $AB$ 可逆确实意味着两者都可逆。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

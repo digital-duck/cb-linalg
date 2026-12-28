@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injective Transformations And Dimension | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="injective-transformations-and-dimension">Injective Transformations And Dimension</h2>
+<p>A linear transformation $T: V \to W$ is <strong>injective</strong> (one-to-one) if $T(\mathbf{u}) = T(\mathbf{v})$ implies $\mathbf{u} = \mathbf{v}$. For linear maps, this is equivalent to $\ker T = \{\mathbf{0}\}$: only the zero vector is sent to zero. Since an injective map never merges distinct vectors, the codomain must have enough "room" to hold the domain.</p>
+<p><strong>Theorem.</strong> Let $V$ and $W$ be finite-dimensional. If $T: V \to W$ is linear and injective, then $\dim V \le \dim W$.</p>
+<p><strong>Proof.</strong> Let $\mathbf{v}_1, \dots, \mathbf{v}_n$ be a basis of $V$, and suppose</p>
+$$c_1T(\mathbf{v}_1) + \cdots + c_nT(\mathbf{v}_n) = \mathbf{0}.$$
+<p>By linearity, $T(c_1\mathbf{v}_1 + \cdots + c_n\mathbf{v}_n) = \mathbf{0}$. Injectivity gives $c_1\mathbf{v}_1 + \cdots + c_n\mathbf{v}_n = \mathbf{0}$, and since the basis is linearly independent, every $c_i = 0$. Thus $W$ contains $n$ linearly independent vectors, so $\dim W \ge n = \dim V$. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Is $T: \mathbb{R}^2 \to \mathbb{R}^3$, defined by $T(x,y) = (x+y,\; x-y,\; 2x)$, injective?</p>
+<p>Set $T(x,y) = (0,0,0)$. The equations $x+y=0$ and $x-y=0$ force $x=y=0$. The kernel is trivial, so $T$ is injective, consistent with $2 \le 3$. Its image is a plane through the origin in $\mathbb{R}^3$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>The <strong>contrapositive</strong> is a powerful shortcut: if $\dim V > \dim W$, then $T$ <em>cannot</em> be injective.</p>
+<p><strong>Problem.</strong> Let $P_3$ be the polynomials of degree at most 3. Can the three measurements $T(p) = (p(0), p(1), p(2))$ uniquely identify every $p \in P_3$?</p>
+<p><strong>Solution.</strong> Here $\dim P_3 = 4$ and $\dim \mathbb{R}^3 = 3$. Since $4 > 3$, $T$ is not injective, so the answer is no. To exhibit the failure, find a nonzero polynomial in the kernel:</p>
+$$q(x) = x(x-1)(x-2).$$
+<p>Then $p$ and $p+q$ are different polynomials with identical measurements. Adding a fourth sample, $p(3)$, fixes this: a nonzero polynomial of degree at most 3 cannot have four roots, so the new map is injective.</p>
+<p><strong>Caution.</strong> The converse of the theorem is false. The condition $\dim V \le \dim W$ makes injectivity <em>possible</em> but does not guarantee it. For example, the zero map $\mathbb{R}^2 \to \mathbb{R}^3$ satisfies $2 \le 3$ but sends every vector to $\mathbf{0}$. Use dimensions to rule injectivity out, and check the kernel to establish it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

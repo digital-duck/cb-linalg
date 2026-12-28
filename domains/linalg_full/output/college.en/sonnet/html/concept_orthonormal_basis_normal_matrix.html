@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Basis Normal Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-basis-normal-matrix">Orthonormal Basis Normal Matrix</h2>
+<p><strong>Definition.</strong> A matrix $A \in \mathbb{C}^{n\times n}$ is <em>normal</em> if $A^<em>A = AA^</em>$, where $A^<em>$ is the conjugate transpose. For instance, any matrix satisfying $A^</em> = A$, $A^<em> = -A$, or $A^</em>A = I$ is normal.</p>
+<p><strong>Theorem (Spectral Theorem).</strong> $A$ is normal if and only if $\mathbb{C}^n$ has an orthonormal basis of eigenvectors of $A$. Equivalently, $A = U\Lambda U^*$, where $U$ has orthonormal columns and $\Lambda$ is diagonal.</p>
+<p><strong>Proof.</strong> Suppose $A$ is normal, and use induction on $n$ (the case $n=1$ is immediate). Take a unit eigenvector $v$ with $Av = \lambda v$, and let $B = A - \lambda I$. Since $B$ is also normal,</p>
+$$\|Bv\|^2 = v^*B^*Bv = v^*BB^*v = \|B^*v\|^2.$$
+<p>Thus $B^<em>v = 0$, so $A^</em>v = \bar\lambda v$. Now take any $w$ orthogonal to $v$:</p>
+$$v^*Aw = (A^*v)^*w = \lambda v^*w = 0, \qquad v^*A^*w = (Av)^*w = \bar\lambda v^*w = 0.$$
+<p>So $A$ and $A^<em>$ both keep the orthogonal complement of $v$ inside itself, and $A$ remains normal there. By induction, that complement has an orthonormal eigenbasis; adding $v$ completes it. Conversely, if $A = U\Lambda U^</em>$ as above, then $A^<em>A = U|\Lambda|^2U^</em> = AA^*$. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Let $A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$. Then $A^<em>A = AA^</em> = 2I$, so $A$ is normal, although it is not symmetric.</p>
+<li>Eigenvalues: $(1-\lambda)^2 + 1 = 0$ gives $\lambda = 1 \pm i$.</li>
+<li>Eigenvectors: for $1+i$, $v_1 = (1, -i)^T$; for $1-i$, $v_2 = (1, i)^T$.</li>
+<li>Orthogonality: $v_1^*v_2 = 1 + (i)(i) = 0$.</li>
+<li>Normalize: $u_k = v_k/\sqrt{2}$.</li>
+<p><strong>Problem-solving application.</strong> Compute $A^8x$ for $x = (1, 0)^T$. In an orthonormal eigenbasis, coordinates are just inner products, so no linear system is needed:</p>
+$$x = \sum_k (u_k^*x)\,u_k, \qquad A^8x = \sum_k \lambda_k^8 (u_k^*x)\,u_k.$$
+<p>Here $u_1^<em>x = u_2^</em>x = 1/\sqrt{2}$, and $(1 \pm i)^8 = 16$. Therefore $A^8x = 16x = (16, 0)^T$.</p>
+<p><strong>Strategy.</strong> First test whether $A^<em>A = AA^</em>$. If it holds, find an orthonormal basis within each eigenspace (using Gram–Schmidt if an eigenvalue repeats). Eigenvectors from different eigenspaces are automatically orthogonal. If the test fails, no orthonormal eigenbasis exists. For example, $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ is diagonalizable, but its eigenvectors $(1,0)^T$ and $(1,1)^T$ are not orthogonal.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

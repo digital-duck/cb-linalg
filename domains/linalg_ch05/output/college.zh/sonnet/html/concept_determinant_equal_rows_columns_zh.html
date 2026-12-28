@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinant Equal Rows Columns | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="determinant-equal-rows-columns">Determinant Equal Rows Columns</h2>
+<p><strong>定理（两行或两列相等的行列式）</strong>：设 $A$ 是 $n\times n$ 方阵（$n\ge 2$）。若 $A$ 有两行相同，或两列相同，则 $\det A=0$。</p>
+<p><strong>证明</strong>：设第 $i$ 行与第 $j$ 行相同（$i\ne j$）。行列式有一条基本性质：交换两行，行列式变号。记交换这两行后的矩阵为 $B$，则 $\det B=-\det A$。但这两行完全相同，交换后矩阵没有任何变化，即 $B=A$。因此</p>
+$$\det A=-\det A \;\Longrightarrow\; 2\det A=0 \;\Longrightarrow\; \det A=0.$$
+<p>对于列的情形，利用 $\det A^{T}=\det A$：$A$ 的两列相同，等价于 $A^T$ 的两行相同，故结论同样成立。$\qquad\blacksquare$</p>
+<p>（注：最后一步需要能除以 $2$。在实数或复数上没有问题；在特征为 $2$ 的域上结论仍成立，但需改用莱布尼茨展开式证明。）</p>
+<p><strong>几何直观</strong>：行列式的绝对值是各行向量张成的平行多面体的体积。两个向量重合时，图形被“压扁”，体积为零。</p>
+<h3 id="例题">例题</h3>
+<p>计算 $A=\begin{pmatrix}2&5&1\\3&-4&7\\2&5&1\end{pmatrix}$ 的行列式。</p>
+<p>第一行与第三行相同，因此无需展开，直接得 $\det A=0$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1</strong>：不展开，求 $\det M$，其中 $M=\begin{pmatrix}1&2&3\\4&5&6\\7&9&11\end{pmatrix}+\begin{pmatrix}0&0&0\\0&0&0\\-6&-7&-8\end{pmatrix}$。</p>
+<p>相加后第三行为 $(1,2,3)$，与第一行相同，故 $\det M=0$。由此可知 $M$ 不可逆。</p>
+<p><strong>问题 2</strong>：证明方程 $f(x)=\det\begin{pmatrix}1&x&x^2\\1&a&a^2\\1&b&b^2\end{pmatrix}=0$（$a\ne b$）的解恰为 $x=a$ 和 $x=b$。</p>
+<li>当 $x=a$ 时，第一、二行相同，故 $f(a)=0$。</li>
+<li>当 $x=b$ 时，第一、三行相同，故 $f(b)=0$。</li>
+<li>沿第一行展开可知，$f$ 是关于 $x$ 的多项式，其中 $x^2$ 的系数为 $b-a\ne 0$，所以 $f$ 恰为二次式，至多有两个根。</li>
+<p>因此 $f(x)=(b-a)(x-a)(x-b)$。这正是范德蒙德行列式分解的核心技巧：<strong>让两行相等，就能找出因式</strong>。</p>
+<p><strong>解题提示</strong>：计算前先观察是否有相同的行或列。若没有，可尝试“把某行的倍数加到另一行”（行列式不变），看能否造出相同的行。成比例的两行同样使行列式为零：提出比例常数后，便得到两个相同的行。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanning Set For Range | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spanning-set-for-range">Spanning Set For Range</h2>
+<p><strong>Theorem.</strong> Let $T: V \to W$ be a linear transformation and suppose $\{v_1, \dots, v_n\}$ spans $V$. Then $\{T(v_1), \dots, T(v_n)\}$ spans $\text{range}(T)$.</p>
+<p>The <strong>range</strong> of $T$ is the set of all outputs $T(v)$ with $v \in V$. The theorem says that to describe every output, you only need to know what $T$ does to a spanning set of inputs.</p>
+<p><strong>Proof.</strong> Each $T(v_i)$ lies in the range, and the range is a subspace, so $\text{span}\{T(v_i)\} \subseteq \text{range}(T)$. Conversely, take any $w \in \text{range}(T)$, so $w = T(v)$ for some $v \in V$. Write $v = c_1v_1 + \cdots + c_nv_n$. By linearity,</p>
+$$w = T(v) = c_1T(v_1) + \cdots + c_nT(v_n).$$
+<p>Hence $w \in \text{span}\{T(v_i)\}$. $\blacksquare$</p>
+<p>Note that the images need <em>not</em> be linearly independent. They span the range, but they may not form a basis for it.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Let $T: \mathbb{R}^3 \to \mathbb{R}^3$ be given by</p>
+$$T(x,y,z) = (x+z,\; y+z,\; x+y+2z).$$
+<p>Apply $T$ to the standard basis:</p>
+$$T(e_1) = (1,0,1), \quad T(e_2) = (0,1,1), \quad T(e_3) = (1,1,2).$$
+<p>These three vectors span the range. Since $T(e_3) = T(e_1) + T(e_2)$, the third is redundant. The first two are not multiples of each other, so $\{(1,0,1), (0,1,1)\}$ is a basis for the range and $\operatorname{rank}(T) = 2$. Geometrically, the range is the plane $w_3 = w_1 + w_2$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Let $D: P_3 \to P_3$ be defined by $D(p) = p' - p'(0)$. Find a basis for its range. Is $x$ in the range?</p>
+<p><strong>Strategy.</strong> Map a spanning set, discard redundant images, then test membership.</p>
+<li>$P_3$ is spanned by $\{1, x, x^2, x^3\}$.</li>
+<li>The images are $D(1) = 0$, $D(x) = 1 - 1 = 0$, $D(x^2) = 2x$, and $D(x^3) = 3x^2$.</li>
+<li>Drop the zero vectors. The remaining $2x$ and $3x^2$ are independent, so a basis for the range is $\{2x, 3x^2\}$.</li>
+<li>Since $x = \tfrac12(2x)$, the answer is yes. Linearity also gives a preimage: $D(\tfrac12 x^2) = x$.</li>
+<p>By the Rank–Nullity Theorem, $\dim\ker(D) = 4 - 2 = 2$, which matches the two inputs $1$ and $x$ that map to zero.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

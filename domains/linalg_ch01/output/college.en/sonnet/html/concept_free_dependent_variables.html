@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Dependent Variables | Linalg Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="free-dependent-variables">Free Dependent Variables</h2>
+<p>Suppose a consistent linear system in $n$ variables has been reduced to reduced row-echelon form (RREF), and its coefficient matrix has $r$ pivots ($r$ is the <strong>rank</strong>).</p>
+<li>A <strong>dependent</strong> (or <strong>basic</strong>) variable corresponds to a pivot column. Its value is determined by the free variables.</li>
+<li>A <strong>free</strong> variable corresponds to a non-pivot column. It may take any value.</li>
+<p>There are therefore $n-r$ free variables. Over the real numbers, a consistent system has exactly one solution when $r=n$ and infinitely many when $r<n$. Always check consistency first: a row $[\,0 \ \cdots \ 0 \mid c\,]$ with $c\neq 0$ means there are no solutions.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Solve</p>
+$$\begin{aligned} x_1+2x_2+x_3+x_4&=7\\ 2x_1+4x_2+3x_3+4x_4&=18\\ 3x_1+6x_2+4x_3+5x_4&=25 \end{aligned}$$
+<p>Row reduction of the augmented matrix gives</p>
+$$\left[\begin{array}{cccc|c}1&2&0&-1&3\\0&0&1&2&4\\0&0&0&0&0\end{array}\right]$$
+<p>The pivots are in columns 1 and 3, so $x_1,x_3$ are dependent and $x_2,x_4$ are free. Here $n-r=4-2=2$. Set $x_2=s$ and $x_4=t$, then solve each nonzero row for its pivot variable:</p>
+$$\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}3\\0\\4\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}1\\0\\-2\\1\end{bmatrix},\qquad s,t\in\mathbb{R}$$
+<p>The first vector is one particular solution. The other two are independent directions in which you can move while still satisfying every equation, so the solution set is a plane in $\mathbb{R}^4$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A jar holds 20 coins (nickels, dimes, and quarters) worth \$3.00. What combinations are possible?</p>
+<p>Let $n_5, d, q$ be the numbers of each coin:</p>
+$$n_5+d+q=20,\qquad 5n_5+10d+25q=300$$
+<p>The RREF equations are</p>
+$$n_5-3q=-20,\qquad d+4q=40$$
+<p>So $q$ is free, with $n_5=3q-20$ and $d=40-4q$.</p>
+<p>"Free" describes the linear algebra over $\mathbb{R}$; the context can still restrict the values. Coin counts must be nonnegative integers, so:</p>
+<li>$3q-20\ge 0$ requires $q\ge 7$ (since $q$ is an integer).</li>
+<li>$40-4q\ge 0$ requires $q\le 10$.</li>
+<p>| $q$ | $d$ | $n_5$ | |---|---|---| | 7 | 12 | 1 | | 8 | 8 | 4 | | 9 | 4 | 7 | | 10 | 0 | 10 |</p>
+<p>There are exactly four solutions. The general strategy is to row reduce, identify the free variables, express the others in terms of them, and then apply the problem's constraints.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch1: Systems of Linear Equations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

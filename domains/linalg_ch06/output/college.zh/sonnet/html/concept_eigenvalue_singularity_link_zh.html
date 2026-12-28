@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalue Singularity Link | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="eigenvalue-singularity-link">Eigenvalue Singularity Link</h2>
+<p><strong>定理.</strong> 设 $A$ 为 $n\times n$ 方阵，则</p>
+$$A \text{ 奇异（不可逆）} \iff \lambda=0 \text{ 是 } A \text{ 的特征值}.$$
+<p><strong>证明.</strong> $\lambda$ 是特征值，当且仅当存在非零向量 $\mathbf{v}$ 使 $A\mathbf{v}=\lambda\mathbf{v}$。取 $\lambda=0$，条件即为 $A\mathbf{v}=\mathbf{0}$ 有非零解，而这正等价于 $A$ 奇异。$\qquad\blacksquare$</p>
+<p>从行列式看也一样：特征多项式 $p(\lambda)=\det(A-\lambda I)$ 满足 $p(0)=\det A$。又因 $\det A=\lambda_1\lambda_2\cdots\lambda_n$（按代数重数计，允许复数），乘积为零当且仅当某个特征值为零。</p>
+<p>因此，可逆矩阵等价条件清单可以新增一条：<strong>$A$ 可逆 $\iff$ $0$ 不是 $A$ 的特征值。</strong> 它与 $\det A\neq 0$、$\operatorname{rank}A=n$、$\operatorname{Nul}A=\{\mathbf{0}\}$ 等价。</p>
+<h3 id="例题">例题</h3>
+$$A=\begin{pmatrix}2&1&1\\1&2&1\\3&3&2\end{pmatrix}$$
+<p>第三行等于前两行之和，所以 $A$ 奇异，不必计算就知道 $0$ 是一个特征值。完整的特征方程为</p>
+$$\lambda^3-6\lambda^2+5\lambda=\lambda(\lambda-1)(\lambda-5)=0,$$
+<p>故特征值为 $0,1,5$。解 $A\mathbf{v}=\mathbf{0}$，得 $\lambda=0$ 的特征向量 $\mathbf{v}=(1,1,-3)^T$。可见零特征值的特征空间就是零空间。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：</strong> $k$ 取何值时，$B=\begin{pmatrix}4&2\\k&3\end{pmatrix}$ 有零特征值？另一个特征值是多少？</p>
+<p><strong>解：</strong> 由定理，只需令 $\det B=12-2k=0$，得 $k=6$。两特征值之和等于迹 $4+3=7$，所以另一个特征值是 $7$。</p>
+<p><strong>问题二：</strong> 对例题中的 $A$，$A+2I$ 和 $A-5I$ 是否可逆？</p>
+<p><strong>解：</strong> 若 $A\mathbf{v}=\lambda\mathbf{v}$，则 $(A-cI)\mathbf{v}=(\lambda-c)\mathbf{v}$。因此 $A-cI$ 奇异当且仅当 $c$ 是 $A$ 的特征值。$A+2I$ 的特征值为 $2,3,7$，均非零，故可逆，且 $\det(A+2I)=42$。$A-5I$ 有零特征值，故奇异。</p>
+<p><strong>解题提示：</strong> 判断依据是“零是否为特征值”，而不是特征值是否互异，也不是矩阵能否对角化。例如零矩阵可对角化但奇异；$\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 不可对角化却可逆。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

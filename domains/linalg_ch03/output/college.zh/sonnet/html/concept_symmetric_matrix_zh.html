@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symmetric Matrix | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="symmetric-matrix-对称矩阵">Symmetric Matrix（对称矩阵）</h2>
+<p><strong>定义</strong> 设 $A$ 是 $n\times n$ 实方阵。若 $A^{T}=A$，即对所有 $i,j$ 都有 $a_{ij}=a_{ji}$，则称 $A$ 为<strong>对称矩阵</strong>。直观地看，元素关于主对角线成镜像。例如</p>
+$$A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$$
+<p>是对称的。非方阵不可能对称，因为 $A$ 与 $A^T$ 的形状不同。</p>
+<p><strong>核心定理</strong> 实对称矩阵的特征值全为实数，且不同特征值对应的特征向量相互正交。</p>
+<p><em>证明</em>：设 $A\mathbf v=\lambda\mathbf v$，$\mathbf v\neq\mathbf 0$（先允许复数）。两边左乘共轭转置 $\mathbf v^{<em>}$，得 $\mathbf v^{</em>}A\mathbf v=\lambda\,\mathbf v^{<em>}\mathbf v$。因为 $A$ 实对称，左边的共轭等于自身，所以是实数；又 $\mathbf v^{</em>}\mathbf v>0$，故 $\lambda$ 为实数。</p>
+<p>再设 $A\mathbf u=\lambda\mathbf u$，$A\mathbf w=\mu\mathbf w$，$\lambda\neq\mu$。则</p>
+$$\lambda\,\mathbf u^T\mathbf w=(A\mathbf u)^T\mathbf w=\mathbf u^TA\mathbf w=\mu\,\mathbf u^T\mathbf w,$$
+<p>因此 $\mathbf u^T\mathbf w=0$。$\qquad\blacksquare$</p>
+<p>更强的<strong>谱定理</strong>指出：实对称矩阵总可写成 $A=Q\Lambda Q^T$，其中 $Q$ 为正交矩阵，$\Lambda$ 为实对角矩阵。</p>
+<p><strong>例题</strong> 对上面的 $A$ 作正交对角化。</p>
+<p>由 $\det(A-\lambda I)=(2-\lambda)^2-1=0$ 得 $\lambda_1=3,\ \lambda_2=1$。对应的单位特征向量为 $\frac{1}{\sqrt2}(1,1)^T$ 和 $\frac{1}{\sqrt2}(1,-1)^T$，二者确实正交。于是</p>
+$$Q=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad \Lambda=\begin{pmatrix}3&0\\0&1\end{pmatrix}.$$
+<p><strong>解题应用</strong> 求 $A^{5}$，并求 $x^2+y^2=1$ 时 $f=2x^2+2xy+2y^2$ 的最大值与最小值。</p>
+<li>由 $Q^TQ=I$ 得 $A^5=Q\Lambda^5Q^T$。因 $3^5=243$，故</li>
+$$A^5=\begin{pmatrix}122&121\\121&122\end{pmatrix}.$$
+<li>注意 $f=\mathbf x^TA\mathbf x$。令 $\mathbf y=Q^T\mathbf x$，正交变换保持长度，所以 $y_1^2+y_2^2=1$，且 $f=3y_1^2+y_2^2$。因此最大值为 $3$（沿 $(1,1)$ 方向），最小值为 $1$（沿 $(1,-1)$ 方向）。</li>
+<p><strong>解题要点</strong>：遇到二次型或矩阵高次幂时，先检查矩阵是否对称。若对称，就可以用正交矩阵对角化，无需计算一般的逆矩阵。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

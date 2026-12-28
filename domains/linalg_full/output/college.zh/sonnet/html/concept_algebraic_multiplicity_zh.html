@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebraic Multiplicity | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="algebraic-multiplicity">Algebraic Multiplicity</h2>
+<p><strong>定义。</strong> 设 $A$ 为 $n\times n$ 矩阵，特征多项式为 $p_A(x)=\det(xI-A)$，$\lambda$ 是 $A$ 的一个特征值。若</p>
+$$p_A(x)=(x-\lambda)^{m}q(x),\qquad q(\lambda)\neq 0,$$
+<p>则称正整数 $m$ 为 $\lambda$ 的<strong>代数重数</strong>，记作 $m_a(\lambda)$。换言之，它是 $\lambda$ 作为特征方程根的重复次数。由代数基本定理，在复数范围内，所有不同特征值的代数重数之和恰好为 $n$。</p>
+<p><strong>定理。</strong> 几何重数 $m_g(\lambda)=\dim\ker(A-\lambda I)$ 满足 $1\le m_g(\lambda)\le m_a(\lambda)$。</p>
+<p><strong>证明。</strong> 因为 $\lambda$ 是特征值，所以 $g=m_g(\lambda)\ge 1$。取特征子空间的一组基并扩充为全空间的基，则 $A$ 相似于分块矩阵 $\begin{pmatrix}\lambda I_g & B\\ 0 & C\end{pmatrix}$。相似矩阵的特征多项式相同，故 $p_A(x)=(x-\lambda)^g\det(xI-C)$，从而 $m_a(\lambda)\ge g$。$\qquad\blacksquare$</p>
+<p><strong>例题。</strong> 求下列矩阵各特征值的两种重数：</p>
+$$A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&5\end{pmatrix}$$
+<p>按分块结构计算：</p>
+$$p_A(x)=\big[(x-3)(x-1)+1\big](x-5)=(x-2)^2(x-5).$$
+<p>因此 $m_a(2)=2$，$m_a(5)=1$。再看 $A-2I$：它的秩为 $2$，所以 $m_g(2)=3-2=1<m_a(2)$。特征向量不够组成一组基，故 $A$ <strong>不可对角化</strong>。而由定理知 $m_g(5)=1$。</p>
+<p><strong>解题应用。</strong> 设 $J$ 是元素全为 $1$ 的 $n\times n$ 矩阵（$n\ge2$）。不展开行列式，求 $p_J(x)$。</p>
+<li><strong>利用秩：</strong> $\operatorname{rank}J=1$，故 $m_g(0)=n-1$。由定理得 $m_a(0)\ge n-1$。</li>
+<li><strong>利用迹：</strong> 只剩至多一个特征值未确定，设为 $\mu$。特征值按代数重数求和等于迹，因此 $(n-1)\cdot 0+\mu=\operatorname{tr}J=n$，得 $\mu=n$。</li>
+<li><strong>得出结论：</strong> $\mu=n\neq 0$，所以 $m_a(0)=n-1$，$m_a(n)=1$，即</li>
+$$p_J(x)=x^{n-1}(x-n).$$
+<p>此外，两个特征值都满足 $m_g=m_a$，所以 $J$ 可对角化。</p>
+<p><strong>方法小结：</strong> 先用秩给代数重数找下界，再用“重数之和为 $n$”与迹确定剩余特征值。判断可对角化时（在复数域上），只需检查每个特征值是否满足 $m_g=m_a$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

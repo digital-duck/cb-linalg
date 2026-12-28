@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Programming Application | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="线性规划应用">线性规划应用</h2>
+<p><strong>定义。</strong> 线性规划是在一组线性约束下，求线性目标函数的最大值或最小值。满足全部约束的点构成<strong>可行域</strong>。约束是不等式，而可行域的顶点由其中两条边界方程联立解出。</p>
+<p><strong>顶点定理。</strong> 若可行域非空且有界，则线性目标函数 $P$ 的最大值必可在某个顶点取得。</p>
+<p><em>证明：</em> 二维有界可行域是凸多边形，域内任一点 $z$ 都可写成顶点 $v_i$ 的加权平均 $z=\sum\lambda_i v_i$，其中 $\lambda_i\ge 0$，$\sum\lambda_i=1$。由线性性，</p>
+$$P(z)=\sum\lambda_i P(v_i)\le \max_i P(v_i).\qquad\blacksquare$$
+<h3 id="例题-混合坚果零食">例题：混合坚果零食</h3>
+<p>商家生产两种零食包。A 包用 2 份花生、1 份葡萄干，利润 5 元；B 包用花生和葡萄干各 1 份，利润 4 元。现有花生 100 份、葡萄干 80 份。两种包各做多少，利润最高？</p>
+<p>设 A、B 包的数量为 $x,y$，则目标是最大化 $P=5x+4y$，约束为</p>
+$$2x+y\le 100,\quad x+y\le 80,\quad x,y\ge 0.$$
+<p>联立 $2x+y=100$ 与 $x+y=80$，得交点 $(20,60)$。再求出与坐标轴相关的可行顶点，逐一比较：</p>
+<p>| 顶点 | $(0,0)$ | $(50,0)$ | $(20,60)$ | $(0,80)$ | |---|---|---|---|---| | 利润（元） | 0 | 250 | <strong>340</strong> | 320 |</p>
+<p>因此应生产 A 包 20 个、B 包 60 个，此时两种原料恰好用完。</p>
+<p>注意，并非任意两条边界的交点都可行。例如 $x+y=80$ 与 $y=0$ 交于 $(80,0)$，但它需要 160 份花生，必须舍去。</p>
+<h3 id="解题应用-条件改变怎么办">解题应用：条件改变怎么办？</h3>
+<p><strong>问题 1：多买 1 份花生值多少钱？</strong> 解 $2x+y=101$，$x+y=80$，得 $(21,59)$，利润为 341 元。所以每份花生的边际价值（影子价格）是 1 元；进价之外的加价若超过 1 元，就不值得追加采购。此结论仅在花生总量介于 80 与 160 份之间时成立。</p>
+<p><strong>问题 2：A 包利润变为 $c$ 元，方案要改吗？</strong> 目标直线 $cx+4y=P$ 的斜率为 $-c/4$。当它介于两条约束边界的斜率 $-2$ 与 $-1$ 之间，即 $4\le c\le 8$ 时，$(20,60)$ 仍是最优解。</p>
+<p><strong>自测：</strong> 若 $c=9$，最优方案是什么？比较顶点可知应改为 $(50,0)$：利润 450 元，高于 $(20,60)$ 处的 420 元。</p>
+<p><strong>解题步骤：</strong> 设变量 → 列目标与约束 → 求可行顶点 → 比较目标值 → 回到情境检验。若数量必须为整数而最优顶点不是整数，不能直接四舍五入，需另作整数规划分析。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

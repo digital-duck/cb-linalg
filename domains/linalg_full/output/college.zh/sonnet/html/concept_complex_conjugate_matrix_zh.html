@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Conjugate Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="complex-conjugate-matrix">Complex Conjugate Matrix</h2>
+<p><strong>定义</strong>　设 $A=(a_{ij})$ 是 $m\times n$ 复矩阵。将每个元素取复共轭，所得矩阵称为 $A$ 的<strong>共轭矩阵</strong>，记作 $\overline{A}$：</p>
+$$(\overline{A})_{ij}=\overline{a_{ij}},\qquad \overline{x+iy}=x-iy\quad(x,y\in\mathbb{R})$$
+<p>它的行数、列数和元素位置都不变。注意区分共轭矩阵 $\overline{A}$ 与<strong>共轭转置</strong> $A^{*}=\overline{A}^{\,T}$，后者还要交换行和列。</p>
+<p><strong>基本性质</strong></p>
+<li>$\overline{\overline{A}}=A$</li>
+<li>$\overline{A+B}=\overline{A}+\overline{B}$，$\overline{cA}=\bar{c}\,\overline{A}$</li>
+<li>$\overline{AB}=\overline{A}\,\overline{B}$（顺序<strong>不</strong>颠倒）</li>
+<li>$\det\overline{A}=\overline{\det A}$（$A$ 为方阵）</li>
+<li>$A$ 是实矩阵当且仅当 $\overline{A}=A$</li>
+<p><strong>性质 3 的证明</strong>　利用 $\overline{z+w}=\bar z+\bar w$ 与 $\overline{zw}=\bar z\,\bar w$：</p>
+$$(\overline{AB})_{ij}=\overline{\sum_k a_{ik}b_{kj}}=\sum_k \overline{a_{ik}}\;\overline{b_{kj}}=(\overline{A}\,\overline{B})_{ij}$$
+<p><strong>例题</strong>　设</p>
+$$A=\begin{pmatrix}1+i & 2\\ 3i & 4-i\end{pmatrix},\quad\text{则}\quad \overline{A}=\begin{pmatrix}1-i & 2\\ -3i & 4+i\end{pmatrix}$$
+<p>验证性质 4：</p>
+$$\det A=(1+i)(4-i)-6i=5-3i$$
+$$\det\overline{A}=(1-i)(4+i)+6i=5+3i=\overline{\det A}$$
+<p><strong>解题应用：实矩阵的共轭特征对</strong></p>
+<p><strong>问题</strong>　已知实矩阵 $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 有特征值 $\lambda=i$，对应特征向量 $v=(1,-i)^T$。不解特征方程，求另一组特征对。</p>
+<p><strong>分析</strong>　对 $Av=\lambda v$ 两边取共轭，由性质 3 得 $\overline{A}\,\overline{v}=\bar\lambda\,\overline{v}$。因为 $A$ 是实矩阵，$\overline{A}=A$，所以</p>
+$$A\overline{v}=\bar\lambda\,\overline{v}$$
+<p>又因 $v\neq 0$ 时 $\overline{v}\neq 0$，故 $\bar\lambda$ 也是特征值。</p>
+<p><strong>结论</strong>　另一组特征对为 $\lambda_2=-i$，$v_2=(1,i)^T$。</p>
+<p><strong>验算</strong>　$Av_2=(-i,\,1)^T=-i\,(1,i)^T$，结果正确。</p>
+<p><strong>解题提示</strong>　“实矩阵的非实特征值成对出现”这一结论依赖条件 $\overline{A}=A$。若矩阵含有非实元素，一般不能套用。由此还可推出：奇数阶实方阵至少有一个实特征值，因为非实特征值按代数重数两两配对，无法占满奇数个位置。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basis Column Space | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="basis-column-space">Basis Column Space</h2>
+<p><strong>定义。</strong> 矩阵 $A=[\mathbf a_1\ \cdots\ \mathbf a_n]$ 的<strong>列空间</strong> $\operatorname{Col}A$ 是其各列所有线性组合构成的集合。它的一组<strong>基</strong>是既线性无关、又能张成 $\operatorname{Col}A$ 的向量组。</p>
+<p><strong>定理（主元列定理）。</strong> 设 $R$ 是 $A$ 的简化行阶梯形（RREF），则 $A$ 中与 $R$ 的主元列位置相同的那些列，构成 $\operatorname{Col}A$ 的一组基。</p>
+<p><strong>证明。</strong> 行变换等价于左乘可逆矩阵 $E$，即 $R=EA$。因此</p>
+$$A\mathbf x=\mathbf 0 \iff R\mathbf x=\mathbf 0,$$
+<p>也就是说，$A$ 与 $R$ 的各列满足完全相同的线性关系。在 $R$ 中，主元列是互不相同的标准单位向量，故线性无关；每个非主元列都是主元列的线性组合。所以 $A$ 的对应列也线性无关，并能张成 $\operatorname{Col}A$。$\qquad\blacksquare$</p>
+<p>由此可知，$\dim\operatorname{Col}A=\operatorname{rank}A$，即主元的个数。</p>
+<p><strong>例题。</strong> 求下列矩阵列空间的一组基：</p>
+$$A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\3&6&1&5\end{bmatrix}\ \longrightarrow\ R=\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{bmatrix}$$
+<p>主元位于第 1、3 列，因此回到<strong>原矩阵</strong> $A$ 取这两列：</p>
+$$\mathcal B=\left\{\begin{bmatrix}1\\2\\3\end{bmatrix},\begin{bmatrix}0\\1\\1\end{bmatrix}\right\}$$
+<p>从 $R$ 还能直接读出冗余关系：$\mathbf a_2=2\mathbf a_1$，$\mathbf a_4=\mathbf a_1+2\mathbf a_3$。</p>
+<p><strong>常见错误：</strong> 不能取 $R$ 的列作基。行变换通常会改变列空间，本例中 $R$ 各列的第三个分量全为 0，而 $\mathbf a_1$ 的第三个分量是 3。</p>
+<p><strong>解题应用。</strong> 判断 $\mathbf b=(2,7,9)^T$ 和 $\mathbf d=(1,1,1)^T$ 是否属于 $\operatorname{Col}A$。</p>
+<p>有了基，只需解含两个未知数的方程 $c_1\mathbf a_1+c_2\mathbf a_3=\mathbf v$，即</p>
+$$(c_1,\;2c_1+c_2,\;3c_1+c_2)^T=\mathbf v.$$
+<li>对 $\mathbf b$：前两个分量给出 $c_1=2,\ c_2=3$。第三个分量 $3(2)+3=9$ 吻合，故 $\mathbf b\in\operatorname{Col}A$。</li>
+<li>对 $\mathbf d$：前两个分量给出 $c_1=1,\ c_2=-1$。第三个分量为 $2\neq 1$，故 $\mathbf d\notin\operatorname{Col}A$。</li>
+<p><strong>练习。</strong> 若某个 $5\times 7$ 矩阵有 3 个主元，那么它的列空间是哪个空间的几维子空间？（答：$\mathbb R^5$ 的 3 维子空间。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

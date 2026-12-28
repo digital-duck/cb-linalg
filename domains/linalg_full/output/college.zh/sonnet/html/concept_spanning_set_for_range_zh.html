@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanning Set For Range | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spanning-set-for-range">Spanning Set For Range</h2>
+<p><strong>定义与定理</strong></p>
+<p>设 $T:V\to W$ 为线性变换，其<strong>值域</strong>为 $\operatorname{range}(T)=\{T(v): v\in V\}\subseteq W$。</p>
+<p><strong>定理</strong>：若 $V=\operatorname{span}\{v_1,\dots,v_n\}$，则</p>
+$$\operatorname{range}(T)=\operatorname{span}\{T(v_1),\dots,T(v_n)\}.$$
+<p>也就是说，定义域生成集的像，构成值域的生成集。</p>
+<p><strong>证明</strong>：</p>
+<li>（$\subseteq$）任取 $w\in\operatorname{range}(T)$，则存在 $v\in V$ 使 $w=T(v)$。由于 $v=c_1v_1+\cdots+c_nv_n$，由线性性得</li>
+$$w=T(v)=c_1T(v_1)+\cdots+c_nT(v_n).$$
+<li>（$\supseteq$）每个 $T(v_i)$ 都在值域中，而值域是 $W$ 的子空间，对线性组合封闭。$\qquad\blacksquare$</li>
+<p>注意：像向量组<strong>不一定线性无关</strong>。要得到值域的基，还需删去多余的向量。</p>
+<p><strong>例题</strong></p>
+<p>设 $T:\mathbb{R}^3\to\mathbb{R}^3$，</p>
+$$T(x,y,z)=(x+z,\; y+z,\; x+y+2z).$$
+<p>求值域的一组基与维数。</p>
+<p>取标准基作为生成集：</p>
+$$T(e_1)=(1,0,1),\quad T(e_2)=(0,1,1),\quad T(e_3)=(1,1,2).$$
+<p>由定理，这三个向量生成值域。又因 $T(e_3)=T(e_1)+T(e_2)$，可删去 $T(e_3)$。剩下两个向量互不成比例，故线性无关。因此值域的一组基为 $\{(1,0,1),(0,1,1)\}$，$\dim\operatorname{range}(T)=2$，几何上是平面 $z=x+y$。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题</strong>：设 $D:P_3\to P_3$ 为求导算子 $D(p)=p'$。求 $\operatorname{range}(D)$，并判断 $x^3$ 是否在值域中。</p>
+<p><strong>解题步骤</strong>：</p>
+<li><strong>选生成集</strong>：$P_3=\operatorname{span}\{1,x,x^2,x^3\}$。</li>
+<li><strong>计算像</strong>：$D(1)=0,\ D(x)=1,\ D(x^2)=2x,\ D(x^3)=3x^2$。</li>
+<li><strong>化简</strong>：零向量可直接删去，因此 $\operatorname{range}(D)=\operatorname{span}\{1,2x,3x^2\}=P_2$。</li>
+<li><strong>判断</strong>：$x^3\notin P_2$，故 $x^3$ 不在值域中。</li>
+<p>进一步，由秩–零化度定理，$\dim\ker D=4-3=1$，对应常数多项式。</p>
+<p><strong>方法总结</strong>：求值域时，先取定义域的一组基，再求各基向量的像，最后删去线性相关的向量。对矩阵变换 $T(x)=Ax$，$T(e_i)$ 正是 $A$ 的第 $i$ 列，所以值域就是 $A$ 的<strong>列空间</strong>。对 $A$ 做行化简找出主元列后，应从<strong>原矩阵</strong> $A$ 中取对应的列作为基。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

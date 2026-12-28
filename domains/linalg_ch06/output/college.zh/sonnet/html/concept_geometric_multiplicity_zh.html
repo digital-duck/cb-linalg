@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometric Multiplicity | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="geometric-multiplicity">Geometric Multiplicity</h2>
+<p><strong>定义.</strong> 设 $A$ 为 $n\times n$ 矩阵，$\lambda$ 是它的特征值。特征空间为</p>
+$$E_A(\lambda)=\ker(A-\lambda I)=\{\mathbf v:(A-\lambda I)\mathbf v=\mathbf 0\}$$
+<p>$\lambda$ 的<strong>几何重数</strong>是该空间的维数。由秩–零化度定理，</p>
+$$g(\lambda)=\dim E_A(\lambda)=n-\operatorname{rank}(A-\lambda I)$$
+<p>它表示属于 $\lambda$ 的线性无关特征向量最多有几个。</p>
+<p><strong>定理.</strong> $1\le g(\lambda)\le a(\lambda)$，其中代数重数 $a(\lambda)$ 是 $\lambda$ 作为特征多项式根的重数。</p>
+<p><strong>证明.</strong> $\lambda$ 是特征值，所以存在非零特征向量，故 $g\ge 1$。取 $E_A(\lambda)$ 的一组基（共 $g$ 个向量），扩充为全空间的基。在这组基下，$A$ 相似于</p>
+$$\begin{pmatrix}\lambda I_g & B\\ 0 & C\end{pmatrix}$$
+<p>其特征多项式为 $(t-\lambda)^g\det(tI-C)$，因此 $a\ge g$。$\qquad\blacksquare$</p>
+<p><strong>例题.</strong> 求下列矩阵中 $\lambda=2$ 的两种重数：</p>
+$$A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&2\end{pmatrix}$$
+<p>$A$ 是上三角矩阵，特征多项式为 $(t-2)^3$，故 $a=3$。而 $A-2I$ 只有一个非零元素，秩为 $1$，故 $g=3-1=2$。解 $(A-2I)\mathbf v=\mathbf 0$ 得 $v_2=0$，所以 $E_A(2)=\operatorname{span}\{\mathbf e_1,\mathbf e_3\}$。</p>
+<p><strong>解题应用：判断可对角化.</strong> 当特征多项式在所用数域上完全分解时，$A$ 可对角化当且仅当每个特征值都满足 $g=a$。上例中 $2<3$，所以不可对角化。</p>
+<p><strong>问题.</strong> 参数 $a,b$ 取何值时，下列矩阵可对角化？</p>
+$$M=\begin{pmatrix}2&a&1\\0&2&b\\0&0&5\end{pmatrix}$$
+<p><strong>解.</strong> 特征值为 $2$（代数重数 $2$）和 $5$（代数重数 $1$）。由定理知 $\lambda=5$ 必有 $g=1$，只需检查 $\lambda=2$：</p>
+$$M-2I=\begin{pmatrix}0&a&1\\0&0&b\\0&0&3\end{pmatrix}$$
+<li>若 $a=0$：非零列只有第三列，秩为 $1$，$g=2$。</li>
+<li>若 $a\ne0$：第二、三列线性无关，秩为 $2$，$g=1$。</li>
+<p>因此 $M$ 可对角化当且仅当 $a=0$，$b$ 可任意取值。</p>
+<p><strong>解题要诀：</strong> 先找出代数重数大于 $1$ 的特征值，再通过计算 $\operatorname{rank}(A-\lambda I)$ 求几何重数。若只需判断维数，不必先求出特征向量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

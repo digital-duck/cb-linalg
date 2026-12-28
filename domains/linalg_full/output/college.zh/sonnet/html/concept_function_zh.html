@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Function | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<script src="/cb-linalg/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="函数">函数</h2>
+<p><strong>定义。</strong> 函数是一种规则:它把输入集合(<strong>定义域</strong>)中的每一个元素,恰好对应到输出集合中的一个元素。若输出集合记为 $Y$,实际取到的所有输出值构成<strong>值域</strong>。记作</p>
+$$f: X \to Y,\qquad x \mapsto f(x).$$
+<p>关键在于“恰好一个”:同一个输入不能同时得到两个不同的输出,但不同的输入可以得到相同的输出。</p>
+<p><strong>判断是否为函数。</strong> </p>
+<li>学号 $\to$ 学生姓名:每个学号对应唯一学生,是函数。 </li>
+<li>关系 $x = y^2$(把 $x$ 看作输入):当 $x=4$ 时,$y=2$ 或 $y=-2$,输出不唯一,所以不是函数。 </li>
+<li>竖直线检验:任意竖直线与图像至多相交一点,则该图像表示函数。</li>
+<p><strong>例题。</strong> 设 $f(x)=\dfrac{\sqrt{x-1}}{x-3}$,求定义域,并计算 $f(5)$。</p>
+<p><em>解:</em> 根号要求 $x-1\ge 0$,即 $x\ge 1$;分母要求 $x\ne 3$。因此定义域为</p>
+$$\{x\in\mathbb{R}\mid x\ge 1,\ x\ne 3\}=[1,3)\cup(3,+\infty).$$
+<p>代入 $x=5$:</p>
+$$f(5)=\frac{\sqrt{4}}{2}=1.$$
+<p><strong>问题求解应用。</strong> 一家出租车公司起步价 8 元(含 3 公里),超出部分每公里 2 元。设行驶距离为 $d$ 公里,车费为 $C(d)$。</p>
+<li>写出规则(分段函数):</li>
+$$C(d)=\begin{cases}8, & 0<d\le 3,\\[2pt] 8+2(d-3), & d>3.\end{cases}$$
+<li>每个距离 $d$ 只对应一个车费,所以 $C$ 是函数,定义域为 $(0,+\infty)$,值域为 $[8,+\infty)$。</li>
+<li>计算 $C(10)=8+2\times 7=22$ 元。</li>
+<li>反向提问:车费为 20 元时行驶了多远?解 $8+2(d-3)=20$,得 $d=9$ 公里。因为在 $d>3$ 的部分,不同距离对应不同车费,这样的反问才有唯一答案;但 $C(1)=C(2)=8$,所以“车费 8 元”无法确定具体距离。这说明:<strong>函数保证由输入得到唯一输出,却不保证由输出能唯一还原输入</strong>(后者需要函数是一一对应的,即可逆)。</li>
+<p><strong>解题要点。</strong> 面对一个函数问题,依次问三件事:(1)定义域是什么(分母不为零、偶次根号下非负、对数真数为正);(2)规则是否对每个输入给出唯一输出;(3)值域是什么、能否反推输入。</p>
+<pre class="mermaid">flowchart LR
+    A["定义域中的输入 x"] --> B["规则 f"]
+    B --> C["唯一的输出 f(x)"]
+    C --> D["值域中的元素"]</pre>
+<p><em>图:函数把定义域中的每个输入经过规则 $f$ 变为唯一的输出,所有输出构成值域。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

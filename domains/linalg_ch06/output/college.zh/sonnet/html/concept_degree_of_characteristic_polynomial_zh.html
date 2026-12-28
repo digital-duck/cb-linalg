@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Degree Of Characteristic Polynomial | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="degree-of-characteristic-polynomial">Degree Of Characteristic Polynomial</h2>
+<p><strong>定义。</strong> 设 $A=(a_{ij})$ 为 $n\times n$ 矩阵，其<strong>特征多项式</strong>为 $p_A(\lambda)=\det(\lambda I-A)$，它的根就是 $A$ 的特征值。</p>
+<p><strong>定理。</strong> $p_A(\lambda)$ 的次数恰好为 $n$，且</p>
+$$p_A(\lambda)=\lambda^n-\operatorname{tr}(A)\,\lambda^{n-1}+\cdots+(-1)^n\det A .$$
+<p><strong>证明。</strong> 记 $M=\lambda I-A$。由莱布尼茨公式，</p>
+$$\det M=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^{n}M_{i\sigma(i)} .$$
+<p>只有对角元含有 $\lambda$，所以每一项的次数不超过 $\sigma$ 的不动点个数。恒等置换给出 $\prod_{i}(\lambda-a_{ii})$，其首项为 $\lambda^n$。其他置换至少移动两个元素，对应项的次数至多为 $n-2$。因此 $\lambda^n$ 无法被抵消，且 $\lambda^{n-1}$ 项只来自对角线乘积，系数为 $-\sum a_{ii}$。最后，令 $\lambda=0$，得常数项 $\det(-A)=(-1)^n\det A$。$\qquad\blacksquare$</p>
+<p>注：若采用定义 $\det(A-\lambda I)$，首项系数变为 $(-1)^n$，但次数与根都不变。</p>
+<p><strong>例题。</strong> 设</p>
+$$A=\begin{pmatrix}1&2&0\\0&3&1\\2&0&1\end{pmatrix}.$$
+<p>沿第一行展开 $\det(\lambda I-A)$：</p>
+$$p_A(\lambda)=(\lambda-1)^2(\lambda-3)-4=\lambda^3-5\lambda^2+7\lambda-7 .$$
+<p><strong>检验：</strong> 次数为 $3$；$\operatorname{tr}A=5$，与 $\lambda^2$ 的系数 $-5$ 相符；$\det A=7$，与常数项 $-7$ 相符。这三项检查能快速发现计算错误。</p>
+<p><strong>解题应用。</strong> 由代数基本定理，$n$ 次多项式在复数域上按重数计恰有 $n$ 个根，所以 $n\times n$ 矩阵恰有 $n$ 个特征值（计重数）。</p>
+<p><strong>问题 1：</strong> $4\times4$ 矩阵 $B$ 有特征值 $1,2,3$，且 $\operatorname{tr}B=10$。求 $\det B$。</p>
+<p><strong>解：</strong> 次数为 $4$，故还有且仅有一个特征值 $\mu$。比较 $\lambda^3$ 的系数可知，特征值之和等于迹，即 $1+2+3+\mu=10$，得 $\mu=4$。再比较常数项，行列式等于特征值之积，故 $\det B=24$。</p>
+<p><strong>问题 2：</strong> 实 $3\times3$ 矩阵能否没有实特征值？</p>
+<p><strong>解：</strong> 不能。$p_A$ 是首项系数为正的实系数三次多项式，当 $\lambda\to-\infty$ 时趋于 $-\infty$，当 $\lambda\to+\infty$ 时趋于 $+\infty$。由介值定理，它必有实根。同理，任何奇数阶实矩阵都至少有一个实特征值。偶数阶则不一定，例如旋转矩阵 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 的特征多项式为 $\lambda^2+1$，特征值为 $\pm i$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

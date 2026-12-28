@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformations And Systems Of Equations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformations-and-systems-of-equations">Linear Transformations And Systems Of Equations</h2>
+<h3 id="定义-解方程组就是求原像">定义：解方程组就是求原像</h3>
+<p>设 $A$ 是 $m\times n$ 实矩阵，定义线性变换 $T:\mathbb{R}^n\to\mathbb{R}^m$，$T(x)=Ax$。线性方程组 $LS(A,b)$ 的解集正是 $b$ 的<strong>原像</strong>：</p>
+$$T^{-1}(\{b\})=\{x\in\mathbb{R}^n : T(x)=b\}$$
+<p>两个子空间决定了解的情况：</p>
+<li><strong>值域</strong> $\mathrm{range}(T)$，即 $A$ 的列空间；</li>
+<li><strong>核</strong> $\ker(T)=\{x: Ax=0\}$，即齐次方程组的解集。</li>
+<p><strong>定理。</strong> 方程组相容当且仅当 $b\in\mathrm{range}(T)$。若 $x_p$ 是一个特解，则解集为 $x_p+\ker(T)$。</p>
+<p><strong>证明。</strong> 第一个结论即值域的定义。对第二个结论，由线性性，</p>
+$$Ax=b \iff A(x-x_p)=b-b=0 \iff x-x_p\in\ker(T).\qquad\blacksquare$$
+<p>因此，相容的方程组有唯一解当且仅当 $\ker(T)=\{0\}$，否则有无穷多解。由秩–零化度定理，自由变量个数为 $\dim\ker(T)=n-\mathrm{rank}(A)$。</p>
+<h3 id="例题">例题</h3>
+$$A=\begin{bmatrix}1&2&1\\2&4&3\\3&6&4\end{bmatrix},\quad b=\begin{bmatrix}2\\5\\7\end{bmatrix}$$
+<p>$A$ 的第三行等于前两行之和，所以值域中的向量必须满足 $b_3=b_1+b_2$。这里 $7=2+5$，故方程组相容。消元得 $x_3=1$，$x_1+2x_2=1$。令 $x_2=t$：</p>
+$$x=\begin{bmatrix}1\\0\\1\end{bmatrix}+t\begin{bmatrix}-2\\1\\0\end{bmatrix},\quad t\in\mathbb{R}$$
+<p>第一项是特解，第二项张成核。几何上，解集是一条不过原点的直线。若改为 $b=(2,5,8)^T$，则 $b\notin\mathrm{range}(T)$，方程组无解。</p>
+<h3 id="解题应用-含参数的方程组">解题应用：含参数的方程组</h3>
+<p><strong>问题：</strong> $k,c$ 取何值时，下列方程组有唯一解、无穷多解或无解？</p>
+$$x+y+z=3,\quad x+2y+3z=6,\quad 2x+3y+kz=c$$
+<p><strong>求解：</strong> 第三个方程减去前两个方程，得 $(k-4)z=c-9$。</p>
+<p>| 条件 | 核与值域 | 结论 | |---|---|---| | $k\neq4$ | $\ker(T)=\{0\}$，$\mathrm{range}(T)=\mathbb{R}^3$ | 唯一解 | | $k=4,\ c=9$ | $\dim\ker(T)=1$，$b\in\mathrm{range}(T)$ | 无穷多解 | | $k=4,\ c\neq9$ | $b\notin\mathrm{range}(T)$ | 无解 |</p>
+<p>当 $k=4,\ c=9$ 时，解为 $(0,3,0)^T+t(1,-2,1)^T$。</p>
+<p><strong>解题策略：</strong> 先问“$b$ 是否在值域中？”（存在性），再问“核是否只含零向量？”（唯一性）。</p>
+<p><strong>自测：</strong> 若 $m<n$，方程组能否有唯一解？不能，因为 $\mathrm{rank}(A)\le m<n$，核必定非零。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

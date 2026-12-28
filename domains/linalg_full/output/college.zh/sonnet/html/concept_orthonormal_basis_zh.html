@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Basis | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-basis">Orthonormal Basis</h2>
+<p><strong>定义.</strong> 设 $V$ 是 $n$ 维实内积空间。若向量组 $\{\mathbf{u}_1,\dots,\mathbf{u}_n\}$ 是 $V$ 的一组基，并且满足</p>
+$$\langle \mathbf{u}_i,\mathbf{u}_j\rangle=\delta_{ij}=\begin{cases}1, & i=j\\ 0, & i\neq j\end{cases}$$
+<p>则称它为<strong>标准正交基</strong>：向量两两正交，且长度均为 1。</p>
+<p><strong>定理 (COB).</strong> 对任意 $\mathbf{v}\in V$，</p>
+$$\mathbf{v}=\sum_{i=1}^{n}\langle \mathbf{v},\mathbf{u}_i\rangle\,\mathbf{u}_i$$
+<p><strong>证明.</strong> 因为它是基，可写 $\mathbf{v}=\sum_i c_i\mathbf{u}_i$。两边与 $\mathbf{u}_j$ 作内积：</p>
+$$\langle\mathbf{v},\mathbf{u}_j\rangle=\sum_i c_i\delta_{ij}=c_j.\qquad\blacksquare$$
+<p>意义在于：一般的基要解 $n$ 元线性方程组（消元法需 $O(n^3)$ 次运算），而标准正交基只需 $n$ 次内积（共 $O(n^2)$ 次运算）。</p>
+<p><strong>例题.</strong> 在 $\mathbb{R}^2$ 中取 $\mathbf{u}_1=\tfrac15(3,4)$，$\mathbf{u}_2=\tfrac15(-4,3)$，求 $\mathbf{v}=(10,5)$ 的坐标。</p>
+<li>验证：$\|\mathbf{u}_1\|=\|\mathbf{u}_2\|=1$，且 $\mathbf{u}_1\cdot\mathbf{u}_2=\tfrac{-12+12}{25}=0$。两个非零正交向量线性无关，故构成 $\mathbb{R}^2$ 的基。</li>
+<li>计算坐标：$c_1=\mathbf{v}\cdot\mathbf{u}_1=\tfrac{30+20}{5}=10$，$c_2=\mathbf{v}\cdot\mathbf{u}_2=\tfrac{-40+15}{5}=-5$。</li>
+<li>检验：$10\mathbf{u}_1-5\mathbf{u}_2=(6,8)+(4,-3)=(10,5)$ ✓</li>
+<p>另外，$c_1^2+c_2^2=125=\|\mathbf{v}\|^2$。这就是<strong>帕塞瓦尔恒等式</strong> $\|\mathbf{v}\|^2=\sum_i c_i^2$，可用来快速查错。</p>
+<p><strong>解题应用：点到直线的距离.</strong> 求点 $P=(10,5)$ 到直线 $4x-3y=0$ 的距离，以及直线上离 $P$ 最近的点。</p>
+<p><strong>思路：</strong> 让一个基向量沿着直线，另一个垂直于直线。该直线方向为 $(3,4)$，恰好就是 $\mathbf{u}_1$，而 $\mathbf{u}_2$ 是单位法向量。于是沿用上面的坐标：</p>
+<li>最近点（正交投影）：$c_1\mathbf{u}_1=(6,8)$</li>
+<li>距离：$|c_2|=5$</li>
+<p>无需求导，也无需解方程。</p>
+<p><strong>常见错误：</strong> 若向量只正交而未归一化（记为 $\mathbf{w}_i$），公式应改为</p>
+$$c_i=\frac{\langle\mathbf{v},\mathbf{w}_i\rangle}{\langle\mathbf{w}_i,\mathbf{w}_i\rangle}$$
+<p>漏掉分母会得到错误的坐标。</p>
+<p><strong>练习：</strong> 在 $\mathbb{R}^3$ 中，令 $\mathbf{u}_1=\tfrac13(1,2,2)$，$\mathbf{u}_2=\tfrac13(2,1,-2)$，$\mathbf{u}_3=\tfrac13(2,-2,1)$。验证它们是标准正交基，并求 $(3,6,9)$ 的坐标。（答案：$11,\,-2,\,1$；可用 $121+4+1=126$ 检验。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

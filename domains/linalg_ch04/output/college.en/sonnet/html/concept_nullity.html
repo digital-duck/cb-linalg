@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nullity | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="/cb-linalg/vendor/mathjax/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nullity">Nullity</h2>
+<p><strong>Definition.</strong> For an $m \times n$ matrix $A$, the <strong>null space</strong> is the set of all solutions of the homogeneous system:</p>
+$$\operatorname{Nul}(A)=\{\mathbf{x}\in\mathbb{R}^n : A\mathbf{x}=\mathbf{0}\}$$
+<p>It is a subspace of $\mathbb{R}^n$, and the <strong>nullity</strong> of $A$ is its dimension, the number of vectors in any basis for it. In practice, nullity counts the <strong>free variables</strong>, the independent directions in which you can move an input without changing the output.</p>
+<p><strong>Rank–Nullity Theorem.</strong> For any $m \times n$ matrix $A$,</p>
+$$\operatorname{rank}(A)+\operatorname{nullity}(A)=n.$$
+<p><em>Proof.</em> Row reduction preserves the solution set of $A\mathbf{x}=\mathbf{0}$. In the reduced row echelon form, suppose there are $r=\operatorname{rank}(A)$ pivot columns and hence $n-r$ free variables. Setting one free variable to $1$ and the others to $0$, in turn, gives $n-r$ solutions. They are linearly independent, since each has a $1$ where the others have $0$. They also span the null space, since every solution is the combination of them weighted by its free-variable values. So the nullity is $n-r$. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Find the nullity of</p>
+$$A=\begin{bmatrix}1&2&0&3\\2&4&1&8\\3&6&1&11\end{bmatrix}.$$
+<p>Subtract $2R_1$ from $R_2$ and $3R_1$ from $R_3$, then subtract the new $R_2$ from the new $R_3$:</p>
+$$\begin{bmatrix}1&2&0&3\\0&0&1&2\\0&0&0&0\end{bmatrix}$$
+<p>Pivots are in columns 1 and 3, so $x_2=s$ and $x_4=t$ are free. Then $x_1=-2s-3t$ and $x_3=-2t$, giving</p>
+$$\mathbf{x}=s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}-3\\0\\-2\\1\end{bmatrix}.$$
+<p>The nullity is $2$. Check: $\operatorname{rank}+\operatorname{nullity}=2+2=4$.</p>
+<p><strong>Problem-solving application.</strong> A $5\times 8$ system $A\mathbf{x}=\mathbf{b}$ is known to have a solution for <em>every</em> $\mathbf{b}\in\mathbb{R}^5$. How many free parameters does each solution set have?</p>
+<li>Solvability for every $\mathbf{b}$ means the columns span $\mathbb{R}^5$, so $\operatorname{rank}(A)=5$.</li>
+<li>By Rank–Nullity, $\operatorname{nullity}(A)=8-5=3$.</li>
+<li>Every solution has the form $\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h$, where $\mathbf{x}_p$ is one particular solution and $\mathbf{x}_h\in\operatorname{Nul}(A)$.</li>
+<p>So each solution set has <strong>3 free parameters</strong>, and we found this without knowing any entry of $A$.</p>
+<p><strong>Try it:</strong> Can a $4\times 7$ matrix have nullity $2$? No: its rank is at most $4$, so its nullity is at least $7-4=3$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
