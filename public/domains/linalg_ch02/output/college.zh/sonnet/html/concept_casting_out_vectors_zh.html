@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casting Out Vectors | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="casting-out-vectors">Casting Out Vectors</h2>
+<p><strong>定义。</strong> 设 $S=\{v_1,\dots,v_k\}\subseteq\mathbb{R}^n$，$W=\operatorname{span}(S)$。<strong>剔除向量法</strong>（casting out）是从 $S$ 中删去冗余向量，得到 $W$ 的一组基的方法：</p>
+<li>以 $v_1,\dots,v_k$ 为<strong>列</strong>构造矩阵 $A$。</li>
+<li>将 $A$ 行化简为阶梯形 $R$，找出主元列。</li>
+<li>保留 $A$ 中与主元列位置对应的<strong>原始</strong>向量，其余剔除。</li>
+<p><strong>定理。</strong> $A$ 的主元列线性无关，且张成 $A$ 的列空间。</p>
+<p><strong>证明。</strong> 行变换可逆，故 $Ax=0 \iff Rx=0$，即行变换保持各列之间的所有线性关系。不妨取 $R$ 为简化阶梯形。其主元列是互不相同的标准单位向量，因而线性无关；每个非主元列都是它左侧主元列的线性组合。这两条性质对 $A$ 的对应列同样成立。$\blacksquare$</p>
+<p><strong>例题。</strong> 设 $v_1=(1,2,1)$，$v_2=(2,4,2)$，$v_3=(1,3,2)$，$v_4=(3,8,5)$。</p>
+$$A=\begin{bmatrix}1&2&1&3\\2&4&3&8\\1&2&2&5\end{bmatrix}\longrightarrow R=\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{bmatrix}$$
+<p>主元列为第 1、3 列，所以 $\{v_1,v_3\}$ 是 $W$ 的一组基，$\dim W=2$。$R$ 还直接给出被剔除向量的表达式：$v_2=2v_1$，$v_4=v_1+2v_3$。</p>
+<p>注意：不能取 $R$ 的列作为基。行变换一般会改变列空间，例如这里 $R$ 的各列第三个分量全为零，无法张成 $v_1$。</p>
+<p><strong>解题应用。</strong> 问：多项式 $p_1=1+x$，$p_2=x+x^2$，$p_3=1+2x+x^2$，$p_4=x^2$ 能否张成 $P_2$（次数不超过 2 的多项式空间）？请从中选出一组基。</p>
+<p><strong>思路：</strong> 按基 $\{1,x,x^2\}$ 写出坐标向量，把问题转化为矩阵问题：</p>
+$$\begin{bmatrix}1&0&1&0\\1&1&2&0\\0&1&1&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&1&0\\0&1&1&0\\0&0&0&1\end{bmatrix}$$
+<p>主元列为第 1、2、4 列。主元有 3 个，等于 $\dim P_2=3$，所以这些多项式能张成 $P_2$，且 $\{p_1,p_2,p_4\}$ 是一组基。被剔除的 $p_3=p_1+p_2$。</p>
+<p><strong>练习。</strong> 将例题中的向量按 $v_2,v_1,v_4,v_3$ 的顺序重新排列，再做一次。你会得到哪组基？维数是否改变？（提示：主元法总是优先保留靠左的向量。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

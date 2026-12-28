@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entries Of Matrix Products | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="entries-of-matrix-products">Entries Of Matrix Products</h2>
+<p><strong>Definition.</strong> Let $A = (a_{ij})$ be an $m \times n$ matrix and $B = (b_{ij})$ an $n \times p$ matrix. The product $AB$ is the $m \times p$ matrix whose entry in row $i$, column $j$ is</p>
+$$(AB)_{ij} = \sum_{k=1}^{n} a_{ik}b_{kj} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj}.$$
+<p>In words, pair row $i$ of $A$ with column $j$ of $B$, multiply corresponding entries, and add. The inner dimensions (both $n$) must match so that every entry has a partner.</p>
+<p><strong>Why this formula?</strong> Matrix multiplication is built so that $(AB)\mathbf{x} = A(B\mathbf{x})$, which means column $j$ of $AB$ is $A\mathbf{b}_j$, where $\mathbf{b}_j$ is column $j$ of $B$. The $i$-th component of $A\mathbf{b}_j$ is exactly $\sum_k a_{ik}b_{kj}$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Let</p>
+$$A = \begin{pmatrix} 2 & -1 & 3 \\ 0 & 4 & 1 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 2 \\ 5 & 0 \\ -2 & 3 \end{pmatrix}.$$
+<p>Since $A$ is $2 \times 3$ and $B$ is $3 \times 2$, the product is $2 \times 2$. For the top-left entry, use row 1 of $A$ and column 1 of $B$:</p>
+$$(AB)_{11} = (2)(1) + (-1)(5) + (3)(-2) = -9.$$
+<p>Repeating this for each row–column pair gives</p>
+$$AB = \begin{pmatrix} -9 & 13 \\ 18 & 3 \end{pmatrix}.$$
+<h3 id="problem-solving-applications">Problem-solving applications</h3>
+<p><strong>Solving for unknowns.</strong> Find $x$ and $y$ so that $(CD)_{11} = 12$ and $(CD)_{22} = 8$, where</p>
+$$C = \begin{pmatrix} 1 & x & 2 \\ 3 & 1 & y \end{pmatrix}, \qquad D = \begin{pmatrix} 4 & 1 \\ 2 & -1 \\ 1 & 3 \end{pmatrix}.$$
+<p>There is no need to compute all of $CD$. The two required entries are</p>
+$$(CD)_{11} = 4 + 2x + 2 = 12 \implies x = 3,$$
+$$(CD)_{22} = 3 - 1 + 3y = 8 \implies y = 2.$$
+<p><strong>Proving a general fact.</strong> The entry formula also handles matrices of any size. Suppose $U$ and $V$ are $n \times n$ upper triangular, meaning $u_{ij} = v_{ij} = 0$ whenever $i > j$. To show that $UV$ is upper triangular, take $i > j$ and examine each term $u_{ik}v_{kj}$ in $(UV)_{ij}$:</p>
+<li>If $k < i$, then $u_{ik} = 0$.</li>
+<li>If $k \ge i$, then $k > j$, so $v_{kj} = 0$.</li>
+<p>Every term vanishes, so $(UV)_{ij} = 0$.</p>
+<p><strong>Strategy.</strong> When a question concerns only certain entries, or a pattern in a product, write $(AB)_{ij}$ as a sum and ask which terms survive. The summation index $k$ is internal and disappears after adding; $i$ and $j$ identify the entry you want.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

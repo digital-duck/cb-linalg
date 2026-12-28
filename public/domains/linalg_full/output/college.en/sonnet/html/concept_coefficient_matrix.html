@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coefficient Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coefficient-matrix">Coefficient Matrix</h2>
+<p><strong>Definition.</strong> Consider a system of $m$ linear equations in $n$ unknowns:</p>
+$$
+\sum_{j=1}^{n} a_{ij}x_j = b_i, \qquad i = 1, \dots, m
+$$
+<p>The <strong>coefficient matrix</strong> is the $m \times n$ array $A = [a_{ij}]$. Row $i$ corresponds to equation $i$, and column $j$ corresponds to unknown $x_j$. The system can then be written compactly as $A\mathbf{x} = \mathbf{b}$. The constants $b_i$ are <em>not</em> part of $A$; appending them as an extra column gives the <strong>augmented matrix</strong> $[A \mid \mathbf{b}]$.</p>
+<p><strong>Worked example.</strong> Find the coefficient matrix of</p>
+$$
+\begin{aligned}
+2x - y + 3z &= 5 \\
+4z + x &= -2 \\
+3y - z &= 7
+\end{aligned}
+$$
+<p>First, rewrite every equation with the variables in the same order $(x, y, z)$, inserting zeros for missing terms:</p>
+$$
+\begin{aligned}
+2x + (-1)y + 3z &= 5 \\
+1x + 0y + 4z &= -2 \\
+0x + 3y + (-1)z &= 7
+\end{aligned}
+$$
+<p>Now read off the coefficients:</p>
+$$
+A = \begin{bmatrix} 2 & -1 & 3 \\ 1 & 0 & 4 \\ 0 & 3 & -1 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 5 \\ -2 \\ 7 \end{bmatrix}
+$$
+<p><strong>Why it matters.</strong> For a square system ($m = n$), there is exactly one solution for every $\mathbf{b}$ if and only if $\det A \neq 0$. If $\det A = 0$, the system has either no solution or infinitely many, depending on $\mathbf{b}$.</p>
+<p><strong>Problem-solving application.</strong> For which values of $k$ does this system have a unique solution?</p>
+$$
+\begin{aligned}
+kx + 2y &= 4 \\
+8x + ky &= 8
+\end{aligned}
+$$
+<p>The coefficient matrix is $A = \begin{bmatrix} k & 2 \\ 8 & k \end{bmatrix}$, so</p>
+$$
+\det A = k^2 - 16.
+$$
+<p>A unique solution exists exactly when $k \neq \pm 4$. The exceptional values must be checked using $\mathbf{b}$:</p>
+<li><strong>$k = 4$:</strong> The equations are $4x + 2y = 4$ and $8x + 4y = 8$. The second is twice the first, so there are <strong>infinitely many solutions</strong>.</li>
+<li><strong>$k = -4$:</strong> The equations are $-4x + 2y = 4$ and $8x - 4y = 8$. Multiplying the first by $-2$ gives $8x - 4y = -8$, which contradicts the second, so there is <strong>no solution</strong>.</li>
+<p><strong>Strategy.</strong> Align the variables, extract $A$, test whether it is singular, and only then use the constants to classify the exceptional cases.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

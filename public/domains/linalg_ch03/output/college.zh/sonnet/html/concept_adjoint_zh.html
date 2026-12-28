@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adjoint | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="adjoint">Adjoint</h2>
+<p><strong>定义。</strong> 设 $A\in\mathbb{C}^{m\times n}$，它的<strong>伴随</strong>（共轭转置）$A^*\in\mathbb{C}^{n\times m}$ 定义为</p>
+$$A^*=\overline{A}^{\,T},\qquad (A^*)_{ij}=\overline{a_{ji}}.$$
+<p>即先取共轭再转置，两步顺序可以交换。若 $A$ 是实矩阵，则 $A^*=A^T$。注意：它不同于中文教材中由代数余子式构成的“伴随矩阵”（adjugate）。</p>
+<p><strong>核心定理。</strong> 取内积 $\langle x,y\rangle=y^*x$，则对任意 $x\in\mathbb{C}^n$、$y\in\mathbb{C}^m$ 有</p>
+$$\langle Ax,y\rangle=\langle x,A^*y\rangle.$$
+<p><em>证明：</em> 利用 $(BC)^<em>=C^</em>B^<em>$ 与 $(A^</em>)^*=A$，得</p>
+$$\langle x,A^*y\rangle=(A^*y)^*x=y^*Ax=\langle Ax,y\rangle.\qquad\blacksquare$$
+<p>这说明伴随的本质是：把作用在内积一侧的矩阵“搬”到另一侧。</p>
+<p><strong>例题。</strong> 求下列矩阵的伴随：</p>
+$$A=\begin{pmatrix}1+i&2\\3i&4-i\end{pmatrix}.$$
+<p>先转置，再对每个元素取共轭：</p>
+$$A^T=\begin{pmatrix}1+i&3i\\2&4-i\end{pmatrix},\qquad A^*=\begin{pmatrix}1-i&-3i\\2&4+i\end{pmatrix}.$$
+<p><strong>解题应用。</strong> 满足 $H^*=H$ 的矩阵称为 <strong>Hermite 矩阵</strong>。它的特征值必为实数：设 $Hv=\lambda v$ 且 $v\neq0$，则</p>
+$$\lambda\langle v,v\rangle=\langle Hv,v\rangle=\langle v,Hv\rangle=\overline{\lambda}\langle v,v\rangle.$$
+<p>由于 $\langle v,v\rangle>0$，故 $\lambda=\overline{\lambda}$。</p>
+<p><strong>问题：</strong> 求 $H=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$ 的特征值，并检验特征向量是否正交。</p>
+<p><strong>第一步：</strong> 对角元为实数，非对角元互为共轭，所以 $H^*=H$。可以预期特征值为实数。</p>
+<p><strong>第二步：</strong> 解特征方程</p>
+$$\det(H-\lambda I)=(2-\lambda)(3-\lambda)-(1-i)(1+i)=\lambda^2-5\lambda+4=0,$$
+<p>得 $\lambda_1=1$，$\lambda_2=4$。</p>
+<p><strong>第三步：</strong> 分别解 $(H-\lambda I)v=0$，得</p>
+$$v_1=\begin{pmatrix}-1+i\\1\end{pmatrix},\qquad v_2=\begin{pmatrix}1-i\\2\end{pmatrix}.$$
+<p><strong>第四步：</strong> 计算内积时，必须对第二个向量取共轭：</p>
+$$\langle v_1,v_2\rangle=v_2^*v_1=(1+i)(-1+i)+2\cdot1=-2+2=0.$$
+<p>因此两个特征向量正交。这是 Hermite 矩阵的普遍性质：不同特征值对应的特征向量相互正交。</p>
+<p><strong>易错提醒：</strong> 复矩阵中只做转置、忘记取共轭，会导致 $v^*v$ 被误写成 $v^Tv$，而后者可能为零甚至是复数，不能表示长度的平方。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

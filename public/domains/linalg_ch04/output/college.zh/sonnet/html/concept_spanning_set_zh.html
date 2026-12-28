@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanning Set | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spanning-set">Spanning Set</h2>
+<p><strong>定义</strong>　设 $V$ 是域 $F$ 上的向量空间，$S\subseteq V$。$S$ 的<strong>张成</strong> $\operatorname{span}(S)$ 是 $S$ 中向量的所有<strong>有限</strong>线性组合构成的集合：</p>
+$$\operatorname{span}(S)=\{c_1v_1+\cdots+c_kv_k : k\ge 0,\ v_i\in S,\ c_i\in F\}$$
+<p>其中空和规定为 $\mathbf 0$。若 $\operatorname{span}(S)=V$，则称 $S$ 是 $V$ 的一个<strong>张成集</strong>。也就是说，$V$ 中<strong>每一个</strong>向量都能由 $S$ 中的向量组合出来。</p>
+<p><strong>判定定理</strong>　设 $A=[v_1\ \cdots\ v_n]$ 是 $m\times n$ 实矩阵，则 $\{v_1,\dots,v_n\}$ 张成 $\mathbb R^m$ 当且仅当 $\operatorname{rank}A=m$。</p>
+<p><strong>证明</strong>　张成意味着对任意 $b\in\mathbb R^m$，方程 $Ac=b$ 都有解，即 $A$ 的列空间等于 $\mathbb R^m$。列空间的维数就是 $\operatorname{rank}A$，而 $\mathbb R^m$ 中维数为 $m$ 的子空间只有它本身。$\blacksquare$</p>
+<p>由于 $\operatorname{rank}A\le n$，少于 $m$ 个向量不可能张成 $\mathbb R^m$。</p>
+<p><strong>例题</strong>　$S=\{(1,1),(1,-1),(2,0)\}$ 是否张成 $\mathbb R^2$？</p>
+<p>任取 $(a,b)$，需解 $c_1(1,1)+c_2(1,-1)+c_3(2,0)=(a,b)$。令 $c_3=0$，可得</p>
+$$c_1=\frac{a+b}{2},\qquad c_2=\frac{a-b}{2}$$
+<p>解总是存在，所以 $S$ 张成 $\mathbb R^2$。注意 $(2,0)=(1,1)+(1,-1)$ 是多余的：张成集不要求线性无关，表示法也不必唯一。</p>
+<p><strong>解题应用</strong>　$k$ 取何值时，$\{1+x,\ x+x^2,\ 1+kx^2\}$ 张成次数不超过 $2$ 的多项式空间 $P_2$？</p>
+<p><strong>第一步：转化为坐标。</strong> 在基 $\{1,x,x^2\}$ 下，三个多项式是下列矩阵的列：</p>
+$$A=\begin{pmatrix}1&0&1\\1&1&0\\0&1&k\end{pmatrix}$$
+<p><strong>第二步：应用判定定理。</strong> 对方阵而言，$\operatorname{rank}A=3$ 等价于 $\det A\ne 0$。计算得 $\det A=k+1$，所以当且仅当 $k\ne -1$ 时它们张成 $P_2$。</p>
+<p><strong>第三步：检验临界情形。</strong> 当 $k=-1$ 时，</p>
+$$1-x^2=(1+x)-(x+x^2)$$
+<p>第三个多项式没有提供新的“方向”，张成的只是一个二维子空间。</p>
+<p><strong>解题要点</strong>　要证明 $S$ 是张成集，须对<strong>任意</strong>目标向量给出组合系数（或验证秩条件）；要否定它，只需找出<strong>一个</strong>无法表示的向量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

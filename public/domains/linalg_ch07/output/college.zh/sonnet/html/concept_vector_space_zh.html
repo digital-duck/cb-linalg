@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -36,48 +44,29 @@ section:first-of-type{border-top:none;padding-top:0}
   <main>
     <h2 id="vector-space">Vector Space</h2>
 <h3 id="定义">定义</h3>
-<p><strong>向量空间</strong>（vector space）是代数结构的基石。设 $F$ 为一个域（field），$V$ 为一个非空集合，若 $V$ 上定义了加法 $+: V \times V \to V$ 与标量乘法 $\cdot: F \times V \to V$，并满足以下八条公理，则称 $(V, +, \cdot)$ 为域 $F$ 上的<strong>向量空间</strong>，$V$ 中的元素称为<strong>向量</strong>：</p>
-<li><strong>加法结合律</strong>：$(\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})$</li>
-<li><strong>加法交换律</strong>：$\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$</li>
-<li><strong>零元存在</strong>：存在 $\mathbf{0} \in V$，使得 $\mathbf{v} + \mathbf{0} = \mathbf{v}$</li>
-<li><strong>逆元存在</strong>：对每个 $\mathbf{v}$，存在 $-\mathbf{v}$ 使得 $\mathbf{v} + (-\mathbf{v}) = \mathbf{0}$</li>
-<li><strong>标量分配律 I</strong>：$a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}$</li>
-<li><strong>标量分配律 II</strong>：$(a + b)\mathbf{v} = a\mathbf{v} + b\mathbf{v}$</li>
-<li><strong>标量结合律</strong>：$a(b\mathbf{v}) = (ab)\mathbf{v}$</li>
-<li><strong>单位元</strong>：$1 \cdot \mathbf{v} = \mathbf{v}$</li>
-<h3 id="具体例子">具体例子</h3>
-<p>考虑 $\mathbb{R}^2$，即所有实数对 $(x, y)$ 的集合，标量域取 $\mathbb{R}$。定义：</p>
-$$
-(x_1, y_1) + (x_2, y_2) = (x_1 + x_2,\ y_1 + y_2), \quad a \cdot (x, y) = (ax, ay)
-$$
-<p>验证公理 3：零元为 $(0, 0)$，因为 $(x, y) + (0, 0) = (x, y)$。验证公理 5：</p>
-$$
-a\bigl((x_1, y_1) + (x_2, y_2)\bigr) = a(x_1+x_2,\ y_1+y_2) = (a(x_1+x_2),\ a(y_1+y_2)) = a(x_1,y_1) + a(x_2,y_2)
-$$
-<p>其余公理验证类似，故 $\mathbb{R}^2$ 是 $\mathbb{R}$ 上的向量空间。</p>
-<h3 id="核心定理">核心定理</h3>
-<p><strong>定理</strong>（零向量唯一性）：向量空间 $V$ 中的零元 $\mathbf{0}$ 是唯一的。</p>
-<p><strong>证明概要</strong>：设 $\mathbf{0}$ 与 $\mathbf{0}'$ 均为零元，则</p>
-$$
-\mathbf{0} = \mathbf{0} + \mathbf{0}' = \mathbf{0}'
-$$
-<p>第一个等号由 $\mathbf{0}'$ 的零元性质得，第二个等号由 $\mathbf{0}$ 的零元性质得。$\square$</p>
-<h3 id="实验单元-sympy">实验单元（SymPy）</h3>
-<pre><code>from sympy import symbols, Matrix
-
-# 在 ℝ² 中验证标量分配律
-a = 3
-u = Matrix([1, 2])
-v = Matrix([4, -1])
-
-lhs = a * (u + v)
-rhs = a * u + a * v
-print("左边:", lhs.T)
-print("右边:", rhs.T)
-print("公理成立:", lhs == rhs)  # 应输出 True</code></pre>
-<p>运行上述代码，可直观验证 $a(\mathbf{u}+\mathbf{v})=a\mathbf{u}+a\mathbf{v}$ 在具体数值下成立，从而加深对抽象公理的直觉理解。</p>
+<p>设 $F$ 是一个域（如 $\mathbb{R}$ 或 $\mathbb{C}$），$V$ 是配有加法和标量乘法的集合。若对任意 $u,v,w\in V$ 和 $a,b\in F$，以下十条公理成立，则称 $V$ 为 $F$ 上的<strong>向量空间</strong>：</p>
+<p>| 加法 | 标量乘法 | |---|---| | 1. $u+v\in V$ | 6. $av\in V$ | | 2. $u+v=v+u$ | 7. $a(u+v)=au+av$ | | 3. $(u+v)+w=u+(v+w)$ | 8. $(a+b)v=av+bv$ | | 4. 存在 $0\in V$，使 $v+0=v$ | 9. $a(bv)=(ab)v$ | | 5. 存在 $-v\in V$，使 $v+(-v)=0$ | 10. $1v=v$ |</p>
+<p>“向量”不一定是箭头：多项式、矩阵、函数都可以是向量。</p>
+<p><strong>定理</strong>：对任意 $v\in V$，有 $0v=0$。</p>
+<p><strong>证明</strong>：由公理 8，$0v=(0+0)v=0v+0v$。两边加上 $-(0v)$，即得 $0=0v$。$\qquad\blacksquare$</p>
+<p><strong>子空间判别法</strong>：若 $W\subseteq V$ 非空，且对加法和标量乘法封闭，则 $W$ 本身是向量空间。原因是运算律从 $V$ 继承，而封闭性保证 $0=0w\in W$、$-w=(-1)w\in W$。</p>
+<h3 id="例题">例题</h3>
+<p>判断 $W=\{(z_1,z_2,z_3)\in\mathbb{C}^3 : z_1+iz_2-z_3=0\}$ 是否为 $\mathbb{C}$ 上的向量空间。</p>
+<p><strong>解</strong>：</p>
+<li><strong>非空</strong>：$(0,0,0)$ 满足方程。</li>
+<li><strong>封闭性</strong>：取 $u,v\in W$ 和 $a,b\in\mathbb{C}$。将 $au+bv$ 代入方程左边并整理：</li>
+$$a(u_1+iu_2-u_3)+b(v_1+iv_2-v_3)=a\cdot 0+b\cdot 0=0$$
+<p>故 $au+bv\in W$，所以 $W$ 是 $\mathbb{C}^3$ 的子空间。</p>
+<p>若把方程右边改为 $1$，零向量就不在集合中，它便不再是向量空间。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：全体 $2\times 2$ Hermite 矩阵（满足 $A^\dagger=A$）构成的集合 $H$，是 $\mathbb{R}$ 上的向量空间吗？是 $\mathbb{C}$ 上的呢？</p>
+<p><strong>分析</strong>：零矩阵属于 $H$。对 $A,B\in H$ 和标量 $c$：</p>
+$$(A+B)^\dagger=A+B,\qquad (cA)^\dagger=\bar{c}A$$
+<li><strong>实数域</strong>：$\bar{c}=c$，所以 $cA\in H$。两种运算都封闭，$H$ 是实向量空间。</li>
+<li><strong>复数域</strong>：取 $c=i$，$A=I$，则 $(iI)^\dagger=-iI\neq iI$。公理 6 不成立，$H$ 不是复向量空间。</li>
+<p><strong>解题要点</strong>：先明确标量域；再检查零向量与封闭性。要肯定结论，须对所有元素和标量给出证明；要否定结论，只需一个反例。注意，矩阵元素含复数，并不意味着标量可以任取复数。</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

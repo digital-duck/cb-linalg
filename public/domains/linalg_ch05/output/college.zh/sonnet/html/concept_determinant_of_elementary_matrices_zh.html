@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinant Of Elementary Matrices | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="determinant-of-elementary-matrices">Determinant Of Elementary Matrices</h2>
+<p><strong>定义。</strong> 对单位矩阵 $I_n$ 施行<strong>一次</strong>初等行变换，所得矩阵称为初等矩阵。三类初等矩阵的行列式如下：</p>
+<p>| 类型 | 行变换 | $\det E$ | |---|---|---| | 对换型 $E_{ij}$ | $R_i \leftrightarrow R_j$（$i\ne j$） | $-1$ | | 倍乘型 $E_i(\alpha)$ | $R_i \to \alpha R_i$（$\alpha\ne 0$） | $\alpha$ | | 倍加型 $E_{ij}(c)$ | $R_i \to R_i + cR_j$（$i\ne j$） | $1$ |</p>
+<p><strong>定理。</strong> 对任意 $n$ 阶方阵 $A$ 与初等矩阵 $E$，有 $\det(EA)=\det E\cdot\det A$。</p>
+<p><strong>证明。</strong> 行列式对行具有多线性与交错性，且 $\det I=1$。</p>
+<li>对换两行，行列式变号：$\det(EA)=-\det A$。</li>
+<li>某行乘 $\alpha$，由线性性得 $\det(EA)=\alpha\det A$。</li>
+<li>将 $cR_j$ 加到 $R_i$：由线性性，$\det(EA)=\det A+c\det B$，其中 $B$ 的第 $i,j$ 两行相同，故 $\det B=0$。</li>
+<p>在各式中取 $A=I$，即得表中的 $\det E$，从而 $\det(EA)=\det E\cdot\det A$。$\blacksquare$</p>
+<p><strong>例题。</strong> 设 $n=3$，依次对 $I$ 作单次变换：</p>
+$$E_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\quad E_2=\begin{pmatrix}1&0&0\\0&5&0\\0&0&1\end{pmatrix},\quad E_3=\begin{pmatrix}1&0&0\\0&1&0\\-7&0&1\end{pmatrix}$$
+<p>则 $\det E_1=-1$，$\det E_2=5$，$\det E_3=1$，于是 $\det(E_1E_2E_3)=(-1)(5)(1)=-5$。</p>
+<p><strong>解题应用：用行化简求行列式。</strong> 求</p>
+$$A=\begin{pmatrix}0&2&4\\1&1&1\\2&5&9\end{pmatrix}$$
+<p>的行列式。</p>
+<li>$R_1\leftrightarrow R_2$（因子 $-1$）。</li>
+<li>$R_3\to R_3-2R_1$（因子 $1$），第三行变为 $(0,3,7)$。</li>
+<li>$R_2\to \tfrac12 R_2$（因子 $\tfrac12$），第二行变为 $(0,1,2)$。</li>
+<li>$R_3\to R_3-3R_2$（因子 $1$），第三行变为 $(0,0,1)$。</li>
+<p>所得上三角矩阵 $U$ 的行列式为 $1$。由定理，$\det U=(-1)(1)(\tfrac12)(1)\det A$，故 $\det A=-2$。</p>
+<p>注意：应当用各因子的乘积<strong>去除</strong> $\det U$，而不是相乘。</p>
+<p><strong>复杂度。</strong> 高斯消元需 $O(n^3)$ 次算术运算，而按余子式展开需 $O(n!)$ 次。</p>
+<p><strong>练习。</strong> 若 $\det A=3$（$A$ 为三阶），依次执行 $R_1\leftrightarrow R_3$、$R_2\to 4R_2$、$R_1\to R_1+9R_2$，新行列式是多少？（答案：$-12$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

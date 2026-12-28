@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Independence And Homogeneous Systems | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-independence-and-homogeneous-systems">Linear Independence And Homogeneous Systems</h2>
+<p><strong>定义。</strong> 设 $\mathbf v_1,\dots,\mathbf v_n\in\mathbb R^m$。若向量方程</p>
+$$x_1\mathbf v_1+x_2\mathbf v_2+\cdots+x_n\mathbf v_n=\mathbf 0$$
+<p>只有平凡解 $x_1=\cdots=x_n=0$，则称这组向量<strong>线性无关</strong>；若存在不全为零的解，则称它们<strong>线性相关</strong>。</p>
+<p><strong>定理。</strong> 令 $A=[\mathbf v_1\ \cdots\ \mathbf v_n]$，则下列条件等价：</p>
+<li>这组向量线性无关；</li>
+<li>齐次方程组 $A\mathbf x=\mathbf 0$ 只有平凡解；</li>
+<li>$A$ 的每一列都是主元列，即 $\operatorname{rank}A=n$。</li>
+<p><strong>证明。</strong> 由矩阵乘法定义，$A\mathbf x=x_1\mathbf v_1+\cdots+x_n\mathbf v_n$，故 1 与 2 等价。齐次方程组总有解 $\mathbf x=\mathbf 0$，而解唯一当且仅当没有自由变量，即每列都有主元，故 2 与 3 等价。$\blacksquare$</p>
+<p><strong>推论：</strong> 若 $n>m$，则 $\operatorname{rank}A\le m<n$，必有自由变量，所以这组向量一定线性相关。</p>
+<h3 id="例题">例题</h3>
+<p>判断 $\mathbf v_1=(1,2,3)^T$、$\mathbf v_2=(4,5,6)^T$、$\mathbf v_3=(2,1,0)^T$ 是否线性无关。</p>
+<p>对系数矩阵做行化简（齐次方程组的右端恒为零，可以省略）：</p>
+$$\begin{bmatrix}1&4&2\\2&5&1\\3&6&0\end{bmatrix}\sim\begin{bmatrix}1&4&2\\0&-3&-3\\0&-6&-6\end{bmatrix}\sim\begin{bmatrix}1&0&-2\\0&1&1\\0&0&0\end{bmatrix}$$
+<p>$x_3$ 是自由变量，且 $x_1=2x_3$，$x_2=-x_3$。取 $x_3=1$，得</p>
+$$2\mathbf v_1-\mathbf v_2+\mathbf v_3=\mathbf 0$$
+<p>因此三个向量<strong>线性相关</strong>。非平凡解直接给出了依赖关系：$\mathbf v_3=-2\mathbf v_1+\mathbf v_2$。</p>
+<h3 id="解题应用-确定参数">解题应用：确定参数</h3>
+<p><strong>问题：</strong> $k$ 取何值时，$(1,1,0)^T$、$(0,1,1)^T$、$(1,0,k)^T$ 线性无关？</p>
+<p><strong>思路：</strong> 将向量按列排成矩阵，化为阶梯形，再要求每列都有主元。</p>
+$$\begin{bmatrix}1&0&1\\1&1&0\\0&1&k\end{bmatrix}\sim\begin{bmatrix}1&0&1\\0&1&-1\\0&0&k+1\end{bmatrix}$$
+<li>当 $k\ne -1$ 时，有三个主元，向量组线性无关。</li>
+<li>当 $k=-1$ 时，$x_3$ 为自由变量。取 $x_3=1$，得 $(x_1,x_2,x_3)=(-1,1,1)$，即 $-\mathbf v_1+\mathbf v_2+\mathbf v_3=\mathbf 0$，向量组线性相关。</li>
+<p><strong>练习：</strong> 不做任何计算，说明为什么 $\mathbb R^3$ 中的任意四个向量必定线性相关。再思考：若向量组中含有零向量，你能写出怎样的非平凡解？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

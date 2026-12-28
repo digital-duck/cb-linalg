@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injective Transformations And Dimension | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="injective-transformations-and-dimension">Injective Transformations And Dimension</h2>
+<p><strong>定义与定理</strong></p>
+<p>设 $T:V\to W$ 为线性变换。若 $T(\mathbf{u})=T(\mathbf{v})$ 蕴含 $\mathbf{u}=\mathbf{v}$，则称 $T$ 是<strong>单射</strong>。对线性变换而言，这等价于核平凡：$\ker T=\{\mathbf{0}\}$。</p>
+<p><strong>定理</strong>：设 $V,W$ 为有限维向量空间。若 $T:V\to W$ 是单射，则 $\dim V\le\dim W$。</p>
+<p><strong>证明</strong>：取 $V$ 的一组基 $\mathbf{v}_1,\dots,\mathbf{v}_n$。假设</p>
+$$c_1T(\mathbf{v}_1)+\cdots+c_nT(\mathbf{v}_n)=\mathbf{0}.$$
+<p>由线性性，$T(c_1\mathbf{v}_1+\cdots+c_n\mathbf{v}_n)=\mathbf{0}$。因为核平凡，所以 $\sum c_i\mathbf{v}_i=\mathbf{0}$；又因为基线性无关，所以所有 $c_i=0$。于是 $W$ 中有 $n$ 个线性无关的向量，故 $n\le\dim W$。$\qquad\blacksquare$</p>
+<p>直观地说，单射不会把不同方向“压扁”到一起，因此目标空间必须容纳得下定义域的所有独立方向。</p>
+<p><strong>例题</strong></p>
+<p>设 $T:\mathbb{R}^2\to\mathbb{R}^3$，$T(x,y)=(x,\;y,\;x+y)$。</p>
+<p>令 $T(x,y)=(0,0,0)$，立即得 $x=y=0$，所以 $\ker T=\{\mathbf{0}\}$，$T$ 是单射。这与 $2\le 3$ 一致。$T$ 把整个平面原样“嵌入”为三维空间中的平面 $z=x+y$。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>应用一：用逆否命题快速否定。</strong> 若 $\dim V>\dim W$，则 $T$ 一定不是单射。例如任何线性变换 $T:\mathbb{R}^4\to\mathbb{R}^3$ 都有非零向量被映为零。无需知道具体公式即可下结论。由秩–零化度定理还能得到更精确的估计：</p>
+$$\dim\ker T=\dim V-\operatorname{rank}T\ge 4-3=1.$$
+<p><strong>应用二：警惕逆命题。</strong> $\dim V\le\dim W$ <strong>并不</strong>保证单射。例如 $S:\mathbb{R}^2\to\mathbb{R}^3$，$S(x,y)=(x+y,\,2x+2y,\,0)$ 满足 $S(1,-1)=\mathbf{0}$，故不是单射。维数条件是必要条件，而非充分条件。</p>
+<p><strong>应用三：判断参数。</strong> 问：$k$ 取何值时，$T_k(x,y)=(x+2y,\;3x+ky,\;0)$ 是单射？维数 $2\le3$ 只说明单射有可能成立，仍需检查核。由 $x=-2y$ 代入第二个分量得 $(k-6)y=0$。因此当且仅当 $k\ne 6$ 时，$T_k$ 是单射。</p>
+<p><strong>练习</strong>：是否存在从次数不超过 $3$ 的多项式空间 $P_3$ 到 $2\times 2$ 矩阵空间 $M_{2\times2}$ 的单射线性变换？（提示：两者维数都是 $4$，试把四个系数依次填入矩阵。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

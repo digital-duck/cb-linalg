@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pivot Column | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pivot-column">Pivot Column</h2>
+<p><strong>定义</strong>　设矩阵 $R$ 为简化行阶梯形（RREF）。若某一列含有某个非零行的首项 $1$（leading 1），则该列称为<strong>主元列</strong>（pivot column）。对一般矩阵 $A$，它的主元列是指与 $\mathrm{RREF}(A)$ 中主元列<strong>位置相同</strong>的那些列。</p>
+<p>对于 $n$ 个未知量的线性方程组，记系数矩阵的主元列下标集为 $D$，其余下标集为 $F=\{1,\dots,n\}\setminus D$。当 $j\in D$ 时，$x_j$ 是<strong>因变量</strong>；当 $j\in F$ 时，$x_j$ 是<strong>自由变量</strong>。</p>
+<p><strong>定理</strong>　若方程组相容（有解），则任意给定自由变量的值，都唯一确定一组解。</p>
+<p><strong>证明</strong>　设 $r=|D|$。RREF 的每个主元列除首项 $1$ 外全为 $0$，所以第 $i$ 个非零行只含一个因变量 $x_{d_i}$：</p>
+$$x_{d_i}=c_i-\sum_{j\in F} R_{ij}x_j,\qquad i=1,\dots,r$$
+<p>右端只依赖自由变量，故结论成立。$\blacksquare$</p>
+<p>由此，自由变量有 $n-r$ 个，其中 $r$ 就是矩阵的秩。</p>
+<p><strong>例题</strong>　求解下列增广矩阵对应的方程组：</p>
+$$\left[\begin{array}{cccc|c}1&2&0&-1&3\\0&0&1&4&-2\\0&0&0&0&0\end{array}\right]$$
+<p>首项 $1$ 位于第 1、3 列，故 $D=\{1,3\}$，$F=\{2,4\}$。令 $x_2=s$，$x_4=t$，得</p>
+$$x_1=3-2s+t,\quad x_3=-2-4t,\qquad s,t\in\mathbb{R}$$
+<p><strong>解题应用</strong>　设</p>
+$$A=\begin{bmatrix}1&2&0&-1\\2&4&1&2\\1&2&1&3\end{bmatrix},\quad \mathbf b=\begin{bmatrix}3\\4\\k\end{bmatrix}$$
+<p>问：$k$ 取何值时 $A\mathbf x=\mathbf b$ 有解？并求 $A$ 的列空间的一组基。</p>
+<p><strong>第一步：行化简。</strong> 依次作 $R_2-2R_1$、$R_3-R_1$、$R_3-R_2$，得</p>
+$$\left[\begin{array}{cccc|c}1&2&0&-1&3\\0&0&1&4&-2\\0&0&0&0&k-1\end{array}\right]$$
+<p><strong>第二步：判断相容性。</strong> 若 $k\ne1$，最后一行表示 $0=k-1$，矛盾；此时增广列成为主元列，方程组无解。因此必须 $k=1$，解即为例题中的结果。</p>
+<p><strong>第三步：选取基。</strong> $D=\{1,3\}$，所以应取<strong>原矩阵</strong> $A$ 的第 1、3 列：</p>
+$$\left\{(1,2,1)^{T},\ (0,1,1)^{T}\right\}$$
+<p>注意不能直接取 RREF 中的列：行变换保持列之间的线性关系，但通常会改变列空间。例如本题中 $\mathbf a_2=2\mathbf a_1$、$\mathbf a_4=-\mathbf a_1+4\mathbf a_3$，这些关系从 RREF 中一眼即可读出。</p>
+<p><strong>练习</strong>　若某相容方程组有 $7$ 个未知量，系数矩阵的秩为 $4$，它有几个自由变量？（答案：$3$ 个。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

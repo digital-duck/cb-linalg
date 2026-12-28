@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Space Properties | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-space-properties">Vector Space Properties</h2>
+<h3 id="定义">定义</h3>
+<p>设 $V$ 是一个非空集合，其上定义了加法与实数标量乘法。若对任意 $\mathbf u,\mathbf v,\mathbf w\in V$ 和任意 $c,d\in\mathbb R$，下列十条性质都成立，则称 $V$ 为<strong>向量空间</strong>：</p>
+<p>| 加法 | 标量乘法 | |---|---| | 1. $\mathbf u+\mathbf v\in V$（封闭性） | 6. $c\mathbf u\in V$（封闭性） | | 2. $\mathbf u+\mathbf v=\mathbf v+\mathbf u$ | 7. $c(\mathbf u+\mathbf v)=c\mathbf u+c\mathbf v$ | | 3. $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$ | 8. $(c+d)\mathbf u=c\mathbf u+d\mathbf u$ | | 4. 存在 $\mathbf 0\in V$，使 $\mathbf u+\mathbf 0=\mathbf u$ | 9. $c(d\mathbf u)=(cd)\mathbf u$ | | 5. 存在 $-\mathbf u\in V$，使 $\mathbf u+(-\mathbf u)=\mathbf 0$ | 10. $1\mathbf u=\mathbf u$ |</p>
+<p>在 $\mathbb R^n$ 中，这些性质可以由实数运算律逐分量证明；在一般的向量空间中，它们是作为<strong>公理</strong>使用的。因此，由公理推出的结论对矩阵、多项式、函数等空间同样适用。</p>
+<p><strong>定理</strong>：对任意 $\mathbf u\in V$，有 $0\mathbf u=\mathbf 0$。</p>
+<p><strong>证明</strong>：由性质 8，$0\mathbf u=(0+0)\mathbf u=0\mathbf u+0\mathbf u$。两边同时加上 $-(0\mathbf u)$，再利用性质 3、5、4，即得 $\mathbf 0=0\mathbf u$。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：直线 $W=\{(x,y): y=2x+1\}$ 在通常运算下是向量空间吗？</p>
+<p><strong>解</strong>：不是。$(0,1)$ 和 $(1,3)$ 都在 $W$ 中，但它们的和 $(1,4)$ 不满足 $4=2(1)+1$，违反性质 1。另外，$(0,0)\notin W$，性质 4 也不成立。</p>
+<p><strong>解题要点</strong>：否定一个结构只需找到<strong>一个</strong>反例；肯定它则必须对所有元素验证全部性质。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：令 $V=(0,\infty)$，定义 $x\oplus y=xy$，$c\odot x=x^c$。$V$ 是向量空间吗？</p>
+<p><strong>解</strong>：逐条验证。</p>
+<li><strong>封闭性（1、6）</strong>：正数之积与正数的实数次幂仍为正数。</li>
+<li><strong>交换与结合（2、3）</strong>：由实数乘法的运算律直接得到。</li>
+<li><strong>零向量（4）</strong>：需要 $x\oplus e=x$，即 $xe=x$，故 $e=1$。</li>
+<li><strong>负向量（5）</strong>：$x\oplus\frac1x=1$，故 $x$ 的负向量是 $\frac1x$。</li>
+<li><strong>分配律（7、8）</strong>：$(xy)^c=x^cy^c$，且 $x^{c+d}=x^cx^d$。</li>
+<li><strong>标量结合与单位元（9、10）</strong>：$(x^d)^c=x^{cd}$，且 $x^1=x$。</li>
+<p>所以 $V$ 是向量空间。注意，这里的“零向量”是数字 $1$，而不是 $0$。判断时必须依据题目<strong>给定的运算</strong>，不能凭符号的习惯含义下结论。</p>
+<p><strong>自测</strong>：若把标量乘法改为 $c\odot x=cx$（加法仍为 $\oplus$），哪条性质会失效？（提示：取 $c=-1$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

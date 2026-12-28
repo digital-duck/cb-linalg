@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Existence Of Eigenvalues | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="existence-of-eigenvalues">Existence Of Eigenvalues</h2>
+<p><strong>定义。</strong> 设 $A$ 是 $n\times n$ 矩阵。若非零向量 $w$ 与标量 $\lambda$ 满足 $Aw=\lambda w$，则称 $\lambda$ 为<strong>特征值</strong>，$w$ 为对应的<strong>特征向量</strong>。</p>
+<p><strong>定理。</strong> 当 $n\ge 1$ 时，每个 $n\times n$ 复矩阵（包括实矩阵）都至少有一个复特征值。</p>
+<p><strong>证明（不用行列式）。</strong> 任取 $v\neq 0$。$n+1$ 个向量 $v, Av, \dots, A^nv$ 位于 $\mathbb{C}^n$ 中，必线性相关。取最小的 $m$，使</p>
+$$c_0v+c_1Av+\cdots+c_mA^mv=0,\qquad c_m\neq 0.$$
+<p>因 $v\ne0$，故 $m\ge1$。由代数基本定理，</p>
+$$p(z)=c_0+c_1z+\cdots+c_mz^m=c_m(z-\lambda_1)\cdots(z-\lambda_m).$$
+<p>于是</p>
+$$p(A)v=c_m(A-\lambda_1I)\cdots(A-\lambda_mI)v=0.$$
+<p>令 $w=(A-\lambda_2I)\cdots(A-\lambda_mI)v$（$m=1$ 时 $w=v$）。$w$ 是 $v,\dots,A^{m-1}v$ 的非平凡组合，由 $m$ 的最小性知 $w\neq0$。而 $(A-\lambda_1I)w=0$，即 $Aw=\lambda_1w$。$\qquad\blacksquare$</p>
+<p>由于各因子可交换，$p$ 的<strong>每个</strong>根都是特征值。</p>
+<p><strong>例题。</strong> 旋转 $90^\circ$ 的矩阵 $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 没有实特征值。取 $v=(1,0)^T$，则 $Av=(0,1)^T$，$A^2v=-v$。因此 $p(z)=z^2+1=(z-i)(z+i)$。取</p>
+$$w=(A+iI)v=(i,1)^T,$$
+<p>验算得 $Aw=(-1,i)^T=iw$。可见定理中的“复数”条件不可省略。</p>
+<p><strong>解题应用。</strong> 不计算行列式，求下列矩阵的特征对：</p>
+$$A=\begin{pmatrix}4&1&-1\\2&5&-2\\1&1&2\end{pmatrix}.$$
+<li><strong>生成序列</strong>：取 $v=(1,0,0)^T$，得 $Av=(4,2,1)^T$，$A^2v=(17,16,8)^T$。</li>
+<li><strong>找首个线性关系</strong>：$v,Av$ 线性无关；解 $A^2v=\alpha Av+\beta v$，得 $\alpha=8,\ \beta=-15$。</li>
+<li><strong>分解多项式</strong>：$p(z)=z^2-8z+15=(z-3)(z-5)$。</li>
+<li><strong>构造特征向量</strong>：保留一个因子不用，把其余因子作用于 $v$：</li>
+<p>   - $\lambda=3$：$w=(A-5I)v=(-1,2,1)^T$    - $\lambda=5$：$u=(A-3I)v=(1,2,1)^T$</p>
+<li><strong>验算</strong>：$Aw=3w$，$Au=5u$。</li>
+<p>注意，单个起始向量未必能揭示全部特征值，也不能给出重数。本例中 $\lambda=3$ 实际对应两个线性无关的特征向量；要找全，需解 $(A-3I)x=0$，即 $x_1+x_2-x_3=0$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

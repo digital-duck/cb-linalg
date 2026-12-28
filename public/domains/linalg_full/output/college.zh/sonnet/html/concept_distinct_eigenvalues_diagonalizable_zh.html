@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distinct Eigenvalues Diagonalizable | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="distinct-eigenvalues-diagonalizable">Distinct Eigenvalues Diagonalizable</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p>若存在可逆矩阵 $P$ 和对角矩阵 $D$，使得 $A=PDP^{-1}$，则称方阵 $A$ <strong>可对角化</strong>。$n$ 阶矩阵可对角化的充要条件是它有 $n$ 个线性无关的特征向量。</p>
+<p><strong>定理</strong>：若 $n$ 阶矩阵 $A$ 在数域 $F$（如 $\mathbb{R}$ 或 $\mathbb{C}$）中有 $n$ 个互不相同的特征值，则 $A$ 在 $F$ 上可对角化。</p>
+<p><strong>证明</strong>：只需证明属于不同特征值的特征向量线性无关。假设它们线性相关，取一个项数最少的非平凡关系</p>
+$$c_1v_1+\cdots+c_mv_m=0,\quad c_i\neq 0.$$
+<p>两边左乘 $A$ 得 $\sum c_i\lambda_iv_i=0$，原式乘 $\lambda_m$ 得 $\sum c_i\lambda_mv_i=0$。两式相减：</p>
+$$\sum_{i=1}^{m-1}c_i(\lambda_i-\lambda_m)v_i=0.$$
+<p>因特征值互异，各系数非零。若 $m>1$，这是一个更短的非平凡关系，与 $m$ 最小矛盾；若 $m=1$，则 $c_1v_1=0$，与 $v_1\neq0$ 矛盾。因此 $n$ 个特征向量线性无关。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>将 $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ 对角化。</p>
+<p>特征方程为 $\lambda^2-7\lambda+10=0$，故 $\lambda_1=5$，$\lambda_2=2$。两者不同，所以 $A$ 必可对角化。解 $(A-\lambda I)v=0$，得 $v_1=(1,1)^T$，$v_2=(1,-2)^T$。于是</p>
+$$P=\begin{pmatrix}1&1\\1&-2\end{pmatrix},\qquad D=\begin{pmatrix}5&0\\0&2\end{pmatrix}.$$
+<p>注意 $P$ 的列与 $D$ 的对角元必须按相同顺序排列。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：计算矩阵幂。</strong> 由 $A^k=PD^kP^{-1}$ 可得</p>
+$$A^k=\frac13\begin{pmatrix}2\cdot5^k+2^k&5^k-2^k\\2\cdot5^k-2^{k+1}&5^k+2^{k+1}\end{pmatrix}.$$
+<p>代入 $k=1$ 即得原矩阵，可用来检验结果。</p>
+<p><strong>应用二：含参数的判定。</strong> $B=\begin{pmatrix}1&1\\0&a\end{pmatrix}$ 何时可对角化？</p>
+<p>特征值为 $1$ 和 $a$。当 $a\neq1$ 时，由定理知 $B$ 可对角化。当 $a=1$ 时，定理<strong>不适用</strong>，需要直接检查：$B-I$ 的秩为 $1$，特征空间只有一维，故 $B$ 不可对角化。</p>
+<p><strong>易错提醒</strong>：特征值互异是可对角化的<strong>充分条件，而非必要条件</strong>。例如单位矩阵 $I_n$ 的特征值全是 $1$，但它本身就是对角矩阵。遇到重特征值时，应检查每个特征值的几何重数是否等于代数重数。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

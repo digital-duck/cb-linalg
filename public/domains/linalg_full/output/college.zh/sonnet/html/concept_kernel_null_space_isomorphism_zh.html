@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kernel Null Space Isomorphism | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kernel-null-space-isomorphism">Kernel Null Space Isomorphism</h2>
+<p><strong>定义与定理。</strong> 设 $T:V\to W$ 是线性变换，$\mathcal B=\{b_1,\dots,b_n\}$ 与 $\mathcal C$ 分别是 $V$ 和 $W$（均为有限维）的基，$A$ 是 $T$ 关于这两组基的矩阵表示。记坐标映射 $\phi_{\mathcal B}(v)=[v]_{\mathcal B}$。则 $\phi_{\mathcal B}$ 在核上的限制是一个同构：</p>
+$$\phi_{\mathcal B}\big|_{\ker T}:\ker T\xrightarrow{\ \cong\ }\operatorname{Nul}A$$
+<p><strong>证明。</strong> 矩阵表示满足 $[T(v)]_{\mathcal C}=A[v]_{\mathcal B}$，而坐标为零当且仅当向量为零，所以</p>
+$$T(v)=0\iff A[v]_{\mathcal B}=0.$$
+<p>因此 $\phi_{\mathcal B}$ 把 $\ker T$ 映入 $\operatorname{Nul}A$。它是线性单射的限制，故仍为线性单射。又对任意 $x\in\operatorname{Nul}A$，取 $v=\phi_{\mathcal B}^{-1}(x)$，由上式知 $v\in\ker T$，故为满射。$\blacksquare$</p>
+<p>由此得 $\dim\ker T=\dim\operatorname{Nul}A=n-\operatorname{rank}A$。</p>
+<p><strong>例题。</strong> 定义 $T:P_3\to\mathbb R^2$ 为 $T(p)=(p(1),\,p'(1))$，求 $\ker T$ 的一组基。</p>
+<p>取 $\mathcal B=\{1,x,x^2,x^3\}$ 和 $\mathbb R^2$ 的标准基，则</p>
+$$A=\begin{bmatrix}1&1&1&1\\0&1&2&3\end{bmatrix}\sim\begin{bmatrix}1&0&-1&-2\\0&1&2&3\end{bmatrix}.$$
+<p>$\operatorname{Nul}A$ 的基为 $(1,-2,1,0)^T$ 和 $(2,-3,0,1)^T$。<strong>最后一步是译回原空间</strong>：</p>
+$$\ker T=\operatorname{span}\{1-2x+x^2,\;2-3x+x^3\}.$$
+<p>两个多项式分别等于 $(x-1)^2$ 和 $(x-1)^2(x+2)$，确实在 $x=1$ 处有二重根。</p>
+<p><strong>解题应用。</strong> 求所有满足微分方程 $xp'(x)-2p(x)+p''(x)=0$ 的 $p\in P_2$。</p>
+<p>把左边看作线性变换 $T:P_2\to P_2$。计算基向量的像：$T(1)=-2$，$T(x)=-x$，$T(x^2)=2$。于是</p>
+$$A=\begin{bmatrix}-2&0&2\\0&-1&0\\0&0&0\end{bmatrix}.$$
+<p>解 $Ac=0$ 得 $c_1=c_3$，$c_2=0$。所以全部解为 $p(x)=k(1+x^2)$，解空间是一维的。</p>
+<p><strong>解题步骤小结：</strong> 选基 → 逐列写出 $T(b_j)$ 的坐标 → 行化简求 $\operatorname{Nul}A$ → 用 $\phi_{\mathcal B}^{-1}$ 译回 $V$。注意：换一组基，$A$ 和 $\operatorname{Nul}A$ 可能改变，但译回后得到的 $\ker T$ 不变。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

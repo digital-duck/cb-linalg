@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goldilocks Theorem | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="金发姑娘定理-goldilocks-theorem">金发姑娘定理（Goldilocks Theorem）</h2>
+<p>向量太多，必然线性相关；太少，必然无法张成全空间；数量“刚刚好”时，两个性质会绑定在一起。</p>
+<p><strong>定理。</strong> 设 $V$ 是 $t$ 维向量空间（$t\ge 1$），$S$ 是 $V$ 中恰好含 $t$ 个向量的组，则以下三条等价：</p>
+<li>$S$ 线性无关；</li>
+<li>$S$ 张成 $V$；</li>
+<li>$S$ 是 $V$ 的一组基。</li>
+<p><strong>证明。</strong> 基的定义是“线性无关且张成 $V$”，所以只需证明 1 与 2 互相推出。</p>
+<li>$1\Rightarrow 2$：假设 $S$ 线性无关但不张成 $V$，则存在 $w\notin\operatorname{span}(S)$。把 $w$ 加入 $S$ 后仍线性无关，于是得到 $t+1$ 个线性无关的向量，与维数为 $t$ 矛盾。</li>
+<li>$2\Rightarrow 1$：假设 $S$ 张成 $V$ 但线性相关，则某个向量是其余向量的线性组合。删去它后，剩下的 $t-1$ 个向量仍张成 $V$，同样与维数为 $t$ 矛盾。$\qquad\blacksquare$</li>
+<h3 id="例题">例题</h3>
+<p>判断 $v_1=(1,0,1)$、$v_2=(0,1,1)$、$v_3=(1,1,0)$ 是否为 $\mathbb{R}^3$ 的基。</p>
+<p>向量个数等于维数 $3$，因此只需检验线性无关。令 $c_1v_1+c_2v_2+c_3v_3=0$：</p>
+$$c_1+c_3=0,\quad c_2+c_3=0,\quad c_1+c_2=0$$
+<p>由前两式得 $c_1=c_2=-c_3$，代入第三式得 $-2c_3=0$，故 $c_1=c_2=c_3=0$。所以它们线性无关，从而自动张成 $\mathbb{R}^3$，构成一组基。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：多项式空间。</strong> 证明 $\{1,\;x-1,\;(x-1)^2\}$ 能表示所有次数不超过 $2$ 的多项式。</p>
+<p>该空间 $P_2$ 的维数为 $3$。三个多项式的次数分别为 $0,1,2$，比较最高次项系数可知它们线性无关。由定理，它们张成 $P_2$，无需对任意多项式逐一求解。例如：</p>
+$$x^2=1+2(x-1)+(x-1)^2$$
+<p><strong>应用二：求参数。</strong> $k$ 取何值时，$(1,1,0)$、$(0,1,1)$、$(1,0,k)$ 张成 $\mathbb{R}^3$？</p>
+<p>因为恰有三个向量，“张成”等价于“线性无关”，即以它们为列的行列式非零：</p>
+$$\det\begin{pmatrix}1&0&1\\1&1&0\\0&1&k\end{pmatrix}=k+1\neq 0$$
+<p>所以答案是 $k\neq -1$。当 $k=-1$ 时，确有 $(1,0,-1)=(1,1,0)-(0,1,1)$。</p>
+<p><strong>解题步骤：</strong> 先求维数，再数向量。只有两者相等时，才能用一个性质推出另一个。例如，$\mathbb{R}^3$ 中的两个向量即使线性无关，也不能张成 $\mathbb{R}^3$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

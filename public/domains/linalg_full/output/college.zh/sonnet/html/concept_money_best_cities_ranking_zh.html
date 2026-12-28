@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Best Cities Ranking | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="money-best-cities-ranking">Money Best Cities Ranking</h2>
+<p><strong>定义。</strong> “最佳城市排名”把每座城市的多项统计数据加权合成一个分数。设有 $m$ 座城市、$n$ 项指标，$X\in\mathbb{R}^{m\times n}$ 为标准化后的数据矩阵，$\mathbf{w}\in\mathbb{R}^n$ 为权重向量（$w_j\ge 0,\ \sum_j w_j=1$），则得分向量为</p>
+$$\mathbf{s}=X\mathbf{w},\qquad s_i=\sum_{j=1}^{n}x_{ij}w_j$$
+<p>各指标单位不同，须先归一化到 $[0,1]$。越大越好的指标用 $\dfrac{v-\min}{\max-\min}$，越小越好的用 $\dfrac{\max-v}{\max-\min}$。</p>
+<p><strong>性质（支配性）。</strong> 若城市 $i$ 的每项标准化指标都不低于城市 $k$，则对任何非负权重都有 $s_i\ge s_k$。 <strong>证明：</strong> $s_i-s_k=\sum_j (x_{ij}-x_{kj})w_j$，每一项均非负。∎</p>
+<p><strong>例题。</strong> 以下为虚构数据：</p>
+<p>| 城市 | 收入中位数（千美元） | 房价中位数（千美元） | 通勤（分钟） | |---|---|---|---| | 甲 | 90 | 500 | 35 | | 乙 | 70 | 300 | 25 | | 丙 | 80 | 350 | 45 |</p>
+<p>取权重 $\mathbf{w}=(0.5,\,0.3,\,0.2)^T$。收入越高越好，房价和通勤越低越好，归一化后得</p>
+$$\mathbf{s}=\begin{bmatrix}1&0&0.5\\0&1&1\\0.5&0.75&0\end{bmatrix}\begin{bmatrix}0.5\\0.3\\0.2\end{bmatrix}=\begin{bmatrix}0.600\\0.500\\0.475\end{bmatrix}$$
+<p>排名为：甲、乙、丙。</p>
+<p><strong>解题应用：冠军有多稳固？</strong> 设收入权重为 $t\in[0,1]$，其余权重仍按 $3:2$ 分给房价和通勤，即 $\mathbf{w}(t)=(t,\ 0.6(1-t),\ 0.4(1-t))^T$。代入得</p>
+$$s_甲=0.2+0.8t,\quad s_乙=1-t,\quad s_丙=0.45+0.05t$$
+<p>令 $s_甲=s_乙$，解得 $t=4/9\approx 0.444$。因此收入权重只要从 $0.5$ 降到 $0.444$ 以下，冠军就从甲变为乙。可见排名不仅反映数据，也反映编制者的价值取舍。</p>
+<p><strong>练习。</strong></p>
+<li>丙能否在某个 $t\in[0,1]$ 时排名第一？（提示：比较三个一次函数的上包络线。）</li>
+<li>加入城市丁（收入 150，房价 600，通勤 30），重新归一化并计算得分。原三城的相对名次是否改变？这说明最小–最大归一化依赖于什么？</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

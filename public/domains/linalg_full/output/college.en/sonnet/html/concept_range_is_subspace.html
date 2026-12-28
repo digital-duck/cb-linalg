@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Is Subspace | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-is-subspace">Range Is Subspace</h2>
+<p><strong>Definition.</strong> Let $T: V \to W$ be a linear transformation between vector spaces over the same field. The <strong>range</strong> of $T$ is the set of all outputs:</p>
+$$\operatorname{range}(T) = \{T(\mathbf{v}) : \mathbf{v} \in V\} \subseteq W$$
+<p><strong>Theorem.</strong> $\operatorname{range}(T)$ is a subspace of $W$.</p>
+<p><strong>Proof.</strong> We check the three subspace conditions.</p>
+<li><strong>Zero vector:</strong> Linearity gives $T(\mathbf{0}_V) = T(0\cdot\mathbf{0}_V) = 0\,T(\mathbf{0}_V) = \mathbf{0}_W$, so $\mathbf{0}_W \in \operatorname{range}(T)$.</li>
+<li><strong>Closure under addition:</strong> If $\mathbf{w}_1, \mathbf{w}_2$ are in the range, then $\mathbf{w}_1 = T(\mathbf{v}_1)$ and $\mathbf{w}_2 = T(\mathbf{v}_2)$ for some $\mathbf{v}_1, \mathbf{v}_2 \in V$. Hence $\mathbf{w}_1 + \mathbf{w}_2 = T(\mathbf{v}_1 + \mathbf{v}_2)$, which is in the range.</li>
+<li><strong>Closure under scalar multiplication:</strong> For any scalar $c$, $c\,\mathbf{w}_1 = T(c\,\mathbf{v}_1)$, which is also in the range. $\blacksquare$</li>
+<p>For a matrix transformation $T(\mathbf{x}) = A\mathbf{x}$, the range is the <strong>column space</strong> of $A$, the span of its columns.</p>
+<p><strong>Worked example.</strong> Let $T: \mathbb{R}^2 \to \mathbb{R}^3$ be</p>
+$$T(x, y) = (x + y,\; 2x,\; x - y).$$
+<p>Separating the variables,</p>
+$$T(x,y) = x(1,2,1) + y(1,0,-1).$$
+<p>So the range is $\operatorname{span}\{(1,2,1), (1,0,-1)\}$. These two vectors are not multiples of each other, so the range is a 2-dimensional subspace: a plane through the origin in $\mathbb{R}^3$.</p>
+<p><strong>Problem-solving application.</strong> Is $\mathbf{b} = (3, 4, 2)$ in the range? Is $(1, 1, 1)$?</p>
+<p>We need $x + y = b_1$, $2x = b_2$, and $x - y = b_3$. Adding the first and third equations gives $2x = b_1 + b_3$. Comparing this with the second shows that a solution exists exactly when</p>
+$$b_1 - b_2 + b_3 = 0.$$
+<p>This is the equation of the range plane.</p>
+<li>For $(3,4,2)$: $3 - 4 + 2 = 1 \neq 0$, so it is <strong>not</strong> in the range.</li>
+<li>For $(1,1,1)$: $1 - 1 + 1 = 1 \neq 0$, so it is also not in the range.</li>
+<li>For $(3,4,1)$: $3 - 4 + 1 = 0$, so it is in the range. Indeed, $T(2,1) = (3,4,1)$.</li>
+<p><strong>A quick diagnostic.</strong> The theorem also lets you rule out candidate ranges. The plane $x - y + z = 5$ cannot be the range of any linear transformation, because it does not contain $\mathbf{0}$. Likewise, the first quadrant of $\mathbb{R}^2$ cannot be a range, since multiplying by $-1$ takes you outside it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

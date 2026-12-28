@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kernel And Preimage | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kernel-and-preimage">Kernel And Preimage</h2>
+<p><strong>定义。</strong> 设 $T:V\to W$ 是线性映射。$T$ 的<strong>核</strong>（kernel）是所有被映到零向量的输入：</p>
+$$\ker T=\{v\in V : T(v)=0\}$$
+<p>向量 $w\in W$ 的<strong>原像</strong>（preimage）是所有被映到 $w$ 的输入：</p>
+$$T^{-1}(w)=\{v\in V : T(v)=w\}$$
+<p>这里的 $T^{-1}$ 只表示一个集合，并不要求 $T$ 可逆。核就是零向量的原像，它一定是 $V$ 的子空间。当 $w\neq 0$ 时，原像不含零向量，因此不是子空间。</p>
+<p><strong>定理。</strong> 若存在特解 $v_p$ 使 $T(v_p)=w$，则</p>
+$$T^{-1}(w)=v_p+\ker T=\{v_p+k : k\in\ker T\}$$
+<p><strong>证明。</strong> 若 $k\in\ker T$，则 $T(v_p+k)=T(v_p)+T(k)=w+0=w$。反之，若 $T(v)=w$，则 $T(v-v_p)=w-w=0$，故 $v-v_p\in\ker T$，即 $v\in v_p+\ker T$。$\qquad\blacksquare$</p>
+<p>因此，非空原像就是核的一个“平移”。若 $w$ 不在 $T$ 的像中，原像则为空集。</p>
+<p><strong>例题。</strong> 设 $T(x)=Ax$，求 $T^{-1}(b)$，其中</p>
+$$A=\begin{pmatrix}1&2&-1\\2&4&0\end{pmatrix},\quad b=\begin{pmatrix}1\\6\end{pmatrix}$$
+<p>由第二个方程得 $x_1+2x_2=3$，代入第一个方程得 $x_3=2$。令自由变量 $x_2=t$，则</p>
+$$x=\underbrace{\begin{pmatrix}3\\0\\2\end{pmatrix}}_{v_p}+t\underbrace{\begin{pmatrix}-2\\1\\0\end{pmatrix}}_{\text{核的基}},\quad t\in\mathbb{R}$$
+<p>几何上，核是过原点的一条直线，原像是与它平行、经过点 $(3,0,2)$ 的直线。</p>
+<p><strong>解题应用：最小范数解。</strong> 在上述无穷多个解中，哪一个离原点最近？只需最小化</p>
+$$f(t)=\|x\|^2=(3-2t)^2+t^2+4$$
+<p>令 $f'(t)=10t-12=0$，得 $t=\tfrac{6}{5}$。由于 $f''(t)=10>0$，这确实是最小值点，对应</p>
+$$x^*=\left(\tfrac{3}{5},\ \tfrac{6}{5},\ 2\right)^T$$
+<p><strong>检验：</strong> $x^*\cdot(-2,1,0)^T=-\tfrac{6}{5}+\tfrac{6}{5}=0$，即最短解与核正交。这给出另一种解法：直接在原像中寻找与 $\ker T$ 中所有向量都垂直的那个解。</p>
+<p><strong>解题步骤小结：</strong> 先判断方程是否有解；若有解，找出一个特解，再求核的一组基，两者相加即得全部解。解唯一当且仅当 $\ker T=\{0\}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

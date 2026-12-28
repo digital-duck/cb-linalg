@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Four Subspace Dimensions | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="four-subspace-dimensions">Four Subspace Dimensions</h2>
+<p><strong>定义</strong>　设 $A$ 是秩为 $r$ 的 $m\times n$ 实矩阵。与它相关的四个基本子空间及其维数如下：</p>
+<p>| 子空间 | 定义 | 所在空间 | 维数 | |---|---|---|---| | 列空间 $C(A)$ | $\{Ax : x\in\mathbb{R}^n\}$ | $\mathbb{R}^m$ | $r$ | | 零空间 $N(A)$ | $\{x : Ax=0\}$ | $\mathbb{R}^n$ | $n-r$ | | 行空间 $C(A^T)$ | $\{A^Ty : y\in\mathbb{R}^m\}$ | $\mathbb{R}^n$ | $r$ | | 左零空间 $N(A^T)$ | $\{y : A^Ty=0\}$ | $\mathbb{R}^m$ | $m-r$ |</p>
+<p><strong>定理与证明</strong>　上表的维数恒成立。将 $A$ 化为行最简形 $R$，主元个数即为 $r$。</p>
+<li>行变换不改变行空间，$R$ 的 $r$ 个非零行构成行空间的一组基。</li>
+<li>行变换保持列之间的线性关系，故 $A$ 中对应主元位置的 $r$ 列构成列空间的一组基。</li>
+<li>$Ax=0$ 有 $n-r$ 个自由变量，各对应一个线性无关的特解，这些特解张成零空间。</li>
+<li>对 $A^T$ 应用同一结论。由于 $\operatorname{rank}(A^T)=r$，左零空间维数为 $m-r$。$\qquad\blacksquare$</li>
+<p><strong>例题</strong></p>
+$$A=\begin{bmatrix}1&2&0&1\\0&0&1&1\\1&2&1&2\end{bmatrix}\;\longrightarrow\;R=\begin{bmatrix}1&2&0&1\\0&0&1&1\\0&0&0&0\end{bmatrix}$$
+<p>这里 $m=3$，$n=4$，$r=2$。</p>
+<li><strong>列空间</strong>（2 维）：基为 $A$ 的第 1、3 列，即 $(1,0,1)^T,\ (0,1,1)^T$。</li>
+<li><strong>行空间</strong>（2 维）：基为 $(1,2,0,1),\ (0,0,1,1)$。</li>
+<li><strong>零空间</strong>（$4-2=2$ 维）：基为 $(-2,1,0,0)^T,\ (-1,0,-1,1)^T$。</li>
+<li><strong>左零空间</strong>（$3-2=1$ 维）：由第三行等于前两行之和，得基 $(1,1,-1)^T$。</li>
+<p><strong>解题应用</strong>　已知 $A$ 为 $5\times 7$ 矩阵，零空间维数为 3。问：$Ax=b$ 是否对所有 $b$ 都有解？若有解，解是否唯一？</p>
+<li><strong>求秩</strong>：$r=7-3=4$。</li>
+<li><strong>判断存在性</strong>：列空间只是 $\mathbb{R}^5$ 中的 4 维子空间，所以并非所有 $b$ 都有解。</li>
+<li><strong>写出可解条件</strong>：左零空间维数为 $5-4=1$，取其基向量 $y$。因为左零空间是列空间的正交补，所以 $Ax=b$ 有解当且仅当 $y^Tb=0$。</li>
+<li><strong>判断唯一性</strong>：若有解，通解为 $x=x_p+x_n$，其中 $x_p$ 是一个特解，$x_n\in N(A)$。解含 3 个自由参数，因此有无穷多个。</li>
+<p><strong>解题要点</strong>：先确定 $m$、$n$、$r$；只要知道任一子空间的维数，就能推出其余三个。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

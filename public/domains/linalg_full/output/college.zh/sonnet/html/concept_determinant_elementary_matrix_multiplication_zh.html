@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinant Elementary Matrix Multiplication | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="determinant-elementary-matrix-multiplication">Determinant Elementary Matrix Multiplication</h2>
+<p><strong>定义与定理。</strong> 初等矩阵 $E$ 是对单位矩阵 $I_n$ 做一次初等行变换得到的矩阵，左乘 $EA$ 等于对 $A$ 做同一变换。</p>
+<p><strong>定理：</strong> 对任意 $n$ 阶初等矩阵 $E$ 和方阵 $A$，</p>
+$$\det(EA)=\det(E)\det(A).$$
+<p><strong>证明：</strong> 分三种情况，利用行列式的行变换性质。</p>
+<p>| $E$ 对应的行变换 | $\det(EA)$ | |---|---| | 交换两行 | $-\det A$ | | 某行乘以 $k\neq 0$ | $k\det A$ | | 某行的 $c$ 倍加到另一行 | $\det A$ |</p>
+<p>三种情况都可写成 $\det(EA)=\lambda\det A$。取 $A=I$，得 $\det E=\lambda$，代回即得定理。$\qquad\blacksquare$</p>
+<p><strong>例题。</strong> 求 $\det A$，其中</p>
+$$A=\begin{pmatrix}0&2&4\\1&3&5\\2&8&9\end{pmatrix}.$$
+<p>依次进行行变换：</p>
+<li>交换 $R_1,R_2$（因子 $-1$）</li>
+<li>$R_3\to R_3-2R_1$（因子 $1$）</li>
+<li>$R_2\to \tfrac12 R_2$（因子 $\tfrac12$）</li>
+<li>$R_3\to R_3-2R_2$（因子 $1$）</li>
+<p>得到上三角矩阵</p>
+$$U=\begin{pmatrix}1&3&5\\0&1&2\\0&0&-5\end{pmatrix}=E_4E_3E_2E_1A.$$
+<p>反复应用定理：</p>
+$$\det U=(1)\left(\tfrac12\right)(1)(-1)\det A.$$
+<p>上三角矩阵的行列式等于对角元之积，故 $\det U=-5$，解得 $\det A=10$。</p>
+<p><strong>解题应用。</strong></p>
+<p><strong>问题：</strong> 已知三阶矩阵 $M$ 满足 $\det M=4$。先交换两行，再将某行乘以 $3$，最后把一行的 $7$ 倍加到另一行，得到 $N$。求 $\det N$。</p>
+<p><strong>解：</strong> 无需知道 $M$ 的任何元素，只需把各步因子相乘：</p>
+$$\det N=(1)(3)(-1)(4)=-12.$$
+<p>注意：若将 $M$ 的<strong>所有</strong>行都乘以 $3$，相当于左乘三个初等矩阵，因此 $\det(3M)=3^3\det M=108$，而不是 $12$。</p>
+<p><strong>推广与意义。</strong> 可逆矩阵可以分解为初等矩阵之积 $A=E_1\cdots E_m$，反复应用本定理即得 $\det(AB)=\det A\,\det B$。若 $A$ 不可逆，则 $AB$ 也不可逆，等式两边均为 $0$。</p>
+<p>在计算上，用行化简求行列式只需 $O(n^3)$ 次算术运算，而直接按余子式递归展开需要 $O(n!)$ 次。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

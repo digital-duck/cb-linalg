@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamental Theorem Matrix Representation | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fundamental-theorem-matrix-representation">Fundamental Theorem Matrix Representation</h2>
+<p><strong>矩阵表示基本定理</strong>说明：有限维向量空间之间的任何线性变换，都可以通过矩阵乘法来计算。</p>
+<p>设 $T:U\to V$ 是线性变换，$B=\{u_1,\dots,u_n\}$ 是 $U$ 的基，$C=\{v_1,\dots,v_m\}$ 是 $V$ 的基。记 $\rho_B(u)$ 为 $u$ 在基 $B$ 下的坐标向量。$T$ 的<strong>矩阵表示</strong>是 $m\times n$ 矩阵</p>
+$$M^T_{B,C}=\big[\rho_C(T(u_1))\mid\cdots\mid\rho_C(T(u_n))\big].$$
+<p><strong>定理</strong>：对任意 $u\in U$，</p>
+$$T(u)=\rho_C^{-1}\big(M^T_{B,C}\,\rho_B(u)\big).$$
+<p>即：先将 $u$ <strong>坐标化</strong>，再<strong>乘以矩阵</strong>，最后<strong>还原</strong>为 $V$ 中的向量。</p>
+<p><strong>证明</strong>：设 $u=\sum_{j=1}^n a_ju_j$，则 $\rho_B(u)=(a_1,\dots,a_n)^T$。由 $T$ 和 $\rho_C$ 的线性性，</p>
+$$\rho_C(T(u))=\sum_{j=1}^n a_j\,\rho_C(T(u_j))=M^T_{B,C}\,\rho_B(u).$$
+<p>两边作用 $\rho_C^{-1}$ 即得结论。$\blacksquare$</p>
+<pre class="mermaid">flowchart LR
+    A["向量 u ∈ U"] -->|"线性变换 T"| B["T(u) ∈ V"]
+    A -->|"坐标化"| C["坐标向量（n 维）"]
+    C -->|"乘以表示矩阵"| D["坐标向量（m 维）"]
+    D -->|"还原"| B</pre>
+<p><em>交换图：直接作用 $T$，与“坐标化、矩阵乘法、还原”三步所得结果相同。</em></p>
+<h3 id="例题">例题</h3>
+<p>求导算子 $T:P_2\to P_1$，$T(p)=p'$。取 $B=\{1,x,x^2\}$，$C=\{1,x\}$，用矩阵计算 $T(3-2x+5x^2)$。</p>
+<p>由 $T(1)=0$，$T(x)=1$，$T(x^2)=2x$，得</p>
+$$M^T_{B,C}=\begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}.$$
+<p>坐标化得 $\rho_B(u)=(3,-2,5)^T$，相乘得 $(-2,10)^T$，还原得 $T(u)=-2+10x$。直接求导的结果相同。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：对同一个 $T$，找出所有满足 $T(p)=4+6x$ 的 $p\in P_2$。</p>
+<p><strong>思路</strong>：把抽象方程转化为线性方程组。设 $\rho_B(p)=(a,b,c)^T$，则</p>
+$$\begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}\begin{bmatrix}a\\b\\c\end{bmatrix}=\begin{bmatrix}4\\6\end{bmatrix}.$$
+<p>解得 $b=4$，$c=3$，$a$ 任意，故 $p=a+4x+3x^2$。</p>
+<p>自由变量 $a$ 对应 $T$ 的核（常数多项式），这正是不定积分中“$+C$”的来源。</p>
+<p><strong>练习</strong>：用同样的方法处理 $S(p)=p(x)+p'(x)$（$S:P_2\to P_2$，两端都用基 $B$）。写出表示矩阵，并解 $S(p)=x^2$。（答案：$p=x^2-2x+2$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

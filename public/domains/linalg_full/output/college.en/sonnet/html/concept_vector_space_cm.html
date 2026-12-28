@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Space Cm | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-space-cm">Vector Space Cm</h2>
+<p><strong>Definition.</strong> $\mathbb{C}^m$ is the set of all column vectors with $m$ complex entries:</p>
+$$\mathbb{C}^m=\left\{ \mathbf{v}=\begin{bmatrix}v_1\\ \vdots\\ v_m\end{bmatrix} : v_k\in\mathbb{C}\right\}$$
+<p>It carries two operations, performed entry by entry: addition, $(\mathbf{u}+\mathbf{v})_k=u_k+v_k$, and scalar multiplication, $(\alpha\mathbf{v})_k=\alpha v_k$ with $\alpha\in\mathbb{C}$.</p>
+<p>With these, $\mathbb{C}^m$ is a <strong>vector space over $\mathbb{C}$</strong>. It is closed under both operations; addition is commutative and associative, with a zero vector and additive inverses; and scalar multiplication satisfies $1\mathbf{v}=\mathbf{v}$, $\alpha(\beta\mathbf{v})=(\alpha\beta)\mathbf{v}$, and both distributive laws. Each axiom follows from the same property of complex numbers, applied to each entry.</p>
+<p>The standard basis $\mathbf{e}_1,\dots,\mathbf{e}_m$ (a $1$ in one position, $0$ elsewhere) gives $\mathbf{v}=\sum_k v_k\mathbf{e}_k$ uniquely, so $\dim_{\mathbb{C}}\mathbb{C}^m=m$. The choice of scalars matters: if only real scalars are allowed, the dimension becomes $2m$.</p>
+<p><strong>Worked example.</strong> Let $\mathbf{u}=\begin{bmatrix}1\\ i\end{bmatrix}$ and $\mathbf{v}=\begin{bmatrix}i\\ 1\end{bmatrix}$. Compute $(1+i)\mathbf{u}-\mathbf{v}$:</p>
+$$(1+i)\begin{bmatrix}1\\ i\end{bmatrix}-\begin{bmatrix}i\\ 1\end{bmatrix}=\begin{bmatrix}1+i\\ -1+i\end{bmatrix}-\begin{bmatrix}i\\ 1\end{bmatrix}=\begin{bmatrix}1\\ -2+i\end{bmatrix}$$
+<p><strong>Problem-solving application.</strong> Do $\mathbf{u}$ and $\mathbf{v}$ form a basis of $\mathbb{C}^2$? If so, express $\mathbf{w}=\begin{bmatrix}2\\ 0\end{bmatrix}$ in that basis.</p>
+<p><em>Step 1: Set up the equation</em> $a\mathbf{u}+b\mathbf{v}=\mathbf{w}$:</p>
+$$a+ib=2,\qquad ia+b=0$$
+<p><em>Step 2: Solve.</em> The second equation gives $b=-ia$. Substituting, $a+i(-ia)=2a=2$, so $a=1$ and $b=-i$.</p>
+<p><em>Step 3: Check independence.</em> Setting $\mathbf{w}=\mathbf{0}$ gives $2a=0$, forcing $a=b=0$. Two independent vectors in a 2-dimensional space form a basis.</p>
+<p><em>Step 4: Verify.</em> $\mathbf{u}-i\mathbf{v}=\begin{bmatrix}1-i^2\\ i-i\end{bmatrix}=\begin{bmatrix}2\\ 0\end{bmatrix}$ ✓</p>
+<p><strong>A trap to avoid.</strong> The set $S=\{\mathbf{v}\in\mathbb{C}^2 : v_2=\overline{v_1}\}$ contains $\mathbf{0}$ and is closed under addition. However, $(1,1)^T\in S$ while $i(1,1)^T=(i,i)^T\notin S$, because $\overline{i}=-i$. So $S$ is <em>not</em> a subspace of $\mathbb{C}^2$ over $\mathbb{C}$, although it is a real vector space. When testing for a subspace, always try a non-real scalar.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

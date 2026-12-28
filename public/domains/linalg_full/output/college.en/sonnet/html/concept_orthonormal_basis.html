@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Basis | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-basis">Orthonormal Basis</h2>
+<p><strong>Definition.</strong> A set $B=\{\mathbf u_1,\dots,\mathbf u_n\}$ in an $n$-dimensional inner product space $V$ is an <strong>orthonormal basis</strong> if</p>
+$$\langle \mathbf u_i,\mathbf u_j\rangle=\begin{cases}1 & i=j\\ 0 & i\neq j.\end{cases}$$
+<p>The vectors are mutually orthogonal and each has length 1. Such a set is automatically linearly independent, so $n$ of them form a basis.</p>
+<p><strong>Theorem COB (Coordinates and Orthonormal Bases).</strong> For every $\mathbf w\in V$,</p>
+$$\mathbf w=\sum_{i=1}^{n}\langle \mathbf u_i,\mathbf w\rangle\,\mathbf u_i .$$
+<p><em>Proof.</em> Since $B$ is a basis, $\mathbf w=\sum_i a_i\mathbf u_i$ for unique scalars $a_i$. Take the inner product with $\mathbf u_j$:</p>
+$$\langle \mathbf u_j,\mathbf w\rangle=\sum_i a_i\langle \mathbf u_j,\mathbf u_i\rangle=a_j. \qquad \blacksquare$$
+<p>Each coordinate therefore costs one inner product, with no system of equations to solve. (In complex spaces, this formula requires the conjugate to be on the first argument.)</p>
+<p><strong>Worked example.</strong> In $\mathbb R^3$ with the dot product, let</p>
+$$\mathbf u_1=\tfrac13(1,2,2),\quad \mathbf u_2=\tfrac13(2,1,-2),\quad \mathbf u_3=\tfrac13(2,-2,1).$$
+<p>Each has length $\tfrac13\sqrt9=1$, and all three pairwise dot products are zero. To find the coordinates of $\mathbf w=(3,6,9)$:</p>
+$$a_1=\mathbf u_1\cdot\mathbf w=11,\quad a_2=\mathbf u_2\cdot\mathbf w=-2,\quad a_3=\mathbf u_3\cdot\mathbf w=1.$$
+<p>Hence $\mathbf w=11\mathbf u_1-2\mathbf u_2+\mathbf u_3$. As a check, orthonormal coordinates preserve length:</p>
+$$11^2+(-2)^2+1^2=126=3^2+6^2+9^2.$$
+<p><strong>Problem-solving application.</strong> <em>Find the point in the plane $W=\operatorname{span}\{\mathbf u_1,\mathbf u_2\}$ closest to $\mathbf w$, and its distance from $\mathbf w$.</em></p>
+<p>The closest point is the orthogonal projection of $\mathbf w$ onto $W$. With an orthonormal basis, keep only the terms belonging to $W$:</p>
+$$\hat{\mathbf w}=11\mathbf u_1-2\mathbf u_2=\tfrac13(7,20,26).$$
+<p>The error is the discarded term, $\mathbf w-\hat{\mathbf w}=1\cdot\mathbf u_3$, which is orthogonal to $W$. The distance is therefore $\lVert\mathbf u_3\rVert=1$.</p>
+<p><strong>Strategy.</strong> Before using the shortcut $a_i=\langle\mathbf u_i,\mathbf w\rangle$, check both conditions. If the vectors are orthogonal but not unit length, either normalize them or use</p>
+$$a_i=\frac{\langle\mathbf v_i,\mathbf w\rangle}{\langle\mathbf v_i,\mathbf v_i\rangle}.$$
+<p>If they are not orthogonal, first apply the Gram–Schmidt process to obtain an orthonormal basis for the same space.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

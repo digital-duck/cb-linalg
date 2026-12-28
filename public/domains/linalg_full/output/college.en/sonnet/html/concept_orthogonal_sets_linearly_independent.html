@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthogonal Sets Linearly Independent | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthogonal-sets-linearly-independent">Orthogonal Sets Linearly Independent</h2>
+<p>A set of vectors $\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ in an inner product space is <strong>orthogonal</strong> if $\langle \mathbf{v}_i,\mathbf{v}_j\rangle = 0$ whenever $i\neq j$. It is <strong>linearly independent</strong> if the only solution of $c_1\mathbf{v}_1+\dots+c_k\mathbf{v}_k=\mathbf{0}$ is $c_1=\dots=c_k=0$.</p>
+<p><strong>Theorem.</strong> Every orthogonal set of nonzero vectors is linearly independent.</p>
+<p><strong>Proof.</strong> Suppose $c_1\mathbf{v}_1+\dots+c_k\mathbf{v}_k=\mathbf{0}$. Take the inner product of both sides with any $\mathbf{v}_i$. Orthogonality eliminates every term except one:</p>
+$$c_i\langle \mathbf{v}_i,\mathbf{v}_i\rangle = 0.$$
+<p>Since $\mathbf{v}_i\neq\mathbf{0}$, we have $\langle \mathbf{v}_i,\mathbf{v}_i\rangle = \|\mathbf{v}_i\|^2>0$, so $c_i=0$. This holds for every $i$. $\blacksquare$</p>
+<p>The nonzero condition is essential: any set containing $\mathbf{0}$ is dependent. The converse is also false: $(1,0)$ and $(1,1)$ are independent but not orthogonal.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Show that these vectors form a basis for $\mathbb{R}^3$:</p>
+$$\mathbf{v}_1=(1,1,0),\quad \mathbf{v}_2=(1,-1,1),\quad \mathbf{v}_3=(-1,1,2).$$
+<p>Check all three pairs:</p>
+<li>$\mathbf{v}_1\cdot\mathbf{v}_2 = 1-1+0=0$</li>
+<li>$\mathbf{v}_1\cdot\mathbf{v}_3 = -1+1+0=0$</li>
+<li>$\mathbf{v}_2\cdot\mathbf{v}_3 = -1-1+2=0$</li>
+<p>The vectors are nonzero and orthogonal, so they are independent. Three independent vectors in $\mathbb{R}^3$ form a basis. No row reduction is needed.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Write $\mathbf{x}=(3,1,4)$ in the basis above.</p>
+<p><strong>Strategy.</strong> The trick used in the proof also finds coefficients. Dotting $\mathbf{x}=\sum c_j\mathbf{v}_j$ with $\mathbf{v}_i$ gives</p>
+$$c_i=\frac{\mathbf{x}\cdot\mathbf{v}_i}{\mathbf{v}_i\cdot\mathbf{v}_i}.$$
+<p>Therefore</p>
+$$c_1=\tfrac{4}{2}=2,\qquad c_2=\tfrac{6}{3}=2,\qquad c_3=\tfrac{6}{6}=1,$$
+<p>so $\mathbf{x}=2\mathbf{v}_1+2\mathbf{v}_2+\mathbf{v}_3$. Adding the components confirms the result. Each coefficient is computed separately, with no system of equations to solve.</p>
+<p><strong>Try it.</strong> Can $\mathbb{R}^3$ contain four nonzero, mutually orthogonal vectors? No. They would be linearly independent by the theorem, but a 3-dimensional space holds at most three independent vectors. In general, an $n$-dimensional inner product space allows at most $n$ nonzero orthogonal vectors.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

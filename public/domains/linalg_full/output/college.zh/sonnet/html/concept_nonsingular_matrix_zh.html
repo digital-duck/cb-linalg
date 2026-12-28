@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonsingular Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nonsingular-matrix-非奇异矩阵">Nonsingular Matrix（非奇异矩阵）</h2>
+<p><strong>定义</strong>　设 $A$ 是 $n\times n$ 方阵。若齐次线性方程组 $LS(A,\mathbf{0})$（即 $A\mathbf{x}=\mathbf{0}$）只有平凡解 $\mathbf{x}=\mathbf{0}$，则称 $A$ 为<strong>非奇异矩阵</strong>，否则称 $A$ 为<strong>奇异矩阵</strong>。这两个术语只用于方阵。</p>
+<p><strong>定理（等价刻画）</strong>　以下命题等价：</p>
+<li>$A$ 非奇异；</li>
+<li>$A$ 的零空间 $\mathcal{N}(A)=\{\mathbf{0}\}$；</li>
+<li>$A$ 可经行变换化为单位矩阵 $I_n$；</li>
+<li>对每个 $\mathbf{b}\in\mathbb{R}^n$，$LS(A,\mathbf{b})$ 都有唯一解。</li>
+<p><strong>证明</strong>　由零空间的定义，1 与 2 等价。</p>
+<li>$1\Rightarrow3$：齐次方程组只有唯一解，说明没有自由变量。因此 $A$ 的简化行阶梯形有 $n$ 个主元，只能是 $I_n$。</li>
+<li>$3\Rightarrow4$：对增广矩阵做同样的行变换，$[A\mid\mathbf{b}]$ 化为 $[I_n\mid\mathbf{c}]$，故唯一解为 $\mathbf{x}=\mathbf{c}$。</li>
+<li>$4\Rightarrow1$：取 $\mathbf{b}=\mathbf{0}$ 即得。$\qquad\blacksquare$</li>
+<p><strong>例题</strong>　判断下面的矩阵是否非奇异：</p>
+$$A=\begin{bmatrix}1&1&1\\1&2&3\\1&3&6\end{bmatrix}$$
+<p>依次做 $R_2-R_1$、$R_3-R_1$、$R_3-2R_2$，得</p>
+$$\begin{bmatrix}1&1&1\\0&1&2\\0&0&1\end{bmatrix}$$
+<p>三列都有主元，继续向上消元即得 $I_3$。所以 $A$ 非奇异，且对任意 $\mathbf{b}\in\mathbb{R}^3$，$A\mathbf{x}=\mathbf{b}$ 都恰有一个解。</p>
+<p><strong>解题应用</strong>　问：$k$ 取何值时，下面的矩阵 $B$ 非奇异？</p>
+$$B=\begin{bmatrix}1&2&1\\2&5&4\\1&3&k\end{bmatrix}\;\longrightarrow\;\begin{bmatrix}1&2&1\\0&1&2\\0&0&k-3\end{bmatrix}$$
+<p><strong>分析</strong>　第三个主元存在当且仅当 $k-3\neq0$，因此 $B$ 非奇异 $\iff k\neq3$。</p>
+<p><strong>检验奇异情形</strong>　当 $k=3$ 时，令自由变量 $x_3=t$，回代得</p>
+$$\mathbf{x}=t\,(3,-2,1)^{T}$$
+<p>齐次方程组有非平凡解，故 $B$ 奇异。此时对 $\mathbf{b}=(b_1,b_2,b_3)^T$ 做同样的消元，第三行变为 $0=b_1-b_2+b_3$：</p>
+<li>若 $b_1-b_2+b_3\neq0$，方程组无解；</li>
+<li>若 $b_1-b_2+b_3=0$，方程组有无穷多解。</li>
+<p><strong>方法小结</strong>　判断方阵是否非奇异，只需对系数矩阵做行化简并数主元，无须事先知道 $\mathbf{b}$。注意，奇异矩阵并不意味着 $A\mathbf{x}=\mathbf{b}$ 一定无解，而是解要么不存在，要么不唯一。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

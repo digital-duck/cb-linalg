@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformation Scalar Multiplication | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformation-scalar-multiplication">Linear Transformation Scalar Multiplication</h2>
+<p><strong>定义（线性变换的数乘）</strong> 设 $V, W$ 是域 $F$ 上的向量空间，$T: V \to W$ 是线性变换，$c \in F$。数乘 $cT: V \to W$ 逐点定义为</p>
+$$(cT)(\mathbf{v}) = c\,T(\mathbf{v}), \qquad \forall\, \mathbf{v} \in V$$
+<p>即先用 $T$ 作用于向量，再把输出放大 $c$ 倍。</p>
+<p><strong>定理</strong> $cT$ 仍是线性变换。</p>
+<p><strong>证明</strong> 对任意 $\mathbf{u},\mathbf{v} \in V$ 和 $a \in F$：</p>
+$$(cT)(a\mathbf{u}+\mathbf{v}) = c\,[aT(\mathbf{u})+T(\mathbf{v})] = a\,(cT)(\mathbf{u}) + (cT)(\mathbf{v})$$
+<p>第一步用了 $T$ 的线性，第二步用了分配律及域中乘法的交换律 $ca=ac$。$\blacksquare$</p>
+<p>在有限维情形下，取定基后若 $T$ 的矩阵为 $A$，则 $cT$ 的矩阵为 $cA$。</p>
+<h3 id="例题">例题</h3>
+<p>设 $T(x,y) = (x+2y,\; 3x-y)$，求 $(-2T)(1,1)$。</p>
+<p><strong>逐点计算：</strong> $T(1,1)=(3,2)$，故 $(-2T)(1,1)=(-6,-4)$。</p>
+<p><strong>矩阵验证：</strong></p>
+$$-2\begin{bmatrix}1&2\\3&-1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix} = \begin{bmatrix}-2&-4\\-6&2\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix} = \begin{bmatrix}-6\\-4\end{bmatrix}$$
+<p>两种方法结果一致。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 设 $D: P_2 \to P_2$ 为求导变换 $D(p)=p'$，其中 $P_2$ 是次数不超过 2 的多项式空间。求所有满足 $(3D)(p)=12x-6$ 的 $p$。</p>
+<p><strong>思路：</strong> 当 $c \neq 0$ 时，方程 $(cT)(\mathbf{v})=\mathbf{w}$ 等价于 $T(\mathbf{v})=c^{-1}\mathbf{w}$。</p>
+<p><strong>求解：</strong> 原方程化为 $p'(x)=4x-2$，积分得</p>
+$$p(x)=2x^2-2x+k, \qquad k \in \mathbb{R}$$
+<p><strong>结构分析：</strong> 任意常数 $k$ 来自核空间。当 $c\neq0$ 时，$\ker(cT)=\ker T$ 且 $\operatorname{Im}(cT)=\operatorname{Im}T$，因此非零数乘不改变秩，也不改变方程解的“自由度”。当 $c=0$ 时，$cT$ 是零变换，核为整个 $V$，像仅含 $\mathbf{0}$。</p>
+<p><strong>易错点：</strong> 若 $\dim V=n$ 且 $T:V\to V$，则 $\det(cT)=c^{n}\det T$，而不是 $c\det T$，因为矩阵的每一列都被乘以了 $c$。</p>
+<p><strong>自测：</strong> 对例题中的 $T$，解 $(5T)(x,y)=(15,10)$。（提示：先两边除以 5；答案为 $(1,1)$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

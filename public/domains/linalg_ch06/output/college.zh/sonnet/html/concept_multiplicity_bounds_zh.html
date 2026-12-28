@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplicity Bounds | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="multiplicity-bounds-重数的界">Multiplicity Bounds（重数的界）</h2>
+<p><strong>定义。</strong> 设 $A$ 是 $n\times n$ 矩阵，特征多项式为 $p(t)=\det(tI-A)$。特征值 $\lambda$ 作为 $p(t)$ 之根的重数，称为<strong>代数重数</strong> $a(\lambda)$；特征空间 $E_\lambda=\ker(A-\lambda I)$ 的维数，称为<strong>几何重数</strong> $g(\lambda)=n-\operatorname{rank}(A-\lambda I)$。</p>
+<p><strong>定理。</strong> 在复数域 $\mathbb{C}$ 上，若 $\lambda_1,\dots,\lambda_k$ 是 $A$ 的全部互异特征值，则</p>
+$$1\le g(\lambda_i)\le a(\lambda_i)\le n,\qquad \sum_{i=1}^{k}a(\lambda_i)=n,\qquad k\le n.$$
+<p><strong>证明。</strong> 特征值必有非零特征向量，故 $g\ge 1$。记 $g=g(\lambda)$，取 $E_\lambda$ 的一组基并扩充为全空间的基，则 $A$ 相似于</p>
+$$\begin{pmatrix}\lambda I_g & B\\ 0 & C\end{pmatrix}.$$
+<p>因此 $p(t)=(t-\lambda)^g\det(tI-C)$，从而 $g\le a$。又由代数基本定理，$n$ 次多项式 $p(t)$ 计重数恰有 $n$ 个复根，故各 $a(\lambda_i)$ 之和为 $n$。每项至少为 $1$，所以 $a\le n$ 且 $k\le n$。$\qquad\blacksquare$</p>
+<p>注意：若只在实数域上讨论，代数重数之和可能小于 $n$。</p>
+<p><strong>例题。</strong> 设</p>
+$$A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&5\end{pmatrix}.$$
+<p>$A$ 是上三角矩阵，故 $p(t)=(t-2)^2(t-5)$，即 $a(2)=2$，$a(5)=1$。而 $\operatorname{rank}(A-2I)=2$，所以 $g(2)=3-2=1$。由 $1\le g(5)\le a(5)=1$，无需计算即知 $g(5)=1$。线性无关的特征向量最多只有 $1+1=2<3$ 个，故 $A$ <strong>不可对角化</strong>。</p>
+<p><strong>解题应用。</strong> 已知 $5\times5$ 矩阵 $M$ 只有特征值 $1$ 和 $4$，且 $a(4)=2$，$\operatorname{rank}(M-I)=3$。问：$M$ 能否对角化？</p>
+<li><strong>用求和关系：</strong> $a(1)=5-2=3$。</li>
+<li><strong>用秩求几何重数：</strong> $g(1)=5-3=2$。</li>
+<li><strong>用上下界：</strong> $1\le g(4)\le 2$。</li>
+<li><strong>下结论：</strong> 可对角化要求每个特征值都满足 $g=a$。这里 $g(1)=2<3$，所以无论 $g(4)$ 取何值，$M$ 都不可对角化。线性无关特征向量的最大个数只能是 $3$ 或 $4$。</li>
+<p><strong>解题策略：</strong> 先由 $\sum a=n$ 补全代数重数，再检查 $a(\lambda)\ge2$ 的特征值。单重特征值自动满足 $g=a=1$；特别地，若 $A$ 有 $n$ 个互异特征值，则 $A$ 一定可对角化。反之不成立，例如单位矩阵。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

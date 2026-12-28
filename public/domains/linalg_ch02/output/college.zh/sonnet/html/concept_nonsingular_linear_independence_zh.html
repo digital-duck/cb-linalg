@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonsingular Linear Independence | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nonsingular-linear-independence">Nonsingular Linear Independence</h2>
+<p><strong>定义。</strong> 设 $A$ 为 $n\times n$ 矩阵。若齐次方程组 $A\mathbf{x}=\mathbf{0}$ 只有零解 $\mathbf{x}=\mathbf{0}$，则称 $A$ <strong>非奇异</strong>（nonsingular）。向量组 $\mathbf{a}_1,\dots,\mathbf{a}_n$ <strong>线性无关</strong>，是指</p>
+$$c_1\mathbf{a}_1+\cdots+c_n\mathbf{a}_n=\mathbf{0}\ \Longrightarrow\ c_1=\cdots=c_n=0 .$$
+<p><strong>定理。</strong> 方阵 $A$ 非奇异，当且仅当它的列向量组线性无关。</p>
+<p><strong>证明。</strong> 记 $A=[\mathbf{a}_1\ \cdots\ \mathbf{a}_n]$，$\mathbf{c}=(c_1,\dots,c_n)^T$。由矩阵乘法的列观点，</p>
+$$A\mathbf{c}=c_1\mathbf{a}_1+\cdots+c_n\mathbf{a}_n .$$
+<p>因此，“$A\mathbf{c}=\mathbf{0}$ 只有零解”与“列的线性组合为零时系数必全为零”是同一个命题，两个方向同时成立。$\blacksquare$</p>
+<p>这一等价关系的价值在于：关于向量组的几何问题，可以转化为解方程组的计算问题。</p>
+<p><strong>例题。</strong> 判断下列矩阵是否非奇异：</p>
+$$A=\begin{bmatrix}1&2&3\\0&1&1\\2&1&3\end{bmatrix}.$$
+<p>解 $A\mathbf{c}=\mathbf{0}$。作行变换 $R_3\leftarrow R_3-2R_1$，再作 $R_3\leftarrow R_3+3R_2$：</p>
+$$\begin{bmatrix}1&2&3\\0&1&1\\0&-3&-3\end{bmatrix}\to\begin{bmatrix}1&2&3\\0&1&1\\0&0&0\end{bmatrix}.$$
+<p>只有两个主元，故 $c_3$ 是自由变量。取 $c_3=1$，得 $c_2=-1$，$c_1=-1$。于是</p>
+$$-\mathbf{a}_1-\mathbf{a}_2+\mathbf{a}_3=\mathbf{0},$$
+<p>即 $\mathbf{a}_3=\mathbf{a}_1+\mathbf{a}_2$。列向量线性相关，所以 $A$ <strong>奇异</strong>。</p>
+<p><strong>解题应用。</strong> 问：参数 $k$ 取何值时，向量 $(1,0,2)^T$、$(2,1,1)^T$、$(3,1,k)^T$ 能构成 $\mathbb{R}^3$ 的一组基？</p>
+<p><strong>思路：</strong> $\mathbb{R}^3$ 中三个向量构成基，当且仅当它们线性无关，即以它们为列的矩阵非奇异。对该矩阵作与上面相同的行变换：</p>
+$$\begin{bmatrix}1&2&3\\0&1&1\\2&1&k\end{bmatrix}\to\begin{bmatrix}1&2&3\\0&1&1\\0&0&k-3\end{bmatrix}.$$
+<p>有三个主元当且仅当 $k\neq 3$，这就是所求条件。此时对任意 $\mathbf{b}\in\mathbb{R}^3$，方程 $A\mathbf{x}=\mathbf{b}$ 都有唯一解，也就是说，$\mathbf{b}$ 能以唯一方式表示为这三个向量的线性组合。</p>
+<p><strong>常见陷阱：</strong> 三个向量两两不平行，并不能保证整体线性无关。例题中的三列就是两两不平行却线性相关。应检查主元个数，而不是只做两两比较。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

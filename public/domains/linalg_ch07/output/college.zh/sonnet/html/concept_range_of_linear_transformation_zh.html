@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,41 +43,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="range-of-linear-transformation">Range Of Linear Transformation</h2>
-<h3 id="定义">定义</h3>
-<p>设 $V$ 与 $W$ 为域 $\mathbb{F}$ 上的向量空间，$T: V \to W$ 为线性变换。$T$ 的<strong>值域</strong>（range）定义为</p>
-$$\operatorname{range}(T) = \{ T(\mathbf{v}) \mid \mathbf{v} \in V \} \subseteq W.$$
-<p>换言之，值域是 $W$ 中所有能被 $T$ "命中"的向量所构成的集合。可以验证，$\operatorname{range}(T)$ 是 $W$ 的子空间：对任意 $T(\mathbf{u}), T(\mathbf{v}) \in \operatorname{range}(T)$ 及标量 $c$，由线性性得 $T(\mathbf{u}) + c\,T(\mathbf{v}) = T(\mathbf{u} + c\mathbf{v}) \in \operatorname{range}(T)$，封闭性成立。值域的维数称为 $T$ 的<strong>秩</strong>（rank），记作 $\operatorname{rank}(T)$。</p>
-<h3 id="具体例子">具体例子</h3>
-<p>设 $T: \mathbb{R}^3 \to \mathbb{R}^2$ 由矩阵</p>
-$$A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$$
-<p>定义，即 $T(\mathbf{x}) = A\mathbf{x}$。$\operatorname{range}(T)$ 恰为 $A$ 的列空间：</p>
-$$\operatorname{range}(T) = \operatorname{span}\!\left\{ \begin{pmatrix}1\\4\end{pmatrix},\ \begin{pmatrix}2\\5\end{pmatrix},\ \begin{pmatrix}3\\6\end{pmatrix} \right\}.$$
-<p>对 $A$ 作行化简，可发现第三列是前两列的线性组合，故列空间由前两列张成。由于这两列线性无关，$\operatorname{rank}(T) = 2$，即 $\operatorname{range}(T) = \mathbb{R}^2$，$T$ 为满射。</p>
-<h3 id="核心定理-秩-零化度定理">核心定理：秩—零化度定理</h3>
-<p><strong>定理</strong>（秩—零化度定理）：设 $T: V \to W$ 为有限维向量空间之间的线性变换，则</p>
-$$\operatorname{rank}(T) + \operatorname{nullity}(T) = \dim V,$$
-<p>其中 $\operatorname{nullity}(T) = \dim\ker(T)$。</p>
-<p><strong>证明思路</strong>：取 $\ker(T)$ 的一组基 $\{\mathbf{e}_1,\ldots,\mathbf{e}_k\}$，将其扩充为 $V$ 的基 $\{\mathbf{e}_1,\ldots,\mathbf{e}_k,\mathbf{f}_1,\ldots,\mathbf{f}_r\}$。可证 $\{T(\mathbf{f}_1),\ldots,T(\mathbf{f}_r)\}$ 构成 $\operatorname{range}(T)$ 的一组基，故 $\operatorname{rank}(T) = r$，与 $k + r = \dim V$ 合并即得。</p>
-<h3 id="实验单元-sympy">实验单元（SymPy）</h3>
-<pre><code>from sympy import Matrix
-
-A = Matrix([[1, 2, 3],
-            [4, 5, 6]])
-
-# 列空间（值域）的基
-print("值域的基：", A.columnspace())
-
-# 秩
-print("秩 rank(T) =", A.rank())
-
-# 零空间（核）的基
-print("核的基：", A.nullspace())
-
-# 验证秩—零化度定理
-print("rank + nullity =", A.rank() + len(A.nullspace()), "= dim(R^3) =", A.shape[1])</code></pre>
-<p>运行上述代码将输出值域的两个基向量，并确认 $2 + 1 = 3$，与定理一致。</p>
+<p><strong>定义.</strong> 设 $T:V\to W$ 为线性变换,其<strong>值域</strong>(range,又称像)是所有输出构成的集合:</p>
+$$\operatorname{Range}(T)=\{T(\mathbf v):\mathbf v\in V\}\subseteq W$$
+<p>判断 $\mathbf b$ 是否在值域中,等价于判断方程 $T(\mathbf v)=\mathbf b$ 是否有解。</p>
+<p><strong>定理.</strong> $\operatorname{Range}(T)$ 是 $W$ 的子空间。</p>
+<p><strong>证明.</strong> 首先,$T(\mathbf 0)=\mathbf 0$,故值域非空。任取值域中的 $T(\mathbf u)$、$T(\mathbf v)$ 与标量 $c$,由线性性得</p>
+$$cT(\mathbf u)+T(\mathbf v)=T(c\mathbf u+\mathbf v)$$
+<p>右端仍是某个输入的输出,因此值域对线性组合封闭。$\blacksquare$</p>
+<p><strong>与矩阵的联系.</strong> 若 $T(\mathbf x)=A\mathbf x$,且 $A$ 的各列为 $\mathbf a_1,\dots,\mathbf a_n$,则 $A\mathbf x=x_1\mathbf a_1+\cdots+x_n\mathbf a_n$。所以<strong>值域就是 $A$ 的列空间</strong>,其维数称为秩。秩–零化度定理指出,当 $V$ 为有限维时:</p>
+$$\dim V=\operatorname{rank}(T)+\operatorname{nullity}(T)$$
+<p>其中零化度是核 $\{\mathbf v:T(\mathbf v)=\mathbf 0\}$ 的维数。</p>
+<h3 id="例题">例题</h3>
+<p>求 $T(\mathbf x)=A\mathbf x$ 的值域,其中</p>
+$$A=\begin{bmatrix}1&2&1\\2&4&0\\3&6&1\end{bmatrix}$$
+<p><strong>解.</strong> 记各列为 $\mathbf a_1,\mathbf a_2,\mathbf a_3$。注意 $\mathbf a_2=2\mathbf a_1$,它不提供新方向;而 $\mathbf a_1$ 与 $\mathbf a_3$ 线性无关。因此</p>
+$$\operatorname{Range}(T)=\operatorname{span}\{(1,2,3)^T,\ (1,0,1)^T\}$$
+<p>秩为 $2$,值域是 $\mathbb R^3$ 中过原点的平面。取两个基向量的叉积得到法向量(可化简为 $(1,1,-1)$),于是平面方程为</p>
+$$y_1+y_2-y_3=0$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题.</strong> $k$ 取何值时,$\mathbf b=(2,k,5)^T$ 是 $T$ 的一个输出?此时哪些输入能产生它?</p>
+<p><strong>第一步:检验是否在值域中。</strong> 代入平面方程:$2+k-5=0$,故 $k=3$。</p>
+<p><strong>第二步:求输入。</strong> 解 $A\mathbf x=(2,3,5)^T$,得 $x_3=\tfrac12$,$x_1+2x_2=\tfrac32$。令 $x_2=t$:</p>
+$$\mathbf x=\left(\tfrac32,\,0,\,\tfrac12\right)^T+t\,(-2,1,0)^T,\quad t\in\mathbb R$$
+<p><strong>第三步:解读结果。</strong> 解中的自由方向 $(-2,1,0)^T$ 张成核,零化度为 $1$,符合 $3=2+1$。又因秩 $2<3$,$T$ <strong>不是满射</strong>:当 $k\neq 3$ 时,没有任何输入能得到 $\mathbf b$。</p>
+<p><strong>练习.</strong> 若将 $A$ 的右下角元素由 $1$ 改为 $2$,值域会怎样变化?(提示:检查 $\det$ 虽然可行,但直接比较各列更能看出结构。)</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

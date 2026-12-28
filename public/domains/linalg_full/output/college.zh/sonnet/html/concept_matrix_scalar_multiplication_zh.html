@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Scalar Multiplication | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matrix-scalar-multiplication">Matrix Scalar Multiplication</h2>
+<h3 id="定义">定义</h3>
+<p>设 $A=[a_{ij}]$ 是一个 $m\times n$ 矩阵，$c$ 是一个标量（如实数）。<strong>矩阵的数乘</strong> $cA$ 仍是 $m\times n$ 矩阵，由 $c$ 乘以 $A$ 的每一个元素得到：</p>
+$$(cA)_{ij}=c\,a_{ij},\qquad 1\le i\le m,\ 1\le j\le n$$
+<p>数乘不改变矩阵的维度。计算需要 $mn$ 次乘法，时间复杂度为 $\Theta(mn)$。</p>
+<h3 id="基本性质">基本性质</h3>
+<p><strong>定理</strong>：对同型矩阵 $A,B$ 和标量 $c,d$，有：</p>
+<li>$c(A+B)=cA+cB$</li>
+<li>$(c+d)A=cA+dA$</li>
+<li>$c(dA)=(cd)A$</li>
+<li>$1A=A$</li>
+<p><strong>证明（性质 1）</strong>：两边都是 $m\times n$ 矩阵。对任意位置 $(i,j)$，由实数分配律，</p>
+$$[c(A+B)]_{ij}=c(a_{ij}+b_{ij})=ca_{ij}+cb_{ij}=(cA+cB)_{ij}$$
+<p>对应元素全部相等，故两矩阵相等。$\blacksquare$ 其余性质同理可证。</p>
+<h3 id="例题">例题</h3>
+<p>设 $A=\begin{bmatrix}2&-1&0\\4&5&-6\end{bmatrix}$，求 $-3A$。</p>
+<p>将每个元素乘以 $-3$：</p>
+$$-3A=\begin{bmatrix}-6&3&0\\-12&-15&18\end{bmatrix}$$
+<p>注意负号必须作用于<strong>所有</strong>元素，零元素仍为零。</p>
+<h3 id="解题应用-求解矩阵方程">解题应用：求解矩阵方程</h3>
+<p><strong>问题</strong>：已知 $A=\begin{bmatrix}1&-2\\0&4\end{bmatrix}$，$B=\begin{bmatrix}5&0\\-2&2\end{bmatrix}$，求满足 $2X-3A=B$ 的矩阵 $X$。</p>
+<p><strong>思路</strong>：像解一元一次方程那样移项，再用数乘 $\tfrac12$ 消去系数。</p>
+$$X=\tfrac12\,(B+3A)$$
+<p><strong>计算</strong>：</p>
+$$3A=\begin{bmatrix}3&-6\\0&12\end{bmatrix},\quad B+3A=\begin{bmatrix}8&-6\\-2&14\end{bmatrix}$$
+$$X=\begin{bmatrix}4&-3\\-1&7\end{bmatrix}$$
+<p><strong>检验</strong>：$2X-3A=\begin{bmatrix}8-3&-6+6\\-2-0&14-12\end{bmatrix}=B$ ✓</p>
+<p><strong>易错提醒</strong>：对 $n\times n$ 矩阵，$\det(cA)=c^n\det A$，而不是 $c\det A$。原因是 $c$ 乘到了全部 $n$ 行上，每一行都贡献一个因子 $c$。例如当 $n=3$ 时，$\det(2A)=8\det A$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

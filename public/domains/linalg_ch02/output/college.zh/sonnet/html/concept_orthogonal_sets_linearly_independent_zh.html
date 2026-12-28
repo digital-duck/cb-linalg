@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthogonal Sets Linearly Independent | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthogonal-sets-linearly-independent">Orthogonal Sets Linearly Independent</h2>
+<p><strong>定义。</strong> 设 $S=\{\mathbf v_1,\dots,\mathbf v_k\}$ 是 $\mathbb R^n$ 中的向量组。若 $i\neq j$ 时总有 $\mathbf v_i\cdot\mathbf v_j=0$，则称 $S$ 为<strong>正交集</strong>。若方程 $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0$ 只有零解 $c_1=\cdots=c_k=0$，则称 $S$ <strong>线性无关</strong>。</p>
+<p><strong>定理。</strong> 由非零向量组成的正交集一定线性无关。</p>
+<p><strong>证明。</strong> 设 $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0$。任取下标 $i$，两边同时与 $\mathbf v_i$ 作点积。由正交性，$j\neq i$ 的项全部消失，只剩下</p>
+$$c_i\,(\mathbf v_i\cdot\mathbf v_i)=c_i\|\mathbf v_i\|^2=0.$$
+<p>因为 $\mathbf v_i\neq\mathbf 0$，所以 $\|\mathbf v_i\|^2>0$，从而 $c_i=0$。由于 $i$ 是任取的，所有系数都为零。$\qquad\blacksquare$</p>
+<p>“非零”这一条件不可省略：含零向量的向量组必定线性相关。另外，逆命题不成立，例如 $(1,0)$ 与 $(1,1)$ 线性无关，但并不正交。</p>
+<p><strong>例题。</strong> 判断下列向量是否构成 $\mathbb R^3$ 的一组基：</p>
+$$\mathbf v_1=(1,1,1),\quad \mathbf v_2=(1,-1,0),\quad \mathbf v_3=(1,1,-2).$$
+<p><strong>解。</strong> 不必做行化简，只需检查三个点积：</p>
+$$\mathbf v_1\cdot\mathbf v_2=0,\quad \mathbf v_1\cdot\mathbf v_3=0,\quad \mathbf v_2\cdot\mathbf v_3=0.$$
+<p>三个向量两两正交且均非零，故线性无关。$\mathbb R^3$ 中 3 个线性无关的向量必构成一组基。</p>
+<p><strong>解题应用。</strong> 将 $\mathbf x=(4,2,0)$ 表示为上述基的线性组合。</p>
+<p>一般方法需要解三元方程组，而正交基可以直接套用证明中的“点积筛选”技巧：对 $\mathbf x=\sum c_j\mathbf v_j$ 两边点乘 $\mathbf v_i$，得</p>
+$$c_i=\frac{\mathbf x\cdot\mathbf v_i}{\mathbf v_i\cdot\mathbf v_i}.$$
+<p>因此</p>
+$$c_1=\frac{6}{3}=2,\quad c_2=\frac{2}{2}=1,\quad c_3=\frac{6}{6}=1,$$
+<p>即 $\mathbf x=2\mathbf v_1+\mathbf v_2+\mathbf v_3$。代回验算，结果确为 $(4,2,0)$。</p>
+<p><strong>练习思考。</strong> $\mathbb R^3$ 中能否找到 4 个两两正交的非零向量？不能。根据定理，它们必须线性无关，但 $\mathbb R^3$ 中线性无关的向量最多只有 3 个。同理，$\mathbb R^n$ 中的非零正交集至多含 $n$ 个向量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

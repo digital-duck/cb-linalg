@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dependency In Linearly Dependent Sets | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dependency-in-linearly-dependent-sets">Dependency In Linearly Dependent Sets</h2>
+<p><strong>定义。</strong> 向量组 $\{v_1,\dots,v_k\}$ 线性相关，指存在<strong>不全为零</strong>的标量 $c_1,\dots,c_k$，使得</p>
+$$c_1v_1+c_2v_2+\cdots+c_kv_k=\mathbf 0.$$
+<p>这样的等式称为<strong>相关关系</strong>。它指明了"谁依赖谁"。</p>
+<p><strong>定理。</strong> 在某个相关关系中，若 $c_j\neq 0$，则 $v_j$ 可由其余向量线性表示；系数为零的向量无法通过该关系解出。</p>
+<p><strong>证明。</strong> 由 $c_j\neq0$，移项并除以 $c_j$：</p>
+$$v_j=-\sum_{i\neq j}\frac{c_i}{c_j}v_i.\qquad\blacksquare$$
+<p>注意："线性相关"只保证<strong>至少一个</strong>向量可被其余向量表示，并非每一个都可以。</p>
+<p><strong>例题。</strong> 设 $v_1=(1,0,0)$，$v_2=(0,1,0)$，$v_3=(2,3,0)$，$v_4=(0,0,1)$。哪些向量可由其余向量表示？</p>
+<p>解 $c_1v_1+c_2v_2+c_3v_3+c_4v_4=\mathbf 0$，逐分量得</p>
+$$c_1+2c_3=0,\quad c_2+3c_3=0,\quad c_4=0.$$
+<p>令 $c_3=t$，则 $(c_1,c_2,c_3,c_4)=t(-2,-3,1,0)$。取 $t=1$：</p>
+$$-2v_1-3v_2+v_3=\mathbf 0.$$
+<p>因此 $v_1,v_2,v_3$ 中每一个都可由其他向量表示，例如 $v_3=2v_1+3v_2$。而所有相关关系中都有 $c_4=0$，所以 $v_4$ 不能由其余向量表示。</p>
+<p><strong>解题应用：删去冗余向量而不缩小张成空间。</strong></p>
+<p>方法：找一个相关关系，任选系数非零的 $v_j$ 删去。由于 $v_j$ 可由其余向量表示，任何含 $v_j$ 的线性组合都能改写为不含它的组合，故张成空间不变。重复此步骤，直到向量组线性无关，即得张成空间的一组基（若只剩零向量，则删去后基为空集）。</p>
+<p>在上例中，可删去 $v_1$、$v_2$、$v_3$ 中任意一个。删去 $v_3$ 后，$\{v_1,v_2,v_4\}$ 线性无关，是 $\mathbb R^3$ 的一组基。但若删去 $v_4$，张成空间会从 $\mathbb R^3$ 缩小为 $xy$ 平面。</p>
+<p><strong>练习。</strong> 设 $u_1=(1,2)$，$u_2=(2,4)$，$u_3=(0,1)$。应删哪个向量才能保持张成 $\mathbb R^2$？</p>
+<p><strong>解答：</strong> 相关关系为 $2u_1-u_2+0u_3=\mathbf 0$。可删 $u_1$ 或 $u_2$，不可删 $u_3$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

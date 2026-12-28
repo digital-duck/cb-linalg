@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanning Sets And Dependence | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spanning-sets-and-dependence">Spanning Sets And Dependence</h2>
+<p><strong>定义。</strong> 设 $V$ 是数域 $F$ 上的向量空间。若 $V$ 中每个向量都能写成 $v_1,\dots,v_t$ 的线性组合，则称这组向量<strong>张成</strong> $V$。对向量 $u_1,\dots,u_s$，若存在不全为零的标量 $c_1,\dots,c_s$ 使 $c_1u_1+\cdots+c_su_s=0$，则称它们<strong>线性相关</strong>；否则称为线性无关。</p>
+<p><strong>定理。</strong> 若 $v_1,\dots,v_t$ 张成 $V$，且 $s>t$，则 $V$ 中任意 $s$ 个向量 $u_1,\dots,u_s$ 必线性相关。</p>
+<p><strong>证明。</strong> 由张成性，可写 $u_j=\sum_{i=1}^{t}a_{ij}v_i$。于是</p>
+$$\sum_{j=1}^{s}c_ju_j=\sum_{i=1}^{t}\Big(\sum_{j=1}^{s}a_{ij}c_j\Big)v_i .$$
+<p>只需让每个括号为零，即解齐次方程组 $Ac=0$，其中 $A=(a_{ij})$ 是 $t\times s$ 矩阵。未知数个数 $s$ 多于方程个数 $t$，必有自由变量，故存在非零解 $c$。$\qquad\blacksquare$</p>
+<p>直观地说，$t$ 个张成向量最多提供 $t$ 个“独立方向”，多出的向量必然重复利用某些方向。</p>
+<p><strong>例题。</strong> 多项式空间 $P_2$ 由 $1,x,x^2$ 张成，故下列四个多项式必线性相关：</p>
+$$p_1=1+x,\quad p_2=x+x^2,\quad p_3=1+x^2,\quad p_4=1+2x+3x^2.$$
+<p>为找出具体关系，设 $p_4=ap_1+bp_2+cp_3$，比较系数：</p>
+$$a+c=1,\qquad a+b=2,\qquad b+c=3.$$
+<p>解得 $a=0,\ b=2,\ c=1$，因此 $2p_2+p_3-p_4=0$。</p>
+<p><strong>解题应用。</strong></p>
+<p><em>问题 1：</em> 平面 $W=\{(x,y,z):x+y+z=0\}$ 中能否有三个线性无关的向量？</p>
+<p><em>解：</em> 令 $z=-x-y$，得 $(x,y,z)=x(1,0,-1)+y(0,1,-1)$。两个向量即可张成 $W$，所以 $W$ 中任意三个向量都线性相关，无需逐一计算。</p>
+<p><em>问题 2：</em> 证明有限维空间的任意两组基所含向量个数相同。</p>
+<p><em>解：</em> 设两组基分别有 $m$ 和 $n$ 个向量。第一组张成 $V$，第二组线性无关，由定理的逆否命题得 $n\le m$。交换两组的角色得 $m\le n$，故 $m=n$。这个公共的数就是 $V$ 的<strong>维数</strong>。</p>
+<p><strong>易错提醒：</strong> 定理的逆命题不成立。向量个数不超过 $t$，并不保证线性无关。例如在 $\mathbb{R}^2$ 中，$(1,1)$ 与 $(2,2)$ 只有两个向量，却仍然线性相关。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

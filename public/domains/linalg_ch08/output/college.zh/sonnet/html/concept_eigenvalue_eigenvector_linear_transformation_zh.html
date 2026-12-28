@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalue Eigenvector Linear Transformation | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="eigenvalue-eigenvector-linear-transformation">Eigenvalue Eigenvector Linear Transformation</h2>
+<h3 id="定义">定义</h3>
+<p>设 $V$ 是数域 $F$ 上的向量空间，$T:V\to V$ 是线性变换。若存在<strong>非零</strong>向量 $v\in V$ 和标量 $\lambda\in F$，使得</p>
+$$T(v)=\lambda v,$$
+<p>则称 $\lambda$ 为 $T$ 的<strong>特征值</strong>，$v$ 为对应的<strong>特征向量</strong>。几何上，$T$ 作用于 $v$ 后，结果仍落在 $v$ 张成的直线上，只是被缩放了 $\lambda$ 倍（$\lambda<0$ 时反向，$\lambda=0$ 时压缩为零向量）。集合 $E_\lambda=\ker(T-\lambda I)$ 是一个子空间，称为<strong>特征子空间</strong>。</p>
+<p><strong>定理</strong>：若 $V$ 是有限维的，$A$ 是 $T$ 在某组基下的矩阵，则 $\lambda\in F$ 是特征值当且仅当 $\det(A-\lambda I)=0$。</p>
+<p><strong>证明</strong>：$\lambda$ 是特征值 $\iff$ $(A-\lambda I)x=0$ 有非零解 $\iff$ $A-\lambda I$ 不可逆 $\iff$ $\det(A-\lambda I)=0$。$\qquad\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>设 $T(x,y)=(4x+y,\;2x+3y)$，求其特征值与特征向量。</p>
+<p>在标准基下 $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$，特征方程为</p>
+$$\det(A-\lambda I)=(4-\lambda)(3-\lambda)-2=(\lambda-5)(\lambda-2)=0.$$
+<li>$\lambda_1=5$：由 $-x+y=0$，取 $v_1=(1,1)$。</li>
+<li>$\lambda_2=2$：由 $2x+y=0$，取 $v_2=(1,-2)$。</li>
+<p>检验：$T(1,-2)=(2,-4)=2\,(1,-2)$。</p>
+<h3 id="解题应用-计算高次幂">解题应用：计算高次幂</h3>
+<p><strong>问题</strong>：求 $T^{10}(3,0)$。</p>
+<p>直接迭代十次很繁琐。由于 $v_1,v_2$ 构成一组基，可先分解：$(3,0)=2v_1+v_2$。又因 $T^n v=\lambda^n v$，再由线性性得</p>
+$$T^{10}(3,0)=2\cdot 5^{10}v_1+2^{10}v_2=(19532274,\;19529202).$$
+<p><strong>解题步骤</strong>：求特征值 → 求特征向量 → 将初始向量按特征基展开 → 各分量分别乘以 $\lambda^n$。此法要求特征向量能构成 $V$ 的一组基（即 $T$ <strong>可对角化</strong>）。</p>
+<p><strong>注意</strong>：并非每个变换都满足这一条件。例如平面上旋转 $90^\circ$ 的变换，特征方程为 $\lambda^2+1=0$，在 $\mathbb{R}$ 上没有特征值；但在 $\mathbb{C}$ 上有特征值 $\pm i$。</p>
+<p><strong>练习</strong>：在次数不超过 $2$ 的多项式空间上，求微分算子 $D(p)=p'$ 的特征值。（提示：比较 $p'$ 与 $\lambda p$ 的次数。答案：只有 $\lambda=0$，特征向量是非零常数多项式，因此 $D$ 不可对角化。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

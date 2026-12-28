@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inverse Of Invertible Transformation Is Linear | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inverse-of-invertible-transformation-is-linear">Inverse Of Invertible Transformation Is Linear</h2>
+<p><strong>定义与定理</strong></p>
+<p>设 $V,W$ 是同一数域 $F$ 上的向量空间，$T:V\to W$ 是线性变换。若存在映射 $T^{-1}:W\to V$，使得 $T^{-1}(T(v))=v$ 且 $T(T^{-1}(w))=w$ 对所有 $v\in V$、$w\in W$ 成立，则称 $T$ <strong>可逆</strong>。</p>
+<p><strong>定理</strong>：若线性变换 $T$ 可逆，则 $T^{-1}$ 也是线性变换。</p>
+<p><strong>证明</strong>：任取 $w_1,w_2\in W$ 和 $c\in F$，令 $v_1=T^{-1}(w_1)$，$v_2=T^{-1}(w_2)$。由 $T$ 的线性性，</p>
+$$T(cv_1+v_2)=cT(v_1)+T(v_2)=cw_1+w_2.$$
+<p>两边作用 $T^{-1}$，得</p>
+$$T^{-1}(cw_1+w_2)=cv_1+v_2=cT^{-1}(w_1)+T^{-1}(w_2).\qquad\blacksquare$$
+<p>关键思路是：先在定义域中构造向量，利用 $T$ 的线性性，再用 $T^{-1}$ “拉回”。</p>
+<p><strong>例题</strong></p>
+<p>设 $T(x,y)=(2x+y,\;x+y)$，求 $T^{-1}$。</p>
+<p>令 $u=2x+y$，$v=x+y$，解得 $x=u-v$，$y=-u+2v$，故</p>
+$$T^{-1}(u,v)=(u-v,\;-u+2v).$$
+<p>它的每个分量都是 $u,v$ 的一次齐次式，因此确实是线性的。用矩阵表示即</p>
+$$\begin{pmatrix}2&1\\1&1\end{pmatrix}^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}.$$
+<p><strong>解题应用</strong></p>
+<p>定理的实用价值在于：只要知道 $T^{-1}$ 在一组基上的值，就能由线性性求出任意向量的原像，不必每次重新解方程。</p>
+<p><strong>问题</strong>：在次数不超过 2 的多项式空间 $P_2$ 上，定义 $T(p)=p+p'$（已知它可逆）。求解 $p+p'=3x^2-x+4$。</p>
+<p><strong>第一步</strong>：求基 $\{1,x,x^2\}$ 的原像。直接验算可得</p>
+$$T^{-1}(1)=1,\quad T^{-1}(x)=x-1,\quad T^{-1}(x^2)=x^2-2x+2.$$
+<p><strong>第二步</strong>：利用 $T^{-1}$ 的线性性，</p>
+$$p=3(x^2-2x+2)-(x-1)+4\cdot 1=3x^2-7x+11.$$
+<p><strong>检验</strong>：$p+p'=(3x^2-7x+11)+(6x-7)=3x^2-x+4$。✓</p>
+<p><strong>练习</strong>：对同一个 $T$，求解 $p+p'=x^2+5$。先用线性组合写出答案，再代回原方程检验。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

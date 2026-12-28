@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composition Of Injective Transformations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="composition-of-injective-transformations">Composition Of Injective Transformations</h2>
+<p><strong>定义。</strong> 设 $U, V, W$ 是向量空间，$T: U \to V$ 与 $S: V \to W$ 是线性变换。复合变换 $S \circ T: U \to W$ 定义为 $(S\circ T)(\mathbf{u}) = S(T(\mathbf{u}))$，它仍是线性的。线性变换是<strong>单射</strong>（不同输入给出不同输出），当且仅当它的核只含零向量。</p>
+<p><strong>定理。</strong> 若 $T$ 与 $S$ 都是单射，则 $S \circ T$ 也是单射。</p>
+<p><strong>证明。</strong> 设 $\mathbf{u} \in \ker(S\circ T)$，即 $S(T(\mathbf{u})) = \mathbf{0}$。由于 $S$ 是单射，必有 $T(\mathbf{u}) = \mathbf{0}$；又由于 $T$ 是单射，必有 $\mathbf{u} = \mathbf{0}$。因此 $\ker(S\circ T) = \{\mathbf{0}\}$。$\blacksquare$</p>
+<p>证明的思路是“逐层剥离”：先用外层 $S$ 的单射性，再用内层 $T$ 的单射性。</p>
+<h3 id="例题">例题</h3>
+<p>设 $T(x,y) = (x,\ x+y,\ y)$，$S(a,b,c) = (a+b,\ b,\ a+c)$。判断 $S\circ T$ 是否为单射。</p>
+<li>$T(x,y)=\mathbf{0}$ 直接推出 $x=y=0$，故 $T$ 是单射。</li>
+<li>$S(a,b,c)=\mathbf{0}$ 推出 $b=0$，进而 $a=0$、$c=0$，故 $S$ 是单射。</li>
+<p>由定理，$S\circ T$ 是单射。直接验算：$(S\circ T)(x,y) = (2x+y,\ x+y,\ x+y)$。令其为零，前两个分量相减得 $x=0$，从而 $y=0$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题。</strong> $T$ 同上，$S_k(a,b,c) = (a+kc,\ b)$。当 $k$ 取何值时，$S_k\circ T$ 是单射？</p>
+<p><strong>分析。</strong> $S_k$ 从 $\mathbb{R}^3$ 映到 $\mathbb{R}^2$，由秩–零化度定理，它的核至少是一维的，所以 $S_k$ 绝不是单射，定理不能直接使用。但定理只给出<strong>充分条件</strong>，因此需要直接计算：</p>
+$$(S_k\circ T)(x,y) = (x+ky,\ x+y), \qquad \det\begin{pmatrix}1 & k\\ 1 & 1\end{pmatrix} = 1-k$$
+<p>所以 $S_k\circ T$ 是单射当且仅当 $k\neq 1$。</p>
+<p><strong>深入理解。</strong> 一般地，$S\circ T$ 是单射当且仅当 $T$ 是单射，且 $\ker S \cap \operatorname{Im} T = \{\mathbf{0}\}$。也就是说，$S$ 不必在整个 $V$ 上单射，只需不把 $T$ 的像中的非零向量压成零。例如当 $k=1$ 时，非零向量 $(1,0,-1) = T(1,-1)$ 恰好落在 $\ker S_1$ 中，单射性因此被破坏。</p>
+<p><strong>解题提示：</strong> 若已知 $S\circ T$ 是单射，可以断定内层 $T$ 是单射，但不能断定外层 $S$ 是单射。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Space Properties Matrices | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-space-properties-matrices">Vector Space Properties Matrices</h2>
+<p><strong>Definition.</strong> Let $M_{m\times n}$ be the set of all $m\times n$ real matrices, with entrywise addition $(A+B)_{ij}=a_{ij}+b_{ij}$ and scalar multiplication $(cA)_{ij}=c\,a_{ij}$. For all $A,B,C\in M_{m\times n}$ and all scalars $c,d\in\mathbb{R}$, ten properties hold:</p>
+<p>| Addition | Scalar multiplication | |---|---| | 1. $A+B\in M_{m\times n}$ (closure) | 6. $cA\in M_{m\times n}$ (closure) | | 2. $A+B=B+A$ | 7. $c(A+B)=cA+cB$ | | 3. $(A+B)+C=A+(B+C)$ | 8. $(c+d)A=cA+dA$ | | 4. $A+O=A$ (zero matrix $O$) | 9. $c(dA)=(cd)A$ | | 5. $A+(-A)=O$ | 10. $1A=A$ |</p>
+<p>These are the <strong>vector space axioms</strong>, so $M_{m\times n}$ is a vector space.</p>
+<p><strong>Why they hold.</strong> Each property reduces to a fact about real numbers, applied one entry at a time. For example, to prove property 7:</p>
+$$[c(A+B)]_{ij}=c(a_{ij}+b_{ij})=ca_{ij}+cb_{ij}=[cA+cB]_{ij}.$$
+<p>Both sides are $m\times n$ and agree in every entry, so they are equal.</p>
+<p><strong>Worked example.</strong> Solve $3(X+A)=X+B$ for $X$, where</p>
+$$A=\begin{bmatrix}1&0\\2&-1\end{bmatrix},\qquad B=\begin{bmatrix}7&4\\0&1\end{bmatrix}.$$
+<p>Distribute (property 7): $3X+3A=X+B$. Add $-X$ and $-3A$ to both sides, then regroup (properties 2–5): $2X=B-3A$. Multiply by $\tfrac12$ (properties 9 and 10):</p>
+$$X=\tfrac12(B-3A)=\tfrac12\begin{bmatrix}4&4\\-6&4\end{bmatrix}=\begin{bmatrix}2&2\\-3&2\end{bmatrix}.$$
+<p><strong>Problem-solving application.</strong> To decide whether a <em>subset</em> $W$ of $M_{m\times n}$ is itself a vector space (a <strong>subspace</strong>), you need not recheck all ten properties. The arithmetic rules are inherited, so verify only that $O\in W$ and that $W$ is closed under addition and scalar multiplication.</p>
+<li><strong>Symmetric matrices</strong> ($A^T=A$): $O^T=O$. If $A$ and $B$ are symmetric, then $(A+B)^T=A+B$ and $(cA)^T=cA$. This is a subspace.</li>
+<li><strong>Invertible $2\times2$ matrices:</strong> $O$ is not invertible, so this is not a subspace. Closure also fails, since $I+(-I)=O$.</li>
+<li><strong>Matrices with $\det A=0$</strong> ($2\times 2$): $O$ belongs, and scalar multiples stay in the set. However,</li>
+$$\begin{bmatrix}1&0\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\0&1\end{bmatrix}=I,\quad \det I=1.$$
+<p>Closure under addition fails, so this is not a subspace.</p>
+<p><strong>Strategy:</strong> test $O$ first, then look for a small counterexample, and write a general proof only if none appears. Note that matrix <em>multiplication</em> is not among the ten properties; in general, $AB\neq BA$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

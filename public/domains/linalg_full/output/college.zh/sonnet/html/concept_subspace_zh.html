@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subspace | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="subspace">Subspace</h2>
+<h3 id="定义">定义</h3>
+<p>设 $V$ 是数域 $F$ 上的向量空间，$W\subseteq V$。若 $W$ 在 $V$ 的<strong>同一套</strong>加法与标量乘法下本身也构成向量空间，则称 $W$ 为 $V$ 的<strong>子空间</strong>（subspace）。</p>
+<p>逐条验证全部向量空间公理很繁琐，下面的定理把工作压缩为三项。</p>
+<p><strong>定理 TSS（子空间判定）</strong>　$W\subseteq V$ 是子空间，当且仅当：</p>
+<li>$W\neq\varnothing$；</li>
+<li>若 $\mathbf{u},\mathbf{v}\in W$，则 $\mathbf{u}+\mathbf{v}\in W$；</li>
+<li>若 $\alpha\in F$ 且 $\mathbf{u}\in W$，则 $\alpha\mathbf{u}\in W$。</li>
+<p><strong>证明</strong>　必要性由向量空间的定义直接得到。充分性：交换律、结合律、分配律等对 $V$ 中所有向量成立，故在 $W$ 中自动成立。只需确认零向量与负向量仍在 $W$ 内：任取 $\mathbf{w}\in W$（条件 1），由条件 3 得 $0\mathbf{w}=\mathbf{0}\in W$，且 $(-1)\mathbf{w}=-\mathbf{w}\in W$。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>判断 $W=\{(x,y,z)\in\mathbb{R}^3 : x-2y+3z=0\}$ 是否为子空间。</p>
+<li><strong>非空</strong>：$(0,0,0)\in W$。</li>
+<li><strong>加法</strong>：设 $(x_1,y_1,z_1),(x_2,y_2,z_2)\in W$，则</li>
+$$(x_1+x_2)-2(y_1+y_2)+3(z_1+z_2)=0+0=0.$$
+<li><strong>标量乘法</strong>：$\alpha x-2\alpha y+3\alpha z=\alpha\cdot 0=0$。</li>
+<p>因此 $W$ 是子空间，几何上是一个过原点的平面。若把右端改为 $6$，零向量不满足方程，它就不是子空间。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>　$k$ 取何值时，$U=\{p\in P_2 : p(1)=k^2-4\}$ 是 $P_2$（次数不超过 2 的多项式空间）的子空间？并求 $U$ 的一组基。</p>
+<p><strong>第一步：用零向量筛选。</strong> 子空间必含零多项式，故须 $0=k^2-4$，即 $k=\pm 2$。</p>
+<p><strong>第二步：验证充分性。</strong> 此时条件为 $p(1)=0$。零多项式在 $U$ 中；若 $p,q\in U$，则 $(p+q)(1)=0$，$(\alpha p)(1)=\alpha p(1)=0$。故 $U$ 是子空间。</p>
+<p><strong>第三步：求基。</strong> 令 $p(t)=a+bt+ct^2$，由 $a+b+c=0$ 得</p>
+$$p(t)=b(t-1)+c(t^2-1).$$
+<p>$t-1$ 与 $t^2-1$ 张成 $U$ 且线性无关，所以它们是一组基，$\dim U=2$。</p>
+<p><strong>解题提醒</strong>　不含零向量可立即否定；但含零向量并不足够。例如 $\{(x,y):xy=0\}$（两条坐标轴之并）含原点，也对标量乘法封闭，然而 $(1,0)+(0,1)=(1,1)$ 不在其中，因此不是子空间。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

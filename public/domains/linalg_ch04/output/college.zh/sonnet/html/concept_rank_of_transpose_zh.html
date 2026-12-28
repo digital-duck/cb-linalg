@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rank Of Transpose | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rank-of-transpose">Rank Of Transpose</h2>
+<p><strong>定义与定理</strong></p>
+<p>矩阵 $A$ 的<strong>列秩</strong>是其列空间 $\mathrm{Col}(A)$ 的维数，<strong>行秩</strong>是其行空间 $\mathrm{Row}(A)$ 的维数。</p>
+<p><strong>定理：</strong> 对任意 $m\times n$ 矩阵 $A$，有 $\operatorname{rank}(A^{T})=\operatorname{rank}(A)$，即行秩等于列秩。</p>
+<p><strong>证明：</strong> 设 $A$ 的列秩为 $r$。取列空间的一组基，作为 $m\times r$ 矩阵 $C$ 的各列。$A$ 的每一列都是这组基的线性组合，因此存在 $r\times n$ 矩阵 $R$，使得 $A=CR$。换一个角度看这个乘积：$A$ 的每一行都是 $R$ 的 $r$ 个行的线性组合，所以行秩 $\le r=$ 列秩。对 $A^{T}$ 应用同一结论，得列秩 $\le$ 行秩。两者因此相等。$\qquad\blacksquare$</p>
+<p>注意：$\mathrm{Row}(A)\subseteq\mathbb{R}^{n}$，而 $\mathrm{Col}(A)\subseteq\mathbb{R}^{m}$。二者<strong>维数相同</strong>，但一般不是同一个空间。</p>
+<p><strong>例题</strong></p>
+<p>求下面矩阵的秩，并从行、列两个方向验证：</p>
+$$A=\begin{pmatrix}1&2&0&1\\2&4&1&4\\3&6&1&5\end{pmatrix}$$
+<p><strong>看行：</strong> $r_3=r_1+r_2$，而 $r_1,r_2$ 不成比例，故行秩为 $2$。</p>
+<p><strong>看列：</strong> 记各列为 $c_1,\dots,c_4$，则 $c_2=2c_1$，$c_4=c_1+2c_3$，而 $c_1,c_3$ 线性无关，故列秩也为 $2$。</p>
+<p>因此 $\operatorname{rank}(A)=\operatorname{rank}(A^{T})=2$。实际计算时，哪个方向更容易看出相关性，就从哪个方向入手。</p>
+<p><strong>解题应用</strong></p>
+<p>由秩–零化度定理及 $\operatorname{rank}(A^{T})=r$，可得</p>
+$$\dim N(A)=n-r,\qquad \dim N(A^{T})=m-r.$$
+<p><strong>问题 1：</strong> $5\times 8$ 矩阵 $B$ 的方程组 $B\mathbf{x}=\mathbf{0}$ 解空间为 $4$ 维。$B\mathbf{x}=\mathbf{b}$ 是否对每个 $\mathbf{b}\in\mathbb{R}^5$ 都有解？</p>
+<p><strong>解：</strong> $r=8-4=4$，所以 $\dim N(B^{T})=5-4=1$。列空间只有 $4$ 维，填不满 $\mathbb{R}^5$，因此<strong>并非</strong>总有解。</p>
+<p><strong>问题 2：</strong> 对例题中的 $A$，哪些 $\mathbf{b}$ 使 $A\mathbf{x}=\mathbf{b}$ 有解？</p>
+<p><strong>解：</strong> $\dim N(A^{T})=3-2=1$。由 $r_1+r_2-r_3=\mathbf{0}$ 知 $\mathbf{y}=(1,1,-1)^{T}$ 是 $N(A^{T})$ 的基。列空间与 $N(A^{T})$ 正交，且维数互补，所以方程组有解当且仅当 $\mathbf{y}^{T}\mathbf{b}=0$，即</p>
+$$b_3=b_1+b_2.$$
+<p>这样无需对每个 $\mathbf{b}$ 重新做消元，只要检验一个等式即可。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

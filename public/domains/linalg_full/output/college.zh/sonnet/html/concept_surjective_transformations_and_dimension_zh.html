@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surjective Transformations And Dimension | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="surjective-transformations-and-dimension">Surjective Transformations And Dimension</h2>
+<p><strong>定义。</strong> 设 $T:V\to W$ 是线性变换。如果对每个 $\mathbf w\in W$，都存在 $\mathbf v\in V$ 使得 $T(\mathbf v)=\mathbf w$，则称 $T$ 是<strong>满射</strong>，即值域 $\operatorname{Im}T=W$。</p>
+<p><strong>定理。</strong> 设 $V$ 是有限维向量空间。若 $T:V\to W$ 是满射线性变换，则 $\dim V\ge\dim W$。</p>
+<p><strong>证明。</strong> 由秩–零化度定理，</p>
+$$\dim V=\dim(\ker T)+\dim(\operatorname{Im}T).$$
+<p>满射意味着 $\operatorname{Im}T=W$，而 $\dim(\ker T)\ge 0$，因此</p>
+$$\dim V=\dim(\ker T)+\dim W\ge\dim W.\qquad\blacksquare$$
+<p>直观地说，线性变换不能“凭空创造”维度：输出中每个独立的方向，都需要输入中至少一个独立的方向来产生。</p>
+<h3 id="例题">例题</h3>
+<p>设 $T:\mathbb R^3\to\mathbb R^2$，$T(x,y,z)=(x+y,\;y-z)$。证明 $T$ 是满射，并求 $\dim(\ker T)$。</p>
+<p><strong>解。</strong> 任取 $(a,b)\in\mathbb R^2$。令 $z=0$，$y=b$，$x=a-b$，则 $T(a-b,b,0)=(a,b)$，所以 $T$ 是满射。由秩–零化度定理，</p>
+$$\dim(\ker T)=3-2=1.$$
+<p>直接验证：$T(x,y,z)=(0,0)$ 给出 $x=-y$，$z=y$，故 $\ker T=\operatorname{span}\{(-1,1,1)\}$，确实是一维的。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>策略一：用逆否命题排除满射。</strong> 若 $\dim V<\dim W$，则任何线性变换 $T:V\to W$ 都不是满射。</p>
+<p>例如，是否存在从次数不超过 2 的多项式空间 $P_2$ 到 $2\times2$ 矩阵空间 $M_{2\times2}$ 的满射线性变换？由于 $\dim P_2=3<4=\dim M_{2\times2}$，答案是不存在，无需尝试任何具体公式。</p>
+<p><strong>策略二：判断方程组的可解性。</strong> 设 $A$ 是 $m\times n$ 矩阵。“对每个 $\mathbf b\in\mathbb R^m$，方程 $A\mathbf x=\mathbf b$ 都有解”等价于映射 $\mathbf x\mapsto A\mathbf x$ 是满射。因此必须有 $n\ge m$：未知数少于方程个数时，总有某个 $\mathbf b$ 使方程组无解。</p>
+<p><strong>常见错误：逆命题不成立。</strong> $\dim V\ge\dim W$ 只是满射的必要条件，而非充分条件。例如零变换 $T:\mathbb R^3\to\mathbb R^2$ 满足 $3\ge2$，却不是满射。要证明满射，应验证 $\operatorname{rank}T=\dim W$。</p>
+<p><strong>练习。</strong> 若 $T:\mathbb R^7\to\mathbb R^4$ 的核为 3 维，$T$ 是否为满射？（提示：$\operatorname{rank}T=7-3=4$，所以是。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

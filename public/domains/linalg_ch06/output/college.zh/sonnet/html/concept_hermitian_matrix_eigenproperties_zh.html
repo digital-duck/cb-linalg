@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermitian Matrix Eigenproperties | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hermitian-matrix-eigenproperties">Hermitian Matrix Eigenproperties</h2>
+<p><strong>定义。</strong> 若复方阵 $A$ 等于自身的共轭转置，即 $A^\dagger=A$（其中 $A^\dagger=\overline{A}^{\mathsf T}$），则称 $A$ 为<strong>厄米矩阵</strong>（Hermitian matrix）。实对称矩阵是它的特例。复向量的内积定义为 $\langle x,y\rangle=x^\dagger y$。</p>
+<p><strong>定理。</strong> 厄米矩阵的特征值都是实数，且属于不同特征值的特征向量相互正交。</p>
+<p><strong>证明。</strong> 设 $Av=\lambda v$，$v\neq 0$。左乘 $v^\dagger$ 得 $v^\dagger Av=\lambda v^\dagger v$。由于 $\overline{v^\dagger Av}=v^\dagger A^\dagger v=v^\dagger Av$，左边是实数；又 $v^\dagger v>0$，故 $\lambda\in\mathbb R$。</p>
+<p>再设 $Au=\mu u$，且 $\mu\neq\lambda$。用两种方式计算 $u^\dagger Av$：</p>
+$$u^\dagger Av=\lambda u^\dagger v,\qquad u^\dagger Av=(Au)^\dagger v=\mu u^\dagger v$$
+<p>第二式用到了 $\mu$ 为实数。两式相减得 $(\lambda-\mu)u^\dagger v=0$，因此 $u^\dagger v=0$。$\qquad\blacksquare$</p>
+<p><strong>例题。</strong> 求下列矩阵的特征值与特征向量：</p>
+$$A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$$
+<p>特征方程为 $\lambda^2-5\lambda+4=0$，所以 $\lambda_1=1$，$\lambda_2=4$，均为实数。分别解 $(A-\lambda I)v=0$，得</p>
+$$v_1=\begin{pmatrix}-1+i\\1\end{pmatrix},\qquad v_2=\begin{pmatrix}1\\1+i\end{pmatrix}$$
+<p>检验正交性（注意第一个向量要取共轭）：</p>
+$$v_1^\dagger v_2=(-1-i)(1)+(1)(1+i)=0$$
+<p><strong>解题应用：量子测量。</strong> 在量子力学中，可观测量用厄米矩阵表示，特征值就是可能的测量结果。设系统状态为 $\psi=(1,0)^{\mathsf T}$，测量 $A$ 会得到什么？</p>
+<p><strong>第一步：</strong> 将特征向量归一化。$\|v_1\|=\|v_2\|=\sqrt3$，令 $q_k=v_k/\sqrt3$。</p>
+<p><strong>第二步：</strong> 利用正交性直接求展开系数 $c_k=q_k^\dagger\psi$，无需解方程组：</p>
+$$c_1=\frac{-1-i}{\sqrt3},\qquad c_2=\frac{1}{\sqrt3}$$
+<p><strong>第三步：</strong> 测得 $\lambda_k$ 的概率为 $|c_k|^2$，因此得到 $1$ 的概率是 $2/3$，得到 $4$ 的概率是 $1/3$。</p>
+<p><strong>第四步：</strong> 期望值为 $1\cdot\frac23+4\cdot\frac13=2$，与直接计算 $\psi^\dagger A\psi=2$ 一致。</p>
+<p><strong>推广。</strong> 即使特征值有重复，厄米矩阵仍存在一组标准正交的特征向量基（谱定理），从而 $A=Q\Lambda Q^\dagger$，且 $A^n=Q\Lambda^nQ^\dagger$。注意：同一特征值的任选两个特征向量未必正交，必要时需用 Gram–Schmidt 方法正交化。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

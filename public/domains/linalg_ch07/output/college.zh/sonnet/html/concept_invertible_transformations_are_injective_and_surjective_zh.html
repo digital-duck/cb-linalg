@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invertible Transformations Are Injective And Surjective | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="invertible-transformations-are-injective-and-surjective">Invertible Transformations Are Injective And Surjective</h2>
+<h3 id="定义与定理">定义与定理</h3>
+<p>设 $T:V\to W$ 是线性变换。若存在映射 $S:W\to V$，使得 $S\circ T=I_V$ 且 $T\circ S=I_W$，则称 $T$ <strong>可逆</strong>，并记 $S=T^{-1}$。</p>
+<p><strong>定理：</strong> $T$ 可逆当且仅当 $T$ 既是单射又是满射。</p>
+<p><strong>证明（⇒）：</strong> 设 $T$ 可逆。</p>
+<li><strong>单射：</strong> 若 $T(\mathbf u)=T(\mathbf v)$，两边作用 $T^{-1}$，得 $\mathbf u=\mathbf v$。</li>
+<li><strong>满射：</strong> 任取 $\mathbf w\in W$，有 $T(T^{-1}\mathbf w)=\mathbf w$，故 $\mathbf w$ 有原像。</li>
+<p><strong>（⇐）：</strong> 设 $T$ 是双射，则每个 $\mathbf w\in W$ 恰有一个原像，记为 $S(\mathbf w)$，于是 $S\circ T=I_V$，$T\circ S=I_W$。还需验证 $S$ 是线性的：由 $T$ 的线性性，</p>
+$$T\big(aS(\mathbf w_1)+bS(\mathbf w_2)\big)=a\mathbf w_1+b\mathbf w_2.$$
+<p>因此 $S(a\mathbf w_1+b\mathbf w_2)=aS(\mathbf w_1)+bS(\mathbf w_2)$。$\qquad\blacksquare$</p>
+<p>直观地说，单射保证输入信息不丢失，满射保证每个目标都能达到。</p>
+<h3 id="例题">例题</h3>
+<p>判断 $T(x,y)=(2x+y,\;x+y)$ 是否可逆，若可逆，求其逆。</p>
+<p><strong>解：</strong></p>
+<li><strong>单射：</strong> 解 $T(x,y)=(0,0)$，只有 $x=y=0$，即 $\ker T=\{\mathbf 0\}$。对线性变换而言，这等价于单射。</li>
+<li><strong>满射：</strong> 任取 $(u,v)$，解方程组 $2x+y=u,\ x+y=v$，得 $x=u-v,\ y=2v-u$。解总是存在。</li>
+<p>所以 $T$ 可逆，且 $T^{-1}(u,v)=(u-v,\;2v-u)$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>令 $P_n$ 表示次数不超过 $n$ 的多项式空间。考察求导 $D:P_2\to P_1$ 与积分 $J:P_1\to P_2$，其中 $J(p)(x)=\int_0^x p(t)\,dt$。</p>
+<li>$D$ 是满射，但 $D(1)=D(2)=0$，不是单射，故不可逆。</li>
+<li>$J$ 是单射，但 $J(p)(0)=0$，常数 $1$ 没有原像，不是满射，故不可逆。</li>
+<p>注意 $D\circ J=I_{P_1}$，但 $J\circ D\neq I_{P_2}$。可见<strong>只验证一个方向的复合并不足以说明可逆</strong>。</p>
+<p><strong>解题捷径：</strong> 若 $\dim V=\dim W<\infty$，由秩-零化度定理</p>
+$$\dim V=\dim\ker T+\dim\operatorname{im}T$$
+<p>可知单射、满射、可逆三者等价，只需验证 $\ker T=\{\mathbf 0\}$。若 $\dim V\neq\dim W$（均有限），则 $T$ 一定不可逆。</p>
+<p><strong>练习：</strong> $T:\mathbb R^2\to\mathbb R^2$，$T(x,y)=(x+ky,\;kx+4y)$。当 $k$ 取何值时 $T$ 不可逆？（提示：令行列式 $4-k^2=0$，得 $k=\pm2$；请分别写出一个非零的核向量。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

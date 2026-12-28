@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Multiplication Properties | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="矩陣乘法的性質">矩陣乘法的性質</h2>
+<p><strong>定義。</strong> 設 $A\in\mathbb{C}^{m\times n}$、$B\in\mathbb{C}^{n\times p}$，則 $(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}$。向量內積記為 $\langle x,y\rangle=y^<em>x$，其中<strong>伴隨</strong> $A^</em>=\overline{A}^{T}$（共軛轉置）。</p>
+<p><strong>定理。</strong> 在尺寸相容的前提下，$c$ 為純量：</p>
+<li>零矩陣與單位矩陣：$A0=0$，$0A=0$，$I_mA=A=AI_n$。</li>
+<li>分配律：$A(B+C)=AB+AC$，$(A+B)C=AC+BC$。</li>
+<li>純量：$c(AB)=(cA)B=A(cB)$。</li>
+<li>結合律：$(AB)C=A(BC)$。</li>
+<li>共軛與轉置：$\overline{AB}=\overline{A}\,\overline{B}$，$(AB)^T=B^TA^T$，$(AB)^<em>=B^</em>A^*$。</li>
+<li>內積：$\langle Ax,y\rangle=\langle x,A^*y\rangle$。</li>
+<p><strong>結合律證明。</strong></p>
+$$((AB)C)_{ij}=\sum_{l}\Big(\sum_k a_{ik}b_{kl}\Big)c_{lj}=\sum_k a_{ik}\Big(\sum_l b_{kl}c_{lj}\Big)=(A(BC))_{ij}$$
+<p>關鍵在於有限和可以交換次序。</p>
+<p><strong>伴隨性質證明。</strong> 先看轉置：$((AB)^T)_{ij}=\sum_k a_{jk}b_{ki}=(B^TA^T)_{ij}$。再取共軛得 $(AB)^<em>=B^</em>A^<em>$。因此 $\langle Ax,y\rangle=y^</em>Ax=(A^<em>y)^</em>x=\langle x,A^*y\rangle$。</p>
+<p><strong>注意：</strong> 一般而言 $AB\neq BA$，且 $AB=0$ 不代表 $A=0$ 或 $B=0$。</p>
+<p><strong>例題。</strong> 令 $A=\begin{pmatrix}1&i\\0&2\end{pmatrix}$，$x=\begin{pmatrix}1\\1\end{pmatrix}$，$y=\begin{pmatrix}i\\1\end{pmatrix}$。驗證性質 6。</p>
+<li>$Ax=(1+i,\;2)^T$，故 $\langle Ax,y\rangle=(-i)(1+i)+1\cdot 2=3-i$。</li>
+<li>$A^<em>=\begin{pmatrix}1&0\\-i&2\end{pmatrix}$，故 $A^</em>y=(i,\;3)^T$。</li>
+<li>$\langle x,A^*y\rangle=\overline{i}\cdot1+3\cdot1=3-i$。✓</li>
+<p><strong>解題應用一：降低運算量。</strong> 設 $A,B$ 為 $n\times n$ 矩陣，$v$ 為 $n$ 維向量，欲求 $ABv$。</p>
+<li>$(AB)v$：矩陣相乘需 $n^3$ 次純量乘法，再加 $n^2$ 次，複雜度 $O(n^3)$。</li>
+<li>$A(Bv)$：僅需 $2n^2$ 次，複雜度 $O(n^2)$。</li>
+<p>結合律保證兩者結果相同。當 $n=1000$ 時，運算量相差約 500 倍。</p>
+<p><strong>解題應用二：證明長度非負。</strong> 對任意 $A$ 與 $x$：</p>
+$$\langle A^*Ax,x\rangle=\langle Ax,Ax\rangle=\|Ax\|^2\ge 0$$
+<p>由此可知 $A^<em>Ax=0$ 若且唯若 $Ax=0$。這是最小平方法中正規方程 $A^</em>Ax=A^*b$ 理論的基礎。</p>
+<p><strong>練習。</strong> 證明 $A^<em>A$ 是厄米特矩陣。提示：利用 $(AB)^</em>=B^<em>A^</em>$ 與 $(A^<em>)^</em>=A$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

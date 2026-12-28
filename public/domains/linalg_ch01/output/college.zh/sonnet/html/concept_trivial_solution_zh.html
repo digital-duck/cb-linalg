@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivial Solution | Linalg Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="trivial-solution">Trivial Solution</h2>
+<p><strong>定义。</strong> 常数项全为零的线性方程组称为<strong>齐次线性方程组</strong>，记作 $A\mathbf{x}=\mathbf{0}$，其中 $A$ 是 $m\times n$ 矩阵。解 $x_1=x_2=\cdots=x_n=0$（即 $\mathbf{x}=\mathbf{0}$）称为<strong>平凡解</strong>（trivial solution）。至少有一个分量不为零的解称为<strong>非平凡解</strong>。</p>
+<p><strong>定理。</strong> 齐次方程组总有平凡解，因此一定相容。并且下列命题等价：</p>
+<li>方程组只有平凡解；</li>
+<li>$\operatorname{rank}(A)=n$（没有自由变量）；</li>
+<li>$A$ 的列向量线性无关。</li>
+<p>当 $A$ 为方阵时，它们还等价于 $\det A\neq 0$。</p>
+<p><strong>证明要点。</strong> 因为 $A\mathbf{0}=\mathbf{0}$，平凡解必然存在。自由变量的个数为 $n-\operatorname{rank}(A)$，所以解唯一当且仅当 $\operatorname{rank}(A)=n$。又因为 $A\mathbf{x}=x_1\mathbf{a}_1+\cdots+x_n\mathbf{a}_n$（$\mathbf{a}_i$ 为 $A$ 的列），“只有平凡解”正是线性无关的定义。</p>
+<p><strong>推论。</strong> 若 $m<n$（方程个数少于未知数个数），则 $\operatorname{rank}(A)\le m<n$，必有非平凡解。</p>
+<h3 id="例题">例题</h3>
+<p>解方程组</p>
+$$\begin{cases}x_1+2x_2=0\\3x_1+4x_2=0\end{cases}$$
+<p>用第二个方程减去第一个方程的 3 倍，得 $-2x_2=0$。故 $x_2=0$，回代得 $x_1=0$。这里 $\operatorname{rank}(A)=2=n$，所以只有平凡解。几何上，两条直线都过原点且不重合，原点是唯一交点。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $k$ 取何值时，下列方程组有非平凡解？</p>
+$$\begin{cases}x_1+x_2+x_3=0\\x_1+2x_2+3x_3=0\\x_1+3x_2+kx_3=0\end{cases}$$
+<p><strong>思路：</strong> 平凡解总是存在，所以问题不是“有没有解”，而是“解是否唯一”。系数矩阵是方阵，可令行列式为零：</p>
+$$\det A=k-5=0\quad\Longrightarrow\quad k=5$$
+<p><strong>求出解：</strong> 当 $k=5$ 时，消元得 $x_1+x_2+x_3=0$ 和 $x_2+2x_3=0$。令 $x_3=t$，则</p>
+$$\mathbf{x}=t\,(1,-2,1)^{\mathsf T},\quad t\in\mathbb{R}$$
+<p>取 $t=0$ 得到平凡解，取 $t\neq0$ 得到非平凡解。当 $k\neq5$ 时，只有平凡解。</p>
+<p><strong>应用提示：</strong> 判断向量组是否线性无关时，把这些向量作为 $A$ 的列，再检查 $A\mathbf{x}=\mathbf{0}$ 是否只有平凡解。例如上面的结果说明：向量 $(1,1,1)^{\mathsf T}$、$(1,2,3)^{\mathsf T}$、$(1,3,k)^{\mathsf T}$ 线性相关当且仅当 $k=5$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch1: Systems of Linear Equations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

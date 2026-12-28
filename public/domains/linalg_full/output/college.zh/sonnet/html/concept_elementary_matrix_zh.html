@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elementary Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="elementary-matrix">Elementary Matrix</h2>
+<p><strong>定义。</strong> 对单位矩阵 $I_n$ 做<strong>一次</strong>初等行变换，得到的矩阵称为<strong>初等矩阵</strong>。它共有三类（$i\neq j$）：</p>
+<p>| 类型 | 行变换 | 逆矩阵对应的变换 | 行列式 | |---|---|---|---| | 对换 $P_{ij}$ | $R_i\leftrightarrow R_j$ | 再对换一次 | $-1$ | | 倍乘 $D_i(c)$，$c\neq 0$ | $R_i\to cR_i$ | $R_i\to \frac1c R_i$ | $c$ | | 倍加 $E_{ij}(k)$ | $R_i\to R_i+kR_j$ | $R_i\to R_i-kR_j$ | $1$ |</p>
+<p><strong>定理。</strong> 设 $A$ 为 $n\times m$ 矩阵，$E$ 是对 $I_n$ 做行变换 $e$ 所得的初等矩阵，则 $EA=e(A)$。</p>
+<p><strong>证明。</strong> $EA$ 的第 $r$ 行等于 $\sum_s E_{rs}\,(A\text{ 的第 }s\text{ 行})$，即以 $E$ 的第 $r$ 行为系数，对 $A$ 的各行作线性组合。$E$ 的各行记录了 $e$ 如何组合 $I_n$ 的行，因此同样的组合作用于 $A$，结果就是 $e(A)$。$\blacksquare$</p>
+<p>注意必须<strong>左乘</strong>；右乘 $AE$ 执行的是列变换。</p>
+<p><strong>例题。</strong> 设 $A=\begin{pmatrix}1&2\\3&7\end{pmatrix}$。先做 $R_2\to R_2-3R_1$：</p>
+$$E_1=\begin{pmatrix}1&0\\-3&1\end{pmatrix},\qquad E_1A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$$
+<p>再做 $R_1\to R_1-2R_2$：</p>
+$$E_2=\begin{pmatrix}1&-2\\0&1\end{pmatrix},\qquad E_2E_1A=I$$
+<p><strong>解题应用：求逆与分解。</strong> 由 $E_2E_1A=I$ 可直接读出</p>
+$$A^{-1}=E_2E_1=\begin{pmatrix}7&-2\\-3&1\end{pmatrix}$$
+<p>注意顺序：<strong>先做的变换写在最右边</strong>。两边依次左乘逆矩阵，还可将 $A$ 分解为</p>
+$$A=E_1^{-1}E_2^{-1}=\begin{pmatrix}1&0\\3&1\end{pmatrix}\begin{pmatrix}1&2\\0&1\end{pmatrix}$$
+<p>这正是 $A$ 的 LU 分解。</p>
+<p>于是解 $A\mathbf{x}=\mathbf{b}$，例如 $\mathbf{b}=(4,\,15)^T$，只需对 $\mathbf{b}$ 施行同样的两步：$(4,15)\to(4,3)\to(-2,3)$，故 $\mathbf{x}=(-2,\,3)^T$。</p>
+<p>一般地，方阵 $A$ 可逆当且仅当它能表示为若干初等矩阵的乘积。实际计算时，对增广矩阵 $[A\mid I]$ 做行化简，得到 $[I\mid A^{-1}]$；若左侧出现全零行，则 $A$ 不可逆。</p>
+<p><strong>练习。</strong> 用上表中的行列式和乘积法则 $\det(MN)=\det M\det N$，说明一个矩阵经对换一次、某行乘以 $5$、再做一次倍加后，行列式变为原来的多少倍。（答案：$-5$ 倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

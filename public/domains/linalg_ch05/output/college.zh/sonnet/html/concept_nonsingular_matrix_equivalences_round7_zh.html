@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonsingular Matrix Equivalences Round7 | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nonsingular-matrix-equivalences-round7">Nonsingular Matrix Equivalences Round7</h2>
+<p><strong>定义与定理。</strong> 设 $A$ 为 $n\times n$ 矩阵。若存在矩阵 $A^{-1}$ 使 $AA^{-1}=A^{-1}A=I$，则称 $A$ <strong>非奇异</strong>（可逆）。以下命题等价，即同时成立或同时不成立：</p>
+<li>$A$ 非奇异；</li>
+<li>$A\mathbf{x}=\mathbf{0}$ 只有零解；</li>
+<li>$\operatorname{rank}A=n$，即 $A$ 的列向量线性无关；</li>
+<li>$A$ 的行最简形为 $I$；</li>
+<li>对任意 $\mathbf{b}$，$A\mathbf{x}=\mathbf{b}$ 有唯一解；</li>
+<li>$\det A\neq 0$。</li>
+<p><strong>证明（4 ⇔ 6）。</strong> 设 $R$ 是 $A$ 的行最简形。三种初等行变换分别使行列式乘以 $-1$、乘以非零常数 $c$、保持不变，因此 $\det R=\alpha\det A$，其中 $\alpha\neq 0$。若 $R=I$，则 $\det R=1$，故 $\det A\neq0$；若 $R\neq I$，则方阵 $R$ 必有零行，$\det R=0$，故 $\det A=0$。$\blacksquare$</p>
+<p><strong>例题。</strong> $k$ 取何值时，下面的矩阵非奇异？</p>
+$$A=\begin{pmatrix}k&2&0\\2&k&0\\1&1&1\end{pmatrix}$$
+<p>沿第三列展开：</p>
+$$\det A=1\cdot(k^2-4)=(k-2)(k+2)$$
+<p>因此当且仅当 $k\neq\pm2$ 时，$A$ 非奇异。此时无需再做行化简，即可断定其列向量线性无关，且每个方程组 $A\mathbf{x}=\mathbf{b}$ 都有唯一解。</p>
+<p>当 $k=-2$ 时，可验证 $\mathbf{x}=(1,1,-2)^T$ 满足 $A\mathbf{x}=\mathbf{0}$，这个非零解印证了 $A$ 是奇异的。</p>
+<p><strong>解题应用。</strong> 当 $k=2$ 时，分别讨论 $\mathbf{b}=(2,2,0)^T$ 与 $\mathbf{b}=(2,0,0)^T$ 时方程组的解。</p>
+<p>由于 $\det A=0$，不能使用 $A^{-1}$ 或克拉默法则，应回到方程组本身：</p>
+$$2x_1+2x_2=b_1,\quad 2x_1+2x_2=b_2,\quad x_1+x_2+x_3=b_3$$
+<li>若 $\mathbf{b}=(2,2,0)^T$：得 $x_1+x_2=1$，$x_3=-1$。解为 $(t,\,1-t,\,-1)^T$，$t\in\mathbb{R}$，有无穷多个。</li>
+<li>若 $\mathbf{b}=(2,0,0)^T$：前两式要求 $x_1+x_2$ 同时等于 $1$ 和 $0$，故无解。</li>
+<p><strong>要点。</strong> $\det A\neq0$ 保证唯一解；$\det A=0$ 只说明“并非对每个 $\mathbf{b}$ 都有唯一解”，究竟是无解还是有无穷多解，还须借助行化简判断。另外，这些等价关系只适用于方阵，因为非方阵没有行列式。</p>
+<p><strong>练习。</strong> 求使向量 $(1,0,t)^T$、$(1,1,0)^T$、$(0,1,1)^T$ 线性相关的 $t$。（提示：令以它们为列的矩阵行列式为零；答案为 $t=-1$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

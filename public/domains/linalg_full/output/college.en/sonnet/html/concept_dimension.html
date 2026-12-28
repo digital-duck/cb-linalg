@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimension | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dimension">Dimension</h2>
+<p><strong>Definition.</strong> Let $V$ be a vector space over a field $F$. A <strong>basis</strong> is a linearly independent set that spans $V$. The <strong>dimension</strong> of $V$, written $\dim V$, is the number of vectors in a basis. If $V$ has no finite basis, it is <strong>infinite-dimensional</strong>. By convention, $\dim\{\mathbf{0}\} = 0$, since the empty set is its basis.</p>
+<p>This definition makes sense only if all bases have the same size.</p>
+<p><strong>Theorem.</strong> Any two bases of a finitely spanned vector space have the same number of elements.</p>
+<p><strong>Proof.</strong> The Steinitz exchange lemma states that if $m$ vectors are linearly independent and $n$ vectors span $V$, then $m \le n$. Let $B_1$ and $B_2$ be bases with sizes $m$ and $n$. Since $B_1$ is independent and $B_2$ spans, $m \le n$. Swapping their roles gives $n \le m$. Hence $m = n$. $\blacksquare$</p>
+<p>Familiar cases include $\dim \mathbb{R}^n = n$ and $\dim P_n = n+1$, where $P_n$ is the space of polynomials of degree at most $n$, with basis $1, x, \dots, x^n$. The space of <em>all</em> polynomials is infinite-dimensional.</p>
+<p><strong>Worked example.</strong> Find the dimension of</p>
+$$W = \{(x,y,z,w) \in \mathbb{R}^4 : x+y-z=0,\; w=2x\}.$$
+<p>Solve the constraints: $z = x+y$ and $w = 2x$, with $x$ and $y$ free. Then</p>
+$$(x,y,z,w) = x(1,0,1,2) + y(0,1,1,0).$$
+<p>These two vectors span $W$. Neither is a multiple of the other, so they are independent. Therefore $\dim W = 2$: a plane inside four-dimensional space.</p>
+<p><strong>Problem-solving application.</strong> Dimension often replaces half the work. If $\dim V = n$, then any $n$ linearly independent vectors automatically form a basis, as do any $n$ spanning vectors.</p>
+<p><em>Problem:</em> Is $\{1,\; 1+x,\; (1+x)^2\}$ a basis of $P_2$?</p>
+<p><em>Solution:</em> There are 3 vectors and $\dim P_2 = 3$, so checking independence is enough. Suppose</p>
+$$a + b(1+x) + c(1+x)^2 = 0.$$
+<p>The $x^2$ coefficient gives $c=0$. The $x$ coefficient, $b+2c$, then gives $b=0$, and the constant term gives $a=0$. The set is therefore a basis.</p>
+<p>The same counting gives quick impossibility results: 4 vectors in $P_2$ must be dependent, and 2 vectors can never span it.</p>
+<p>For an $m \times n$ matrix $A$, the <strong>rank–nullity theorem</strong> states</p>
+$$\operatorname{rank}A + \dim(\operatorname{Null}A) = n.$$
+<p>Thus a $3 \times 5$ system $A\mathbf{x}=\mathbf{0}$ has $\operatorname{rank}A \le 3$, so its solution space has dimension at least $2$. You know nonzero solutions exist before doing any row reduction.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

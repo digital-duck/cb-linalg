@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Of Surjective Transformation | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-of-surjective-transformation">Range Of Surjective Transformation</h2>
+<p><strong>定义。</strong> 设 $T:V\to W$ 是线性变换，其值域（像）为</p>
+$$\operatorname{range}(T)=\{T(\mathbf v): \mathbf v\in V\}\subseteq W.$$
+<p>若对每个 $\mathbf w\in W$，方程 $T(\mathbf v)=\mathbf w$ 都至少有一个解，则称 $T$ 是<strong>满射</strong>。</p>
+<p><strong>定理。</strong> $T$ 是满射 $\iff \operatorname{range}(T)=W$。</p>
+<p><strong>证明。</strong> ($\Rightarrow$) 值域总是包含于 $W$。若 $T$ 满射，则任意 $\mathbf w\in W$ 都可写成 $T(\mathbf v)$，故 $W\subseteq\operatorname{range}(T)$，两者相等。($\Leftarrow$) 若 $\operatorname{range}(T)=W$，则任意 $\mathbf w\in W$ 都属于值域，即存在 $\mathbf v$ 使 $T(\mathbf v)=\mathbf w$。$\qquad\blacksquare$</p>
+<p><strong>推论。</strong> 当 $W$ 有限维时，值域是 $W$ 的子空间，所以</p>
+$$T \text{ 满射} \iff \dim\operatorname{range}(T)=\dim W.$$
+<p>若 $T(\mathbf x)=A\mathbf x$，其中 $A$ 是 $m\times n$ 矩阵，则值域就是 $A$ 的列空间。因此 $T:\mathbb R^n\to\mathbb R^m$ 满射 $\iff \operatorname{rank}(A)=m$，即每一行都有主元。</p>
+<p><strong>例题。</strong> 设 $T:\mathbb R^3\to\mathbb R^2$，$T(\mathbf x)=A\mathbf x$，其中</p>
+$$A=\begin{pmatrix}1&2&1\\2&4&3\end{pmatrix}.$$
+<p>判断 $T$ 是否满射。</p>
+<p>做行变换 $R_2\leftarrow R_2-2R_1$：</p>
+$$\begin{pmatrix}1&2&1\\0&0&1\end{pmatrix}.$$
+<p>两行都有主元，故 $\operatorname{rank}(A)=2=\dim\mathbb R^2$。因此 $\operatorname{range}(T)=\mathbb R^2$，$T$ 是满射。</p>
+<p><strong>解题应用。</strong> 问题：$k$ 取何值时，下列矩阵对应的变换 $\mathbb R^3\to\mathbb R^3$ 是满射？</p>
+$$B=\begin{pmatrix}1&0&2\\0&1&1\\1&1&k\end{pmatrix}$$
+<p><strong>思路：</strong> 满射要求秩等于 $3$。做 $R_3\leftarrow R_3-R_1-R_2$，第三行变为 $(0,0,k-3)$。</p>
+<li>若 $k\neq 3$：有三个主元，值域为 $\mathbb R^3$，$T$ 满射。</li>
+<li>若 $k=3$：秩为 $2$，值域只是 $\mathbb R^3$ 中的一个平面，$T$ 不是满射。</li>
+<p>进一步，当 $k=3$ 时，哪些 $\mathbf b=(b_1,b_2,b_3)^T$ 可以取到？对增广矩阵做同样的行变换，第三行给出 $0=b_3-b_1-b_2$。所以值域是平面 $b_3=b_1+b_2$。例如 $(0,0,1)^T$ 不在其中，它就是“不满射”的具体反例。</p>
+<p><strong>快速判据。</strong> 由于 $\operatorname{rank}(A)\le\min(m,n)$，当 $n<m$ 时，$T:\mathbb R^n\to\mathbb R^m$ 一定不是满射；而 $n\ge m$ 只是必要条件，仍需检查秩。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singular Matrix Zero Determinant | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="singular-matrix-zero-determinant">Singular Matrix Zero Determinant</h2>
+<p><strong>定义。</strong> 设 $A$ 为 $n\times n$ 方阵。若不存在矩阵 $B$ 使 $AB=BA=I$，则称 $A$ 为<strong>奇异矩阵</strong>（不可逆矩阵）。</p>
+<p><strong>定理。</strong> $A$ 奇异 $\iff \det A=0$。</p>
+<p><strong>证明。</strong></p>
+<li>（可逆 $\Rightarrow \det A\neq 0$）若 $AB=I$，由行列式乘积法则得 $\det A\cdot\det B=\det I=1$，故 $\det A\neq 0$。</li>
+<li>（$\det A\neq 0 \Rightarrow$ 可逆）伴随矩阵满足 $A\,\mathrm{adj}(A)=\mathrm{adj}(A)\,A=(\det A)I$。因此当 $\det A\neq0$ 时，$A^{-1}=\dfrac{1}{\det A}\mathrm{adj}(A)$。$\qquad\blacksquare$</li>
+<p><strong>几何直观。</strong> $|\det A|$ 是线性变换 $x\mapsto Ax$ 对面积（或体积）的缩放倍数。$\det A=0$ 表示空间被压到更低维度，不同的点会重合，变换因此无法撤销。等价地，$A$ 的列向量线性相关，$Ax=0$ 有非零解。</p>
+<p><strong>例题。</strong> 判断下面的矩阵是否奇异：</p>
+$$A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$$
+<p>沿第一行展开：</p>
+$$\det A = 1(45-48)-2(36-42)+3(32-35)=-3+12-9=0$$
+<p>所以 $A$ 奇异。原因可以直接看出：设三列为 $c_1,c_2,c_3$，则 $c_1-2c_2+c_3=0$，即 $x=(1,-2,1)^T$ 是 $Ax=0$ 的非零解。</p>
+<p><strong>解题应用。</strong> $k$ 取何值时，方程组</p>
+$$\begin{cases}kx+2y=1\\8x+ky=2\end{cases}$$
+<p>没有唯一解？</p>
+<p><strong>第一步</strong>：系数矩阵奇异时没有唯一解，故令</p>
+$$\det\begin{pmatrix}k&2\\8&k\end{pmatrix}=k^2-16=0$$
+<p>得 $k=\pm4$。</p>
+<p><strong>第二步</strong>：$\det A=0$ 只说明“无解或无穷多解”，必须逐一代回检验。</p>
+<li>$k=4$：方程为 $4x+2y=1$ 和 $8x+4y=2$。第二式是第一式的 2 倍，故有<strong>无穷多解</strong>。</li>
+<li>$k=-4$：方程为 $-4x+2y=1$ 和 $8x-4y=2$。第一式乘 $-2$ 得 $8x-4y=-2$，与第二式矛盾，故<strong>无解</strong>。</li>
+<p><strong>易错提醒。</strong> 数值计算中，不宜用“行列式很小”判断矩阵接近奇异。例如 $0.01I_{10}$ 的行列式为 $10^{-20}$，但它完全可逆，逆矩阵就是 $100I_{10}$。实际应用中通常考察秩或条件数。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

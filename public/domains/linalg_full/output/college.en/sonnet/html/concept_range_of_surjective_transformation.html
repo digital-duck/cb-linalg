@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Of Surjective Transformation | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-of-surjective-transformation">Range Of Surjective Transformation</h2>
+<p><strong>Definition.</strong> Let $T: V \to W$ be a linear transformation. Its <strong>range</strong> is the set of all outputs:</p>
+$$\operatorname{range}(T) = \{T(\mathbf{v}) : \mathbf{v} \in V\} \subseteq W$$
+<p>$T$ is <strong>surjective</strong> (onto) if every $\mathbf{w} \in W$ equals $T(\mathbf{v})$ for at least one $\mathbf{v} \in V$.</p>
+<p><strong>Theorem.</strong> $T$ is surjective if and only if $\operatorname{range}(T) = W$. If $W$ is finite-dimensional, this is equivalent to $\operatorname{rank}(T) = \dim W$.</p>
+<p><strong>Proof.</strong> The inclusion $\operatorname{range}(T) \subseteq W$ always holds. Surjectivity says exactly that $W \subseteq \operatorname{range}(T)$, so it is equivalent to equality. For the second claim, $\operatorname{range}(T)$ is a subspace of $W$, and a subspace of a finite-dimensional space equals the whole space precisely when their dimensions match. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Define $T: \mathbb{R}^3 \to \mathbb{R}^2$ by $T(\mathbf{x}) = A\mathbf{x}$, where</p>
+$$A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{pmatrix}$$
+<p>The range is the column space of $A$. There is a pivot in each of the two rows, so $\operatorname{rank}(A) = 2 = \dim \mathbb{R}^2$. Hence $\operatorname{range}(T) = \mathbb{R}^2$, and $T$ is surjective.</p>
+<p>We can also solve $A\mathbf{x} = (a, b)^T$ explicitly. Setting $x_3 = 0$ gives $x_2 = b$ and $x_1 = a - 2b$. Every target is therefore reached.</p>
+<p><strong>Problem-solving application.</strong> For which values of $k$ is $S(\mathbf{x}) = B\mathbf{x}$ surjective onto $\mathbb{R}^2$, where</p>
+$$B = \begin{pmatrix} 1 & 2 & -1 \\ 3 & 6 & k \end{pmatrix}?$$
+<p>Subtracting three times row 1 from row 2 gives</p>
+$$\begin{pmatrix} 1 & 2 & -1 \\ 0 & 0 & k+3 \end{pmatrix}$$
+<li>If $k \neq -3$, there are two pivots, so $\operatorname{range}(S) = \mathbb{R}^2$ and $S$ is surjective.</li>
+<li>If $k = -3$, the rank is $1$. The range is the line $\operatorname{span}\{(1, 3)^T\}$, so $S$ is not surjective. For instance, $(0, 1)^T$ is never an output.</li>
+<p><strong>A quick dimension test.</strong> By the Rank–Nullity Theorem, for finite-dimensional $V$,</p>
+$$\dim V = \operatorname{rank}(T) + \dim \ker(T)$$
+<p>so $\operatorname{rank}(T) \le \dim V$. If $\dim V < \dim W$, then $T$ <strong>cannot</strong> be surjective. For example, no linear map $\mathbb{R}^2 \to \mathbb{R}^3$ covers all of $\mathbb{R}^3$. The converse fails: $\dim V \ge \dim W$ permits surjectivity but does not guarantee it, as the case $k = -3$ shows.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

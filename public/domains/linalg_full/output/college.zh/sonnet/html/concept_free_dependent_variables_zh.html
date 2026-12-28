@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Dependent Variables | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="free-dependent-variables">Free Dependent Variables</h2>
+<p><strong>定义。</strong> 设含 $n$ 个未知数的线性方程组<strong>相容</strong>（有解），将其增广矩阵化为简化行阶梯形（RREF）。主元列对应的变量称为<strong>主变量</strong>（dependent variable），其余变量称为<strong>自由变量</strong>（free variable）。若系数矩阵的秩为 $r$，则有 $r$ 个主变量和 $n-r$ 个自由变量。</p>
+<p><strong>定理。</strong> 对相容方程组，任意指定自由变量的值，都恰好确定一个解。</p>
+<p><strong>证明。</strong> 在 RREF 中，每个非零行只含一个主变量，其系数为 $1$，且该主变量不出现在其他行。设第 $i$ 行的主变量为 $x_{p_i}$，自由变量下标集为 $F$，则</p>
+$$x_{p_i}=d_i-\sum_{j\in F}c_{ij}x_j,\qquad i=1,\dots,r.$$
+<p>自由变量一旦取定，每个主变量便唯一确定；零行 $0=0$ 不施加限制。$\qquad\blacksquare$</p>
+<p>因此，相容方程组在 $n=r$ 时有唯一解；在 $n>r$ 时，实数域上有无穷多解。</p>
+<p><strong>例题。</strong> 设某方程组的增广矩阵已化为</p>
+$$\left[\begin{array}{cccc|c}1&2&0&-1&3\\0&0&1&4&5\\0&0&0&0&0\end{array}\right]$$
+<p>主元位于第 1、3 列，故 $x_1,x_3$ 是主变量，$x_2,x_4$ 是自由变量。令 $x_2=s,\ x_4=t$，得</p>
+$$(x_1,x_2,x_3,x_4)=(3,0,5,0)+s(-2,1,0,0)+t(1,0,-4,1).$$
+<p><strong>解题应用。</strong> 求 $k,b$，使下列方程组有无穷多解，并找出其中的非负解：</p>
+$$x+y+z=2,\quad x+2y+3z=5,\quad 2x+3y+kz=b.$$
+<p>消元得</p>
+$$\left[\begin{array}{ccc|c}1&1&1&2\\0&1&2&3\\0&0&k-4&b-7\end{array}\right]$$
+<li>若 $k\ne4$：$r=3=n$，有唯一解。</li>
+<li>若 $k=4,\ b\ne7$：出现矛盾行，无解。</li>
+<li>若 $k=4,\ b=7$：$r=2$，有 $3-2=1$ 个自由变量。</li>
+<p>对第三种情形继续化简，取 $z=t$，得</p>
+$$x=t-1,\quad y=3-2t,\quad z=t.$$
+<p>非负要求 $t-1\ge0$、$3-2t\ge0$、$t\ge0$，所以 $1\le t\le \tfrac32$。</p>
+<p>注意，“自由”是指在方程组本身的约束下可任意取值；实际问题中的附加条件（如非负、整数）仍会限制其范围。另外，应先检查相容性，再数自由变量：无解的方程组即使有非主元列，也谈不上自由取值。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

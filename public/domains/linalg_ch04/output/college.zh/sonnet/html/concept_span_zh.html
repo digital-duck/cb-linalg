@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Span | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="span">Span</h2>
+<p><strong>定义。</strong> 设 $\mathbf{v}_1,\dots,\mathbf{v}_k\in\mathbb{R}^n$。它们的 <strong>span</strong>（张成空间）是其所有线性组合构成的集合：</p>
+$$\operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_k\}=\{c_1\mathbf{v}_1+\cdots+c_k\mathbf{v}_k : c_1,\dots,c_k\in\mathbb{R}\}$$
+<p>因此，“$\mathbf{b}$ 是否属于 span”等价于“方程组 $A\mathbf{x}=\mathbf{b}$ 是否有解”，其中 $A$ 以 $\mathbf{v}_1,\dots,\mathbf{v}_k$ 为列。几何上，一个非零向量张成过原点的直线；两个不共线的向量张成过原点的平面。</p>
+<p><strong>定理。</strong> $W=\operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ 是 $\mathbb{R}^n$ 的子空间。</p>
+<p><strong>证明。</strong> 令所有 $c_i=0$，可知 $\mathbf{0}\in W$。任取 $\mathbf{u}=\sum a_i\mathbf{v}_i$、$\mathbf{w}=\sum b_i\mathbf{v}_i$ 及标量 $r,s$，有</p>
+$$r\mathbf{u}+s\mathbf{w}=\sum (ra_i+sb_i)\mathbf{v}_i\in W$$
+<p>故 $W$ 对加法和数乘封闭。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>设 $\mathbf{v}_1=(1,0,1)$，$\mathbf{v}_2=(0,1,1)$。向量 $\mathbf{b}=(2,3,5)$ 和 $\mathbf{d}=(1,1,1)$ 是否在它们的 span 中？</p>
+<p>一般的线性组合为 $c_1\mathbf{v}_1+c_2\mathbf{v}_2=(c_1,\,c_2,\,c_1+c_2)$。</p>
+<li>对 $\mathbf{b}$：取 $c_1=2$、$c_2=3$，第三个分量 $2+3=5$ 吻合，所以 $\mathbf{b}$ <strong>在</strong> span 中。</li>
+<li>对 $\mathbf{d}$：前两个分量要求 $c_1=c_2=1$，但此时第三个分量为 $2\neq 1$，所以 $\mathbf{d}$ <strong>不在</strong> span 中。</li>
+<p>可见该 span 就是平面 $z=x+y$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $h$ 取何值时，$(1,2,3)$、$(4,5,6)$、$(7,8,h)$ 能张成整个 $\mathbb{R}^3$？</p>
+<p><strong>思路：</strong> 要使任意 $\mathbf{b}\in\mathbb{R}^3$ 都能被表示，矩阵 $A$ 的每一行都必须有主元。对 $A$ 做行化简：</p>
+$$\begin{pmatrix}1&4&7\\2&5&8\\3&6&h\end{pmatrix}\sim\begin{pmatrix}1&4&7\\0&-3&-6\\0&0&h-9\end{pmatrix}$$
+<p><strong>结论：</strong></p>
+<li>当 $h\neq 9$ 时，有三个主元，span 为 $\mathbb{R}^3$。</li>
+<li>当 $h=9$ 时，$(7,8,9)=-(1,2,3)+2(4,5,6)$，第三个向量是冗余的，span 仅为平面 $x-2y+z=0$。</li>
+<p><strong>要点：</strong> 向量的个数不决定 span 的大小，真正起决定作用的是主元个数，即线性无关的方向数。</p>
+<p><strong>自测：</strong> 两个向量能否张成 $\mathbb{R}^3$？（不能：$3\times 2$ 矩阵最多只有两个主元。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

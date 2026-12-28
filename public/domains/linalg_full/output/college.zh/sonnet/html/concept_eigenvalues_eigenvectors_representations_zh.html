@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalues Eigenvectors Representations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="eigenvalues-eigenvectors-representations">Eigenvalues Eigenvectors Representations</h2>
+<p><strong>定义与核心定理</strong></p>
+<p>设 $V$ 是域 $F$ 上的 $n$ 维向量空间，$T:V\to V$ 是线性算子。若非零向量 $v\in V$ 满足 $T(v)=\lambda v$，则称 $\lambda$ 为 $T$ 的特征值，$v$ 为对应的特征向量。这一定义不涉及任何基，因此特征值与特征向量是 $T$ 的内在性质。</p>
+<p>取有序基 $B$，坐标映射 $\rho_B:V\to F^n$ 把向量 $v$ 变为它的坐标列。矩阵表示 $M=[T]_B$ 由下式刻画：</p>
+$$\rho_B(T(v))=M\,\rho_B(v)$$
+<p><strong>定理</strong>：$T(v)=\lambda v$ 且 $v\neq 0$，当且仅当 $M\rho_B(v)=\lambda\,\rho_B(v)$ 且 $\rho_B(v)\neq 0$。</p>
+<p><strong>证明</strong>：$\rho_B$ 是线性同构。对 $T(v)=\lambda v$ 两边施加 $\rho_B$，得 $M\rho_B(v)=\lambda\rho_B(v)$。由于 $\rho_B$ 是单射，每一步均可逆，且 $v\neq0 \iff \rho_B(v)\neq0$。$\qquad\blacksquare$</p>
+<p>因此，换基后矩阵和特征向量的坐标会改变，但特征值以及特征向量所代表的抽象向量不变。</p>
+<p><strong>例题</strong></p>
+<p>设 $V$ 为次数不超过 1 的实多项式空间，$T(a+bx)=b+ax$。取 $B=(1,x)$，则</p>
+$$M=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad \det(M-\lambda I)=\lambda^2-1=0$$
+<p>故 $\lambda=\pm1$。$M$ 的特征向量为 $(1,1)^T$ 与 $(1,-1)^T$，经 $\rho_B^{-1}$ 拉回，得到 $T$ 的特征向量 $1+x$ 与 $1-x$。验证：$T(1-x)=-1+x=-(1-x)$。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题</strong>：对上述 $T$，计算 $T^{101}(3+x)$。</p>
+<p><strong>策略</strong>：选用由特征向量组成的基，使算子的作用变为简单的数乘。</p>
+<li>分解：$3+x=2(1+x)+1\cdot(1-x)$。</li>
+<li>逐项作用：$T^{101}(3+x)=2(1)^{101}(1+x)+(-1)^{101}(1-x)$。</li>
+<li>化简：结果为 $2+2x-1+x=1+3x$。</li>
+<p>在基 $C=(1+x,\,1-x)$ 下，$[T]_C=\mathrm{diag}(1,-1)$。它与 $M$ 相似：$[T]_C=P^{-1}MP$，其中 $P$ 的列是 $C$ 中向量的 $B$ 坐标。</p>
+<p><strong>通用步骤</strong>：选一组方便的基写出 $M$；解 $\det(M-\lambda I)=0$，只保留属于 $F$ 的根；求 $\ker(M-\lambda I)$；最后用 $\rho_B^{-1}$ 把坐标还原为 $V$ 中的元素。注意，并非所有算子都可对角化，只有当特征向量能组成 $V$ 的基时才可以。</p>
+<pre class="mermaid">flowchart LR
+    A["抽象向量 v"] -->|"算子 T"| B["λv"]
+    A -->|"坐标映射"| C["坐标列 x"]
+    B -->|"坐标映射"| D["λx"]
+    C -->|"矩阵 M"| D</pre>
+<p><em>交换图：先作用算子再取坐标，等于先取坐标再乘矩阵；图中所示为 $v$ 是特征向量的情形。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

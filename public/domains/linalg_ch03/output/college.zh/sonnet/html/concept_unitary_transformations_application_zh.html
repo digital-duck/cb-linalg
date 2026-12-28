@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitary Transformations Application | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unitary-transformations-application">Unitary Transformations Application</h2>
+<p><strong>定义。</strong> 若复方阵 $U$ 满足 $U^<em>U=I$（$U^</em>$ 为共轭转置），则称 $U$ 为<strong>酉矩阵</strong>。实数情形即<strong>正交矩阵</strong> $Q$，满足 $Q^TQ=I$。这类变换不改变向量的长度和夹角，因此图形学与物理模拟常用它描述刚体旋转。</p>
+<p><strong>定理。</strong> 若 $U^*U=I$，则对任意向量 $x,y$，有 $\langle Ux,Uy\rangle=\langle x,y\rangle$。</p>
+<p><strong>证明。</strong> $\langle Ux,Uy\rangle=(Ux)^<em>(Uy)=x^</em>U^<em>Uy=x^</em>y$。取 $y=x$ 即得 $\|Ux\|=\|x\|$。实向量的夹角由 $\cos\phi=\dfrac{x^Ty}{\|x\|\,\|y\|}$ 决定，所以夹角也保持不变。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>用下列矩阵旋转 $v=(3,4)^T$ 和 $w=(5,0)^T$：</p>
+$$R=\begin{pmatrix}0.6&-0.8\\0.8&0.6\end{pmatrix}$$
+<p>计算得 $Rv=(-1.4,\,4.8)^T$，$Rw=(3,4)^T$。</p>
+<li>长度：$\|Rv\|=\sqrt{1.96+23.04}=5=\|v\|$。</li>
+<li>内积：变换前 $v^Tw=15$，变换后 $(Rv)^T(Rw)=-4.2+19.2=15$。</li>
+<p>若要撤销旋转，无需解方程组，因为 $R^{-1}=R^T$。</p>
+<h3 id="解题应用-模拟中的物体为何缩小">解题应用：模拟中的物体为何缩小？</h3>
+<p><strong>问题。</strong> 某动画程序每帧旋转约 $1^\circ$，并将参数舍入为 $c=0.9998$，$s=0.0175$。运行 10000 帧后，物体尺寸如何变化？</p>
+<p><strong>分析。</strong> 设 $M=\begin{pmatrix}c&-s\\s&c\end{pmatrix}$，先检验正交性：</p>
+$$M^TM=(c^2+s^2)I=0.99990629\,I$$
+<p>可见 $M$ 并非严格正交。每帧长度乘以 $\sqrt{c^2+s^2}$，因此 10000 帧后的缩放因子为</p>
+$$(0.99990629)^{5000}\approx 0.626$$
+<p>物体缩小了约 37%。单步误差看似微小，反复相乘后却十分显著。</p>
+<p><strong>修正。</strong> 将 $c,s$ 同除以 $\sqrt{c^2+s^2}$，可消除这一系统性缩放；但舍入后的旋转角仍略有偏差。更稳妥的做法是累计总角度 $\theta$，每帧用 $R(\theta)$ 作用于<strong>原始坐标</strong>，避免误差随矩阵连乘而累积。</p>
+<p><strong>练习。</strong> 矩阵 $\begin{pmatrix}0.6&0.8\\0.8&-0.6\end{pmatrix}$ 是否保持长度？它表示旋转吗？（提示：分别检验 $Q^TQ$ 与 $\det Q$。行列式为 $+1$ 的正交矩阵表示旋转，为 $-1$ 的则包含反射。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

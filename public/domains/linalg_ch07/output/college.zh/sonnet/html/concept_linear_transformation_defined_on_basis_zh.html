@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformation Defined On Basis | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformation-defined-on-basis">Linear Transformation Defined On Basis</h2>
+<p><strong>定义与定理。</strong> 设 $V$、$W$ 是同一数域 $F$ 上的向量空间，$\mathcal{B}=\{v_1,\dots,v_n\}$ 是 $V$ 的一组基。对 $W$ 中<strong>任意</strong>给定的向量 $w_1,\dots,w_n$，存在<strong>唯一</strong>的线性变换 $T:V\to W$ 满足 $T(v_i)=w_i$。具体地，若 $v=c_1v_1+\cdots+c_nv_n$，则</p>
+$$T(v)=c_1w_1+\cdots+c_nw_n.$$
+<p><strong>证明。</strong></p>
+<li><strong>良定义：</strong> 由于 $\mathcal{B}$ 是基，每个 $v$ 的坐标 $c_i$ 存在且唯一，所以上式给出确定的值。</li>
+<li><strong>线性：</strong> $av+bu$ 的坐标等于 $a$ 乘 $v$ 的坐标加 $b$ 乘 $u$ 的坐标，代入公式即得 $T(av+bu)=aT(v)+bT(u)$。</li>
+<li><strong>唯一性：</strong> 任何满足 $S(v_i)=w_i$ 的线性变换 $S$，都有 $S(v)=\sum c_iS(v_i)=\sum c_iw_i=T(v)$。</li>
+<p>注意：$w_i$ 可以相同，可以为零，也可以线性相关。</p>
+<p><strong>例题。</strong> 已知线性变换 $T:\mathbb{R}^2\to\mathbb{R}^3$ 满足 $T(1,1)=(2,0,1)$，$T(1,-1)=(0,4,1)$。求 $T(x,y)$。</p>
+<p>先确认 $(1,1)$ 与 $(1,-1)$ 线性无关，因此构成基。解 $(x,y)=c_1(1,1)+c_2(1,-1)$，得</p>
+$$c_1=\frac{x+y}{2},\qquad c_2=\frac{x-y}{2}.$$
+<p>于是</p>
+$$T(x,y)=c_1(2,0,1)+c_2(0,4,1)=(x+y,\;2x-2y,\;x).$$
+<p>代入 $(1,1)$ 得 $(2,0,1)$，与条件一致。</p>
+<p><strong>解题应用。</strong> 设 $P_2$ 为次数不超过 2 的实多项式空间，线性变换 $T:P_2\to P_2$ 满足 $T(1)=0$，$T(x)=1$，$T(x^2)=2x$。求 $T(3x^2-5x+7)$，并确定 $T$ 的核与像。</p>
+<p>按基 $\{1,x,x^2\}$ 展开：</p>
+$$T(a+bx+cx^2)=b+2cx.$$
+<p>因此 $T(3x^2-5x+7)=6x-5$。可以看出 $T$ 正是求导算子。</p>
+<li><strong>核：</strong> $b+2cx=0$ 要求 $b=c=0$，故 $\ker T=\operatorname{span}\{1\}$。</li>
+<li><strong>像：</strong> $\operatorname{Im}T=\operatorname{span}\{1,x\}$。</li>
+<li><strong>检验：</strong> $\dim\ker T+\dim\operatorname{Im}T=1+2=3=\dim P_2$。</li>
+<p><strong>解题要点：</strong> 先检查给定向量是否为基。若它们张成 $V$ 但线性相关，则指定的输出必须满足同样的线性关系，否则不存在这样的 $T$。若它们线性无关但不张成 $V$，则 $T$ 存在，但当 $W\neq\{0\}$ 时不唯一。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

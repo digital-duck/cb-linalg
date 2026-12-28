@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Space | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-space">Vector Space</h2>
+<h3 id="定义">定义</h3>
+<p>设 $F$ 是一个域（如 $\mathbb{R}$ 或 $\mathbb{C}$），$V$ 是配有加法和标量乘法的集合。若对任意 $u,v,w\in V$ 和 $a,b\in F$，以下十条公理成立，则称 $V$ 为 $F$ 上的<strong>向量空间</strong>：</p>
+<p>| 加法 | 标量乘法 | |---|---| | 1. $u+v\in V$ | 6. $av\in V$ | | 2. $u+v=v+u$ | 7. $a(u+v)=au+av$ | | 3. $(u+v)+w=u+(v+w)$ | 8. $(a+b)v=av+bv$ | | 4. 存在 $0\in V$，使 $v+0=v$ | 9. $a(bv)=(ab)v$ | | 5. 存在 $-v\in V$，使 $v+(-v)=0$ | 10. $1v=v$ |</p>
+<p>“向量”不一定是箭头：多项式、矩阵、函数都可以是向量。</p>
+<p><strong>定理</strong>：对任意 $v\in V$，有 $0v=0$。</p>
+<p><strong>证明</strong>：由公理 8，$0v=(0+0)v=0v+0v$。两边加上 $-(0v)$，即得 $0=0v$。$\qquad\blacksquare$</p>
+<p><strong>子空间判别法</strong>：若 $W\subseteq V$ 非空，且对加法和标量乘法封闭，则 $W$ 本身是向量空间。原因是运算律从 $V$ 继承，而封闭性保证 $0=0w\in W$、$-w=(-1)w\in W$。</p>
+<h3 id="例题">例题</h3>
+<p>判断 $W=\{(z_1,z_2,z_3)\in\mathbb{C}^3 : z_1+iz_2-z_3=0\}$ 是否为 $\mathbb{C}$ 上的向量空间。</p>
+<p><strong>解</strong>：</p>
+<li><strong>非空</strong>：$(0,0,0)$ 满足方程。</li>
+<li><strong>封闭性</strong>：取 $u,v\in W$ 和 $a,b\in\mathbb{C}$。将 $au+bv$ 代入方程左边并整理：</li>
+$$a(u_1+iu_2-u_3)+b(v_1+iv_2-v_3)=a\cdot 0+b\cdot 0=0$$
+<p>故 $au+bv\in W$，所以 $W$ 是 $\mathbb{C}^3$ 的子空间。</p>
+<p>若把方程右边改为 $1$，零向量就不在集合中，它便不再是向量空间。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：全体 $2\times 2$ Hermite 矩阵（满足 $A^\dagger=A$）构成的集合 $H$，是 $\mathbb{R}$ 上的向量空间吗？是 $\mathbb{C}$ 上的呢？</p>
+<p><strong>分析</strong>：零矩阵属于 $H$。对 $A,B\in H$ 和标量 $c$：</p>
+$$(A+B)^\dagger=A+B,\qquad (cA)^\dagger=\bar{c}A$$
+<li><strong>实数域</strong>：$\bar{c}=c$，所以 $cA\in H$。两种运算都封闭，$H$ 是实向量空间。</li>
+<li><strong>复数域</strong>：取 $c=i$，$A=I$，则 $(iI)^\dagger=-iI\neq iI$。公理 6 不成立，$H$ 不是复向量空间。</li>
+<p><strong>解题要点</strong>：先明确标量域；再检查零向量与封闭性。要肯定结论，须对所有元素和标量给出证明；要否定结论，只需一个反例。注意，矩阵元素含复数，并不意味着标量可以任取复数。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

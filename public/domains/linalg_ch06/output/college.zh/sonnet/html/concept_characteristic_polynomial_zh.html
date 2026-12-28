@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Characteristic Polynomial | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="characteristic-polynomial-特征多项式">Characteristic Polynomial（特征多项式）</h2>
+<p><strong>定义</strong>　设 $A$ 是 $n\times n$ 方阵，$I_n$ 是 $n$ 阶单位矩阵。$A$ 的特征多项式定义为</p>
+$$p_A(x)=\det(A-xI_n).$$
+<p><strong>定理</strong>　$\lambda$ 是 $A$ 的特征值，当且仅当 $p_A(\lambda)=0$。</p>
+<p><strong>证明</strong>　$\lambda$ 是特征值，意味着存在 $\mathbf v\neq\mathbf 0$ 使 $A\mathbf v=\lambda\mathbf v$，即 $(A-\lambda I_n)\mathbf v=\mathbf 0$。齐次方程组有非零解，当且仅当系数矩阵不可逆，也即 $\det(A-\lambda I_n)=0$。$\blacksquare$</p>
+<p><strong>基本性质</strong>　$p_A$ 是 $n$ 次多项式，首项为 $(-1)^n x^n$，$x^{n-1}$ 的系数为 $(-1)^{n-1}\operatorname{tr}(A)$，常数项为 $p_A(0)=\det A$。因此 $A$ 在复数域上恰有 $n$ 个特征值（计重数），其和等于迹，其积等于行列式。二阶情形有简洁公式：</p>
+$$p_A(x)=x^2-\operatorname{tr}(A)\,x+\det A.$$
+<p><strong>例题</strong>　求 $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ 的特征值与特征向量。</p>
+<li>$\operatorname{tr}A=7$，$\det A=10$。</li>
+<li>$p_A(x)=x^2-7x+10=(x-2)(x-5)$，故特征值为 $2$ 和 $5$。</li>
+<li>解 $(A-2I)\mathbf v=\mathbf 0$，得 $\mathbf v=(1,-2)^T$；解 $(A-5I)\mathbf v=\mathbf 0$，得 $\mathbf v=(1,1)^T$。</li>
+<li>检验：$2+5=7$，$2\times5=10$。</li>
+<p><strong>解题应用：快速计算矩阵幂</strong>　凯莱–哈密顿定理指出 $p_A(A)=0$。对上例即 $A^2=7A-10I$，于是任意高次幂都可写成 $A^k=\alpha_kA+\beta_kI$。</p>
+<p>由于特征向量满足同样的关系，每个特征值 $\lambda$ 都有 $\lambda^k=\alpha_k\lambda+\beta_k$。代入 $\lambda=2,5$：</p>
+$$\alpha_k=\frac{5^k-2^k}{3},\qquad \beta_k=\frac{5\cdot 2^k-2\cdot 5^k}{3}.$$
+<p>例如 $k=3$ 时，$\alpha_3=39$，$\beta_3=-70$，所以</p>
+$$A^3=39A-70I=\begin{pmatrix}86&39\\78&47\end{pmatrix}.$$
+<p><strong>练习</strong>　设 $B=\begin{pmatrix}3&1\\0&3\end{pmatrix}$。写出 $p_B(x)$，并判断 $B$ 能否对角化。（提示：$p_B(x)=(x-3)^2$，但 $B-3I$ 的零空间只有一维，故不能对角化。可见特征多项式给出代数重数，却不能单独决定特征向量的个数。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

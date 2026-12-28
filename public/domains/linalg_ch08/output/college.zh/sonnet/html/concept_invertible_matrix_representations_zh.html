@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invertible Matrix Representations | Linalg Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="invertible-matrix-representations">Invertible Matrix Representations</h2>
+<p><strong>定义。</strong> 线性变换 $T:V\to W$ 称为<strong>可逆</strong>的，是指存在映射 $T^{-1}:W\to V$，使得 $T^{-1}T=I_V$ 且 $TT^{-1}=I_W$。设 $V,W$ 为有限维空间，$\beta,\gamma$ 分别是它们的有序基，$A=[T]_\beta^\gamma$ 是 $T$ 的矩阵表示。</p>
+<p><strong>定理。</strong> $T$ 可逆当且仅当 $A$ 可逆，并且此时</p>
+$$[T^{-1}]_\gamma^\beta=\left([T]_\beta^\gamma\right)^{-1}.$$
+<p><strong>证明。</strong> ($\Rightarrow$) 若 $T$ 可逆，则 $T$ 是同构，故 $\dim V=\dim W=n$，$A$ 为 $n\times n$ 方阵。由复合变换对应矩阵乘积，</p>
+$$I_n=[I_V]_\beta=[T^{-1}T]_\beta=[T^{-1}]_\gamma^\beta\,A.$$
+<p>同理，由 $TT^{-1}=I_W$ 得 $A\,[T^{-1}]_\gamma^\beta=I_n$。</p>
+<p>($\Leftarrow$) 若 $A$ 是可逆的 $n\times n$ 矩阵，则存在唯一的线性变换 $U:W\to V$ 满足 $[U]_\gamma^\beta=A^{-1}$。于是 $[UT]_\beta=A^{-1}A=I_n$，故 $UT=I_V$；同理 $TU=I_W$。因此 $U=T^{-1}$。$\qquad\blacksquare$</p>
+<p>由此可知，可逆性与基的选取无关，我们可以挑选最便于计算的基。</p>
+<p><strong>例题。</strong> 定义 $T:P_1\to\mathbb{R}^2$ 为 $T(p)=(p(0),p(1))$。取基 $\{1,x\}$ 和标准基，则</p>
+$$A=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad A^{-1}=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.$$
+<p>因为 $\det A=1\neq 0$，所以 $T$ 可逆，且 $T^{-1}(c,d)=c+(d-c)x$。这正是过点 $(0,c)$ 与 $(1,d)$ 的插值直线。</p>
+<p><strong>解题应用。</strong> 求 $p\in P_2$，使 $p+p'=x^2+1$。</p>
+<p>令 $T(p)=p+p'$，取基 $\{1,x,x^2\}$。分别计算 $T(1)=1$，$T(x)=1+x$，$T(x^2)=2x+x^2$，将坐标按列排列：</p>
+$$A=\begin{pmatrix}1&1&0\\0&1&2\\0&0&1\end{pmatrix},\qquad A^{-1}=\begin{pmatrix}1&-1&2\\0&1&-2\\0&0&1\end{pmatrix}.$$
+<p>右端 $x^2+1$ 的坐标为 $(1,0,1)^T$，所以</p>
+$$[p]_\beta=A^{-1}\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}3\\-2\\1\end{pmatrix},$$
+<p>即 $p(x)=x^2-2x+3$。验算：$p+p'=(x^2-2x+3)+(2x-2)=x^2+1$。</p>
+<p><strong>解题步骤</strong>可归纳为：选基、写出 $A$、判断可逆性、求解坐标、还原为向量。</p>
+<p><strong>对比练习。</strong> 若改为 $D(p)=p'$（$D:P_2\to P_2$），其矩阵第一列全为零，故矩阵不可逆，$D$ 也不可逆。原因很直观：所有常数多项式的导数都是 $0$，无法由导数唯一还原原多项式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch8: Representations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

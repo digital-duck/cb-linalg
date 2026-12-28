@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Multiplication | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matrix-multiplication-矩阵乘法">Matrix Multiplication（矩阵乘法）</h2>
+<h3 id="定义">定义</h3>
+<p>设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times p$ 矩阵，其列为 $\mathbf b_1,\dots,\mathbf b_p$。乘积 $AB$ 是按列定义的 $m\times p$ 矩阵：</p>
+$$AB=\begin{bmatrix}A\mathbf b_1 & A\mathbf b_2 & \cdots & A\mathbf b_p\end{bmatrix}$$
+<p>只有当 $A$ 的列数等于 $B$ 的行数时，乘积才有定义。展开每个矩阵–向量积，得到元素公式：</p>
+$$(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}$$
+<p><strong>定理</strong>：对任意 $\mathbf x\in\mathbb R^p$，有 $(AB)\mathbf x=A(B\mathbf x)$。</p>
+<p><strong>证明</strong>：$B\mathbf x=\sum_j x_j\mathbf b_j$。由矩阵–向量乘法的线性性，</p>
+$$A(B\mathbf x)=\sum_j x_j(A\mathbf b_j)=(AB)\mathbf x.\qquad\blacksquare$$
+<p>因此，$AB$ 表示“先作用 $B$，再作用 $A$”的复合变换。由此还可推出结合律 $(AB)C=A(BC)$。</p>
+<h3 id="例题">例题</h3>
+$$A=\begin{bmatrix}1&0&2\\-1&3&1\end{bmatrix},\quad B=\begin{bmatrix}3&1\\2&1\\1&0\end{bmatrix}$$
+<p>尺寸为 $(2\times 3)(3\times 2)$，结果是 $2\times 2$ 矩阵。</p>
+<p>第一列：</p>
+$$A\mathbf b_1=3\begin{bmatrix}1\\-1\end{bmatrix}+2\begin{bmatrix}0\\3\end{bmatrix}+1\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}5\\4\end{bmatrix}$$
+<p>第二列同理得 $A\mathbf b_2=\begin{bmatrix}1\\2\end{bmatrix}$。所以</p>
+$$AB=\begin{bmatrix}5&1\\4&2\end{bmatrix}$$
+<p>注意 $BA$ 是 $3\times 3$ 矩阵，因此 $AB\neq BA$。矩阵乘法一般<strong>不满足交换律</strong>。</p>
+<h3 id="解题应用-选择运算顺序">解题应用：选择运算顺序</h3>
+<p><strong>问题</strong>：$P,Q,R$ 的尺寸分别为 $10\times100$、$100\times5$、$5\times50$。计算 $PQR$ 时，应先算哪一步？</p>
+<p><strong>分析</strong>：按元素公式，$m\times n$ 乘 $n\times p$ 时，结果有 $mp$ 个元素，每个需要 $n$ 次标量乘法，共 $mnp$ 次。当三个维度都为 $n$ 时，这一标准算法的时间复杂度为 $\Theta(n^3)$。</p>
+<li>$(PQ)R$：$10\cdot100\cdot5+10\cdot5\cdot50=7{,}500$ 次</li>
+<li>$P(QR)$：$100\cdot5\cdot50+10\cdot100\cdot50=75{,}000$ 次</li>
+<p><strong>结论</strong>：应选 $(PQ)R$。结合律保证两种顺序结果相同，但计算量相差 10 倍。解题时可先检查尺寸是否匹配，再比较中间矩阵的大小。</p>
+<p><strong>练习</strong>：若再右乘一个 $50\times1$ 的向量 $\mathbf v$，哪种加括号方式最省运算？（提示：从右向左计算，让中间结果始终是向量。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

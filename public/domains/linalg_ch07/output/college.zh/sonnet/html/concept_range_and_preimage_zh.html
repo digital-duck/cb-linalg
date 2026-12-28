@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range And Preimage | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-and-preimage">Range And Preimage</h2>
+<h3 id="定义">定义</h3>
+<p>设 $T:V\to W$ 是线性变换。</p>
+<li>向量 $\mathbf{b}\in W$ 的<strong>原像</strong>是所有被 $T$ 映到 $\mathbf{b}$ 的向量组成的集合：</li>
+$$T^{-1}(\{\mathbf{b}\})=\{\mathbf{x}\in V : T(\mathbf{x})=\mathbf{b}\}$$
+<p>这里的 $T^{-1}$ 只是集合记号，并不要求 $T$ 可逆。</p>
+<li>$T$ 的<strong>值域</strong>是所有输出组成的集合：</li>
+$$\operatorname{range}(T)=\{T(\mathbf{x}):\mathbf{x}\in V\}\subseteq W$$
+<p>由定义直接得到：$\mathbf{b}\in\operatorname{range}(T)$ 当且仅当 $T^{-1}(\{\mathbf{b}\})\neq\varnothing$。若 $T(\mathbf{x})=A\mathbf{x}$，这等价于方程组 $A\mathbf{x}=\mathbf{b}$ 有解，因此值域就是 $A$ 的列空间。</p>
+<p><strong>定理（原像的结构）</strong>：若 $T(\mathbf{x}_p)=\mathbf{b}$，则</p>
+$$T^{-1}(\{\mathbf{b}\})=\mathbf{x}_p+\ker T$$
+<p><strong>证明</strong>：$T(\mathbf{x})=\mathbf{b}\iff T(\mathbf{x}-\mathbf{x}_p)=\mathbf{0}\iff \mathbf{x}-\mathbf{x}_p\in\ker T$。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>设 $A=\begin{pmatrix}1&2&1\\2&4&3\\3&6&4\end{pmatrix}$，$\mathbf{b}=(2,5,7)^T$。求 $\mathbf{b}$ 的原像。</p>
+<p>对增广矩阵做行化简：</p>
+$$\left(\begin{array}{ccc|c}1&2&1&2\\2&4&3&5\\3&6&4&7\end{array}\right)\to\left(\begin{array}{ccc|c}1&2&0&1\\0&0&1&1\\0&0&0&0\end{array}\right)$$
+<p>方程组相容，所以 $\mathbf{b}\in\operatorname{range}(T)$。令自由变量 $x_2=t$，得</p>
+$$T^{-1}(\{\mathbf{b}\})=\left\{(1,0,1)^T+t(-2,1,0)^T : t\in\mathbb{R}\right\}$$
+<p>几何上，这是一条不过原点的直线，方向与 $\ker T$ 一致。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：对同一个 $A$，向量 $\mathbf{c}=(c_1,c_2,c_3)^T$ 满足什么条件时原像非空？</p>
+<p><strong>思路</strong>：对一般右端项做消元，零行给出相容性条件。作行变换 $R_2-2R_1$ 与 $R_3-3R_1$，两行左边都变为 $(0,0,1)$，右边分别为 $c_2-2c_1$ 和 $c_3-3c_1$。两者必须相等，即</p>
+$$c_3=c_1+c_2$$
+<p>因此值域是 $\mathbb{R}^3$ 中的一个平面，维数为 $2$。核是一条直线，维数为 $1$。二者之和 $2+1=3$，符合秩–零度定理。</p>
+<p><strong>检验</strong>：$\mathbf{b}=(2,5,7)^T$ 满足 $7=2+5$；而 $(1,1,1)^T$ 不满足，所以它的原像是空集。</p>
+<p><strong>练习</strong>：当 $k$ 取何值时，$(1,k,4)^T$ 属于值域？写出此时的完整原像。（答案：$k=3$；原像为 $(0,0,1)^T+t(-2,1,0)^T$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

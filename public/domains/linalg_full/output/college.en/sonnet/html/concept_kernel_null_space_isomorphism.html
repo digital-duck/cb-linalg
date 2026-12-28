@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kernel Null Space Isomorphism | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kernel-null-space-isomorphism">Kernel Null Space Isomorphism</h2>
+<p><strong>Definition.</strong> Let $T: V \to W$ be linear, let $\mathcal{B} = \{v_1, \dots, v_n\}$ and $\mathcal{C}$ be ordered bases of $V$ and $W$ (with $\dim W = m$), and let $A = [T]_{\mathcal{B}}^{\mathcal{C}}$ be the $m \times n$ matrix of $T$. The coordinate map $\phi_{\mathcal{B}}: V \to F^n$, $v \mapsto [v]_{\mathcal{B}}$, is an isomorphism satisfying</p>
+$$[T(v)]_{\mathcal{C}} = A[v]_{\mathcal{B}}.$$
+<p><strong>Theorem.</strong> The restriction of $\phi_{\mathcal{B}}$ to $\ker T$ is an isomorphism onto $\operatorname{Nul} A$. Hence $\ker T \cong \operatorname{Nul} A$.</p>
+<p><strong>Proof.</strong> A vector is zero exactly when its coordinate vector is zero, so</p>
+$$v \in \ker T \iff [T(v)]_{\mathcal{C}} = 0 \iff A[v]_{\mathcal{B}} = 0 \iff \phi_{\mathcal{B}}(v) \in \operatorname{Nul} A.$$
+<p>The forward direction shows that $\phi_{\mathcal{B}}$ maps $\ker T$ into $\operatorname{Nul} A$. The restriction is linear and injective because $\phi_{\mathcal{B}}$ is. It is surjective because any $x \in \operatorname{Nul} A$ equals $\phi_{\mathcal{B}}(v)$ for some $v \in V$, and the reverse direction puts $v$ in $\ker T$. $\blacksquare$</p>
+<pre class="mermaid">flowchart LR
+    K["ker T (inside V)"] -->|"coordinate map"| N["Nul A (inside F^n)"]
+    N -->|"rebuild from basis"| K</pre>
+<p><em>Coordinates translate the kernel into the null space, and the basis translates it back.</em></p>
+<p><strong>Worked example.</strong> Let $T: P_2 \to P_1$ be $T(p) = p' + p(0)$. Take $\mathcal{B} = \{1, x, x^2\}$ and $\mathcal{C} = \{1, x\}$. Since $T(1) = 1$, $T(x) = 1$, and $T(x^2) = 2x$,</p>
+$$A = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}.$$
+<p>Solving $Ax = 0$ gives $x_3 = 0$ and $x_1 = -x_2$, so $\operatorname{Nul} A = \operatorname{span}\{(-1, 1, 0)^T\}$. Translating back through $\mathcal{B}$ gives $\ker T = \operatorname{span}\{x - 1\}$. Check: $T(x-1) = 1 + (-1) = 0$.</p>
+<p><strong>Problem-solving application.</strong> To analyze an abstract linear map: choose bases, build $A$, row reduce, then convert each null space basis vector back into $V$. Because isomorphisms preserve bases, the converted vectors form a basis of $\ker T$.</p>
+<p>For instance, is $S: M_{2\times 2} \to \mathbb{R}^2$, $S(M) = (\operatorname{tr} M,\; m_{12} - m_{21})$, one-to-one? In the basis $\{E_{11}, E_{12}, E_{21}, E_{22}\}$,</p>
+$$A = \begin{bmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & -1 & 0 \end{bmatrix}.$$
+<p>The rank is $2$, so $\dim \ker S = \dim \operatorname{Nul} A = 4 - 2 = 2$, and $S$ is not one-to-one. The null space basis $(-1,0,0,1)^T$, $(0,1,1,0)^T$ translates to</p>
+$$\ker S = \operatorname{span}\left\{ \begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix},\ \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} \right\}.$$
+<p>Note that $\ker T$ and $\operatorname{Nul} A$ are isomorphic, not equal: one contains matrices, the other column vectors. Changing bases changes $\operatorname{Nul} A$, but never its dimension.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

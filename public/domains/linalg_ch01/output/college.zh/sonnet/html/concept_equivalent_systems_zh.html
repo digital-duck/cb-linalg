@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equivalent Systems | Linalg Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="equivalent-systems">Equivalent Systems</h2>
+<p><strong>定义。</strong> 若两个线性方程组（变量相同）具有完全相同的解集，则称它们<strong>等价</strong>。记方程组 $S_1$、$S_2$ 的解集为 $\text{Sol}(S_1)$、$\text{Sol}(S_2)$，则</p>
+$$S_1 \sim S_2 \iff \text{Sol}(S_1)=\text{Sol}(S_2).$$
+<p><strong>定理。</strong> 对方程组施行以下三种<strong>初等变换</strong>，所得方程组与原方程组等价：</p>
+<li>交换两个方程 $E_i \leftrightarrow E_j$；</li>
+<li>用非零常数乘某个方程 $E_i \to cE_i\ (c\neq 0)$；</li>
+<li>把某方程的倍数加到另一个方程上 $E_i \to E_i + kE_j\ (i\neq j)$。</li>
+<p><strong>证明。</strong> 原方程组的任一解使各方程成立，因此也使变换后的方程成立，即 $\text{Sol}(S)\subseteq \text{Sol}(S')$。而每种变换都可逆，逆变换依次为：再次交换、乘以 $1/c$、执行 $E_i \to E_i - kE_j$。故同理有 $\text{Sol}(S')\subseteq \text{Sol}(S)$。两者相等。$\qquad\blacksquare$</p>
+<p>条件 $c\neq 0$ 至关重要：乘以 $0$ 会把方程变成 $0=0$，约束丢失，解集可能扩大。</p>
+<p><strong>例题。</strong> 解方程组</p>
+$$S:\begin{cases}x+2y=5\\3x-y=1\end{cases}$$
+<p>执行 $E_2\to E_2-3E_1$，得 $-7y=-14$；再执行 $E_2 \to -\tfrac17 E_2$，得 $y=2$；最后执行 $E_1\to E_1-2E_2$，得 $x=1$：</p>
+$$S':\begin{cases}x=1\\y=2\end{cases}$$
+<p>由定理知 $S\sim S'$，故解集为 $\{(1,2)\}$。</p>
+<p><strong>问题求解应用。</strong> 求 $a,b$，使下列方程组与上面的 $S$ 等价：</p>
+$$T:\begin{cases}ax+y=4\\x+by=7\end{cases}$$
+<p><em>思路：</em> 等价要求解集相同。首先，$(1,2)$ 必须满足 $T$：</p>
+$$a+2=4\Rightarrow a=2,\qquad 1+2b=7\Rightarrow b=3.$$
+<p>但这只保证 $(1,2)\in\text{Sol}(T)$，还须确认 $T$ 没有其他解。$T$ 的系数行列式为 $ab-1=5\neq 0$，所以解唯一。因此 $a=2,\ b=3$。</p>
+<p><strong>常见陷阱：</strong></p>
+<li>只代入已知解而不检查唯一性。若解集是直线或平面，必须双向验证包含关系。</li>
+<li>认为“解的个数相同”就等价。例如 $\{x=1\}$ 与 $\{x=2\}$ 都只有一个解，却不等价。</li>
+<li>两个无解的方程组（变量相同）解集都是 $\varnothing$，因此它们<strong>是</strong>等价的。</li>
+<p><strong>练习。</strong> 方程组 $\{x+y=2,\ 2x+2y=4\}$ 与单个方程 $x+y=2$ 是否等价？（是：第二个方程是第一个的 $2$ 倍，不增加任何约束。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch1: Systems of Linear Equations (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
