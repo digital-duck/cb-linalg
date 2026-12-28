@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rank | Linalg Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rank">Rank</h2>
+<p><strong>Definition.</strong> The <strong>rank</strong> of an $m \times n$ matrix $A$ is the dimension of its column space:</p>
+$$\operatorname{rank}(A) = \dim \operatorname{Col}(A)$$
+<p>It counts the linearly independent columns, or how many independent directions the outputs $A\mathbf{x}$ can take.</p>
+<p>To compute it, row reduce $A$ and count the <strong>pivots</strong>. Row operations preserve the linear dependence relations among columns, so the columns of $A$ in the pivot positions form a basis for $\operatorname{Col}(A)$.</p>
+<p><strong>Key theorem (Rank–Nullity).</strong> For any $m \times n$ matrix,</p>
+$$\operatorname{rank}(A) + \dim \operatorname{Nul}(A) = n$$
+<p><em>Proof.</em> Solving $A\mathbf{x} = \mathbf{0}$, each of the $n$ columns is either a pivot column or a free column. Pivot columns number $\operatorname{rank}(A)$. Each free variable contributes exactly one basis vector to the null space. $\blacksquare$</p>
+<p>The dimension of the row space also equals the number of pivots, so $\operatorname{rank}(A) = \operatorname{rank}(A^T) \le \min(m, n)$.</p>
+<p><strong>Worked example.</strong> Find the rank of</p>
+$$A = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 4 & 1 \\ 3 & 6 & 1 \end{bmatrix}$$
+<p>Apply $R_2 - 2R_1$ and $R_3 - 3R_1$, then $R_3 - R_2$:</p>
+$$\begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$$
+<p>The pivots are in columns 1 and 3, so $\operatorname{rank}(A) = 2$. A basis for the column space consists of those columns of the <em>original</em> matrix: $(1,2,3)$ and $(0,1,1)$. The null space has dimension $3 - 2 = 1$.</p>
+<p><strong>Problem-solving application.</strong> For which $\mathbf{b} = (b_1, b_2, b_3)$ does $A\mathbf{x} = \mathbf{b}$ have a solution, and how many solutions are there?</p>
+<p>A solution exists exactly when $\mathbf{b} \in \operatorname{Col}(A)$, meaning that appending $\mathbf{b}$ does not raise the rank:</p>
+$$\operatorname{rank}[A \mid \mathbf{b}] = \operatorname{rank}(A)$$
+<p>The same row operations turn the last entry of the augmented column into $b_3 - b_2 - b_1$. Therefore the system is consistent only if $b_3 = b_1 + b_2$.</p>
+<li>For $\mathbf{b} = (1, 3, 4)$, the condition holds. Since there is one free variable, there are infinitely many solutions: $\mathbf{x} = (1, 0, 1) + t(-2, 1, 0)$.</li>
+<li>For $\mathbf{b} = (1, 3, 5)$, the condition fails, so there is no solution.</li>
+<p><strong>Strategy:</strong> compare $\operatorname{rank}(A)$ with $\operatorname{rank}[A \mid \mathbf{b}]$ to test existence. Then compare $\operatorname{rank}(A)$ with $n$: a consistent system has a unique solution exactly when they are equal.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch4: Vector Spaces (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

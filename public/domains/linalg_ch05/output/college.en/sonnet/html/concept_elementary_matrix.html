@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elementary Matrix | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="elementary-matrix">Elementary Matrix</h2>
+<p>An <strong>elementary matrix</strong> is a square matrix obtained by performing exactly <strong>one</strong> elementary row operation on the identity matrix $I_n$. There are three types, one for each operation:</p>
+<p>| Row operation | Example ($2\times 2$) | Inverse operation | $\det E$ | |---|---|---|---| | Swap $R_i \leftrightarrow R_j$ $(i \neq j)$ | $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ | Swap again | $-1$ | | Scale $R_i \to cR_i$ $(c\neq 0)$ | $\begin{bmatrix}1&0\\0&c\end{bmatrix}$ | Scale by $1/c$ | $c$ | | Replace $R_i \to R_i + kR_j$ $(i\neq j)$ | $\begin{bmatrix}1&0\\k&1\end{bmatrix}$ | Add $-kR_j$ | $1$ |</p>
+<p><strong>Key theorem.</strong> If $E$ comes from applying a row operation to $I_m$, then for any $m \times n$ matrix $A$, the product $EA$ is the result of applying that same operation to $A$.</p>
+<p><em>Why:</em> row $i$ of $EA$ is a linear combination of the rows of $A$, with weights taken from row $i$ of $E$. The weights that alter $I$ therefore alter $A$ in the same way.</p>
+<p>Because every row operation can be undone, every elementary matrix is invertible, and its inverse is also elementary.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Reduce $A=\begin{bmatrix}1&2\\3&8\end{bmatrix}$ to $I$, recording each step as a matrix.</p>
+<p>| Step | Elementary matrix | Result | |---|---|---| | $R_2 \to R_2 - 3R_1$ | $E_1=\begin{bmatrix}1&0\\-3&1\end{bmatrix}$ | $\begin{bmatrix}1&2\\0&2\end{bmatrix}$ | | $R_2 \to \tfrac12 R_2$ | $E_2=\begin{bmatrix}1&0\\0&\frac12\end{bmatrix}$ | $\begin{bmatrix}1&2\\0&1\end{bmatrix}$ | | $R_1 \to R_1 - 2R_2$ | $E_3=\begin{bmatrix}1&-2\\0&1\end{bmatrix}$ | $\begin{bmatrix}1&0\\0&1\end{bmatrix}$ |</p>
+<p>Thus $E_3E_2E_1A = I$. Order matters: the first operation sits closest to $A$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Find $A^{-1}$, solve $A\mathbf{x}=\begin{bmatrix}5\\19\end{bmatrix}$, and find $\det A$.</p>
+<p><strong>Inverse.</strong> Since $E_3E_2E_1A=I$,</p>
+$$A^{-1}=E_3E_2E_1=\begin{bmatrix}4&-1\\-\frac32&\frac12\end{bmatrix}.$$
+<p><strong>Solution.</strong></p>
+$$\mathbf{x}=A^{-1}\begin{bmatrix}5\\19\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix}.$$
+<p>Check: $1+2(2)=5$ and $3(1)+8(2)=19$.</p>
+<p><strong>Determinant.</strong> Taking determinants of $E_3E_2E_1A=I$ gives $(1)(\tfrac12)(1)\det A = 1$, so $\det A = 2$.</p>
+<p><strong>Takeaway.</strong> A square matrix is invertible exactly when it can be written as a product of elementary matrices. Here, $A=E_1^{-1}E_2^{-1}E_3^{-1}$. Notice that the order reverses when you undo the steps.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

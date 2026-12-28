@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surjective Linear Transformation | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="surjective-linear-transformation">Surjective Linear Transformation</h2>
+<p>A linear transformation $T: V \to W$ is <strong>surjective</strong> (or <strong>onto</strong>) if for every $\mathbf{w} \in W$ there is at least one $\mathbf{v} \in V$ with $T(\mathbf{v}) = \mathbf{w}$. Equivalently, $\operatorname{range}(T) = W$.</p>
+<p><strong>Theorem.</strong> Let $T: \mathbb{R}^n \to \mathbb{R}^m$ be given by $T(\mathbf{x}) = A\mathbf{x}$. The following are equivalent:</p>
+<li>$T$ is surjective.</li>
+<li>The columns of $A$ span $\mathbb{R}^m$.</li>
+<li>$A$ has a pivot in every row, so $\operatorname{rank}(A) = m$.</li>
+<p><strong>Proof.</strong> Since $A\mathbf{x}$ is a linear combination of the columns of $A$, the range of $T$ is the column space of $A$. This gives (1) ⇔ (2). The dimension of the column space is $\operatorname{rank}(A)$, and an $m$-dimensional subspace of $\mathbb{R}^m$ is all of $\mathbb{R}^m$. This gives (2) ⇔ (3). $\blacksquare$</p>
+<p>Because $\operatorname{rank}(A) \le n$, surjectivity requires $n \ge m$. A linear map cannot cover a space of larger dimension than its domain. However, $n \ge m$ alone does not guarantee surjectivity.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Is $T(\mathbf{x}) = A\mathbf{x}$ surjective, where</p>
+$$A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \end{bmatrix}?$$
+<p>Replacing row 2 with $R_2 - 2R_1$ gives</p>
+$$\begin{bmatrix} 1 & 2 & 1 \\ 0 & 0 & 1 \end{bmatrix}.$$
+<p>Both rows have a pivot, so $T$ is surjective.</p>
+<p>To see this concretely, solve $A\mathbf{x} = (b_1, b_2)$. Setting the free variable $x_2 = 0$ gives $x_3 = b_2 - 2b_1$ and $x_1 = 3b_1 - b_2$. Every target therefore has a preimage. It has infinitely many, since $x_2$ could take any value.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> For which values of $k$ is the transformation with the following matrix onto $\mathbb{R}^3$?</p>
+$$B = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 1 \\ 1 & 1 & k \end{bmatrix}$$
+<p><strong>Solution.</strong> Apply $R_3 - R_1 - R_2$, which changes the third row to $(0, 0, k-3)$. A third pivot exists exactly when $k \neq 3$, so $T$ is surjective if and only if $k \neq 3$.</p>
+<p><strong>Find a missed output.</strong> When $k = 3$, row 3 of $B$ equals row 1 plus row 2. Every output $(b_1, b_2, b_3)$ must therefore satisfy $b_3 = b_1 + b_2$. The vector $(0, 0, 1)$ violates this condition, so no input maps to it. The range is only a plane in $\mathbb{R}^3$.</p>
+<p><strong>Strategy.</strong> To test surjectivity, row reduce and count pivot rows. To exhibit an unreachable vector, find the constraint that a zero row imposes on $\mathbf{b}$, then choose a vector that breaks it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

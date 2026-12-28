@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinant Equal Rows Columns | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="determinant-equal-rows-columns">Determinant Equal Rows Columns</h2>
+<p><strong>Theorem.</strong> Let $A$ be an $n \times n$ matrix with real entries and $n \ge 2$. If two rows of $A$ are identical, or two columns are identical, then $\det(A) = 0$.</p>
+<p><strong>Proof.</strong> Suppose rows $i$ and $j$ are equal, and let $B$ be the matrix obtained by swapping them. Swapping two rows reverses the sign of a determinant, so $\det(B) = -\det(A)$. But swapping identical rows changes nothing, so $B = A$. Therefore</p>
+$$\det(A) = -\det(A) \implies 2\det(A) = 0 \implies \det(A) = 0.$$
+<p>For equal columns, note that the columns of $A$ are the rows of $A^T$, and $\det(A^T) = \det(A)$. $\blacksquare$</p>
+<p>Geometrically, $|\det(A)|$ is the volume of the box spanned by the rows. If two edges coincide, the box is flat and has zero volume.</p>
+<h3 id="worked-example">Worked Example</h3>
+$$A = \begin{pmatrix} 2 & 5 & -1 \\ 4 & 0 & 3 \\ 2 & 5 & -1 \end{pmatrix}$$
+<p>Rows 1 and 3 match, so $\det(A) = 0$ with no computation. Expanding along row 2 confirms this:</p>
+$$\det(A) = -4\begin{vmatrix} 5 & -1 \\ 5 & -1 \end{vmatrix} + 0 - 3\begin{vmatrix} 2 & 5 \\ 2 & 5 \end{vmatrix} = 0.$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1.</strong> Solve for $x$:</p>
+$$D(x) = \begin{vmatrix} 1 & x & x^2 \\ 1 & 2 & 4 \\ 1 & 3 & 9 \end{vmatrix} = 0$$
+<p>Instead of expanding immediately, look for values of $x$ that duplicate a row. Setting $x = 2$ makes rows 1 and 2 equal, and $x = 3$ makes rows 1 and 3 equal. So both are roots. Since $D(x)$ has degree 2, there are no others: $x = 2$ or $x = 3$.</p>
+<p>The coefficient of $x^2$ is $\begin{vmatrix} 1 & 2 \\ 1 & 3 \end{vmatrix} = 1$, so we also get the factorization $D(x) = (x-2)(x-3)$.</p>
+<p><strong>Problem 2.</strong> Evaluate</p>
+$$\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{vmatrix}.$$
+<p>No two rows match yet. However, adding a multiple of one row to another preserves the determinant. Replace $R_3$ with $R_3 - R_2$, then $R_2$ with $R_2 - R_1$:</p>
+$$\begin{vmatrix} 1 & 2 & 3 \\ 3 & 3 & 3 \\ 3 & 3 & 3 \end{vmatrix} = 0.$$
+<p><strong>Strategy:</strong> before expanding, check for repeated rows or columns, including ones that row or column operations can create. Be careful with the converse: $\det(A) = 0$ does <em>not</em> imply that two rows or columns are equal. The matrix in Problem 2 is a counterexample. A zero determinant means the rows are linearly dependent, and duplication is only the simplest form of dependence.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

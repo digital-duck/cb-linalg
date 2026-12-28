@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitary Transformations Application | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unitary-transformations-application">Unitary Transformations Application</h2>
+<p>A square complex matrix $U$ is <strong>unitary</strong> if $U^<em>U = I$, where $U^</em>$ is the conjugate transpose. A real unitary matrix $Q$ is called <strong>orthogonal</strong> and satisfies $Q^TQ = I$. Its columns are perpendicular unit vectors, and its inverse is simply $Q^T$.</p>
+<p><strong>Theorem.</strong> A unitary transformation preserves inner products, and therefore lengths and angles.</p>
+<p><strong>Proof.</strong> For any vectors $\mathbf{x}$ and $\mathbf{y}$,</p>
+$$(U\mathbf{x})^*(U\mathbf{y}) = \mathbf{x}^*U^*U\mathbf{y} = \mathbf{x}^*\mathbf{y}.$$
+<p>Setting $\mathbf{y}=\mathbf{x}$ gives $\|U\mathbf{x}\| = \|\mathbf{x}\|$. Since real angles depend only on inner products and lengths, orthogonal matrices preserve angles too. $\blacksquare$</p>
+<p>This is why rotations in graphics and simulations move objects without stretching or shearing them. Orthogonal matrices with $\det Q = 1$ are rotations, while those with $\det Q=-1$, such as reflections, reverse orientation.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Rotate $\mathbf{u}=(5,0)$ and $\mathbf{v}=(5,5)$ using</p>
+$$Q=\begin{pmatrix}0.6 & -0.8\\ 0.8 & 0.6\end{pmatrix}.$$
+<p>This gives $Q\mathbf{u}=(3,4)$ and $Q\mathbf{v}=(-1,7)$. The lengths remain $5$ and $\sqrt{50}$. The dot product is $25$ both before and after, so the angle between the vectors stays $45^\circ$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1.</strong> A game rotates a point $\mathbf{p}=(1,2,3)$ by $90^\circ$ about the $z$-axis, then $90^\circ$ about the $x$-axis. Find the new position and a matrix that undoes the motion.</p>
+<p><strong>Solution.</strong> The first rotation is applied first, so it sits on the right:</p>
+$$M=R_xR_z=\begin{pmatrix}0&-1&0\\0&0&-1\\1&0&0\end{pmatrix},\qquad \mathbf{q}=M\mathbf{p}=(-2,-3,1).$$
+<p>A product of orthogonal matrices is orthogonal, so the undo matrix is $M^T$, with no row reduction needed. Check: $M^T\mathbf{q}=(1,2,3)$.</p>
+<p><strong>Problem 2.</strong> To save computation, a simulation approximates a small rotation by</p>
+$$A=\begin{pmatrix}1&-h\\h&1\end{pmatrix},\quad h=0.01.$$
+<p>What happens to an object after $10{,}000$ frames?</p>
+<p><strong>Solution.</strong> Test orthogonality: $A^TA=(1+h^2)I\neq I$. Each frame therefore multiplies every length by $\sqrt{1+h^2}$. After $10{,}000$ frames, the factor is</p>
+$$(1.0001)^{5000}\approx 1.65.$$
+<p>The object has grown by about $65\%$. To repair this, use $Q=A/\sqrt{1+h^2}$, which is exactly orthogonal. Its rotation angle is $\arctan h$, very close to $h$. In floating-point code, small rounding errors can still accumulate, so programs periodically re-orthonormalize the columns (for example, with the Gram–Schmidt process).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

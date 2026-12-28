@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extended Echelon Form | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="extended-echelon-form">Extended Echelon Form</h2>
+<p><strong>Definition.</strong> Let $A$ be an $m \times n$ matrix of rank $r$. Augment it with the $m \times m$ identity and row-reduce. The result, $N = \text{RREF}([A \mid I_m])$, is the <strong>extended echelon form</strong> of $A$. It partitions as</p>
+$$N = [\,B \mid J\,] = \left[\begin{array}{c|c} C & K \\ \hline 0 & L \end{array}\right]$$
+<p>Here $B$ (the first $n$ columns) is the RREF of $A$, and $J$ (the last $m$ columns) records the row operations. $C$ is $r \times n$ and holds the nonzero rows of $B$. $K$ is $r \times m$, and $L$ is $(m-r) \times m$.</p>
+<p><strong>Theorem.</strong> $J$ is invertible and $B = JA$. Consequently, $KA = C$ and $LA = 0$. Moreover:</p>
+<li>the null space of $A$ is $\mathcal{N}(C)$,</li>
+<li>the row space of $A$ is the row space of $C$,</li>
+<li>the column space of $A$ is $\mathcal{N}(L)$,</li>
+<li>the left null space of $A$ is the row space of $L$.</li>
+<p><em>Why:</em> Row operations amount to left multiplication by an invertible matrix $J$. Applying it gives $J[A \mid I_m] = [JA \mid J]$. So $A\mathbf{x} = \mathbf{b}$ is equivalent to $B\mathbf{x} = J\mathbf{b}$, which splits into $C\mathbf{x} = K\mathbf{b}$ and $\mathbf{0} = L\mathbf{b}$. Since $C$ has a pivot in every row, the first system is solvable whenever $L\mathbf{b} = \mathbf{0}$.</p>
+<p><strong>Worked example.</strong></p>
+$$[A \mid I_3] = \left[\begin{array}{cccc|ccc} 1&2&1&3&1&0&0\\ 2&4&0&2&0&1&0\\ 3&6&1&5&0&0&1 \end{array}\right]$$
+<p>Row-reducing all seven columns gives</p>
+$$N = \left[\begin{array}{cccc|ccc} 1&2&0&1&0&\tfrac12&0\\ 0&0&1&2&0&-\tfrac32&1\\ \hline 0&0&0&0&1&1&-1 \end{array}\right]$$
+<p>So $r = 2$, the top two rows give $C$ and $K$, and $L = [\,1 \;\; 1 \; -1\,]$.</p>
+<p><strong>Problem-solving application.</strong> <em>For which $\mathbf{b}$ is $A\mathbf{x} = \mathbf{b}$ solvable, and what are the solutions?</em></p>
+<li><strong>Test consistency</strong> with $L\mathbf{b} = \mathbf{0}$, which here means $b_1 + b_2 - b_3 = 0$.</li>
+<li><strong>Try</strong> $\mathbf{b} = (2, 2, 4)^T$. It passes, since $2 + 2 - 4 = 0$.</li>
+<li><strong>Compute</strong> $K\mathbf{b} = (1, 1)^T$.</li>
+<li><strong>Solve</strong> $C\mathbf{x} = K\mathbf{b}$, with free variables $x_2 = s$ and $x_4 = t$:</li>
+$$\mathbf{x} = (1 - 2s - t,\; s,\; 1 - 2t,\; t)^T$$
+<p>By contrast, $\mathbf{b} = (1, 0, 0)^T$ gives $L\mathbf{b} = 1 \neq 0$, so no solution exists.</p>
+<p>The payoff is that one row reduction handles every right-hand side. For each new $\mathbf{b}$, you only need the products $L\mathbf{b}$ and $K\mathbf{b}$.</p>
+<p><strong>Check yourself:</strong> Is $\mathbf{b} = (1, 4, 5)^T$ in the column space of $A$? If so, find one solution.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

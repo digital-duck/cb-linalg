@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthonormal Diagonalization | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orthonormal-diagonalization">Orthonormal Diagonalization</h2>
+<p><strong>Definition.</strong> A matrix $A \in \mathbb{C}^{n\times n}$ is <strong>unitarily (orthonormally) diagonalizable</strong> if $A = UDU^<em>$, where $D$ is diagonal and $U^</em>U = I$. Recall that $U^*$ is the conjugate transpose. The columns of $U$ form an orthonormal basis of eigenvectors, and the entries of $D$ are the matching eigenvalues.</p>
+<p><strong>Spectral Theorem.</strong> $A$ is unitarily diagonalizable if and only if it commutes with its conjugate transpose: $A^<em>A = AA^</em>$.</p>
+<p><strong>Proof.</strong> ($\Rightarrow$) If $A = UDU^<em>$, then $A^</em>A = U\bar{D}DU^<em>$ and $AA^</em> = UD\bar{D}U^*$. Diagonal matrices commute, so these are equal.</p>
+<p>($\Leftarrow$) Recall Schur's theorem: every square matrix can be written $A = UTU^<em>$ with $U^</em>U = I$ and $T$ upper triangular. The condition $A^<em>A = AA^</em>$ implies $T^<em>T = TT^</em>$. Comparing the $(1,1)$ entries gives</p>
+$$|t_{11}|^2 = \sum_{j=1}^{n} |t_{1j}|^2,$$
+<p>so $t_{12} = \dots = t_{1n} = 0$. Repeating this for rows $2, \dots, n$ shows that $T$ is diagonal. $\blacksquare$</p>
+<p>The condition holds whenever $A^<em> = A$, $A^</em> = -A$, or $A^<em>A = I$. For </em>real* orthogonal diagonalization $A = QDQ^T$, the condition is that $A$ be symmetric.</p>
+<p><strong>Worked example.</strong> Diagonalize $A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$.</p>
+<li><strong>Check the condition:</strong> $A^TA = AA^T = 2I$.</li>
+<li><strong>Find eigenvalues:</strong> $(1-\lambda)^2 + 1 = 0$, so $\lambda = 1 \pm i$.</li>
+<li><strong>Find eigenvectors:</strong> $v_1 = (1, -i)^T$ and $v_2 = (1, i)^T$. Their inner product $v_1^*v_2 = 1 + i^2 = 0$, so they are orthogonal.</li>
+<li><strong>Normalize:</strong></li>
+$$U = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ -i & i \end{pmatrix}, \qquad D = \begin{pmatrix} 1+i & 0 \\ 0 & 1-i \end{pmatrix}.$$
+<p>Although $A$ is not symmetric, it is unitarily diagonalizable over $\mathbb{C}$.</p>
+<p><strong>Problem-solving application.</strong> Compute $A^{8}$. Since $U^*U = I$, the inner factors cancel:</p>
+$$A^8 = UD^8U^*.$$
+<p>Because $1 \pm i = \sqrt2\, e^{\pm i\pi/4}$, we have $(1 \pm i)^8 = 16\,e^{\pm 2\pi i} = 16$. Therefore $D^8 = 16I$ and $A^8 = 16I$, with no repeated matrix multiplication.</p>
+<p><strong>Strategy for problems:</strong></p>
+<li>Test $A^<em>A = AA^</em>$ first.</li>
+<li>If this test passes, eigenvectors for distinct eigenvalues are automatically orthogonal.</li>
+<li>Within a repeated eigenvalue's eigenspace, apply Gram–Schmidt.</li>
+<li>For powers and polynomials of $A$, apply the operation to the diagonal entries of $D$, then multiply by $U$ on the left and $U^*$ on the right.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

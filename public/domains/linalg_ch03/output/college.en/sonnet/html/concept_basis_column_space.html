@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basis Column Space | Linalg Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="basis-column-space">Basis Column Space</h2>
+<p>The <strong>column space</strong> of an $m \times n$ matrix $A$, written $\operatorname{Col}A$, is the set of all linear combinations of its columns. A <strong>basis</strong> for it is a set of vectors that spans $\operatorname{Col}A$ and is linearly independent, so it contains no redundancy.</p>
+<p><strong>Pivot Column Theorem.</strong> The columns of $A$ that correspond to pivot columns of $R = \operatorname{rref}(A)$ form a basis for $\operatorname{Col}A$.</p>
+<p><strong>Proof.</strong> Row operations give $R = EA$ with $E$ invertible, so $A\mathbf{x}=\mathbf{0}$ exactly when $R\mathbf{x}=\mathbf{0}$. Thus the columns of $A$ satisfy the same linear dependence relations as the columns of $R$. In $R$, the pivot columns are independent, and every other column is a combination of them. The same is therefore true of the corresponding columns of $A$. $\blacksquare$</p>
+<p>It follows that $\dim(\operatorname{Col}A)$ equals the number of pivots, which is the <strong>rank</strong> of $A$.</p>
+<h3 id="worked-example">Worked Example</h3>
+$$A=\begin{bmatrix}1&2&0&3\\2&4&1&8\\3&6&1&11\end{bmatrix}\;\longrightarrow\; R=\begin{bmatrix}1&2&0&3\\0&0&1&2\\0&0&0&0\end{bmatrix}$$
+<p>The pivots are in columns 1 and 3, so take those columns <strong>from $A$</strong>:</p>
+$$\mathcal{B}=\left\{\begin{bmatrix}1\\2\\3\end{bmatrix},\begin{bmatrix}0\\1\\1\end{bmatrix}\right\}$$
+<p>The rank is 2, so $\operatorname{Col}A$ is a plane in $\mathbb{R}^3$. The discarded columns are redundant: $\mathbf{a}_2 = 2\mathbf{a}_1$ and $\mathbf{a}_4 = 3\mathbf{a}_1 + 2\mathbf{a}_3$. You can read these coefficients directly from $R$.</p>
+<p><strong>Common error:</strong> do not use the pivot columns of $R$. Row operations preserve dependence relations but usually change the column space. Here every combination of the columns of $R$ has third entry $0$, yet $\mathbf{a}_1$ does not.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Are $\mathbf{b}=(2,7,9)^T$ and $\mathbf{c}=(1,1,1)^T$ in $\operatorname{Col}A$?</p>
+<p><strong>Strategy.</strong> Use only the basis, which leaves two unknowns instead of four. Solve $s\,\mathbf{a}_1+t\,\mathbf{a}_3$ equal to the target vector.</p>
+<p>For $\mathbf{b}$, the first entry gives $s=2$. The second gives $2(2)+t=7$, so $t=3$. Check the third: $3(2)+3=9$. ✓ Therefore $\mathbf{b}=2\mathbf{a}_1+3\mathbf{a}_3$ is in $\operatorname{Col}A$, and $A\mathbf{x}=\mathbf{b}$ is consistent, with one solution $\mathbf{x}=(2,0,3,0)^T$.</p>
+<p>For $\mathbf{c}$, the first two entries force $s=1$ and $t=-1$. The third entry is then $3(1)+(-1)=2\neq 1$. Therefore $\mathbf{c}$ is not in $\operatorname{Col}A$, and $A\mathbf{x}=\mathbf{c}$ has no solution.</p>
+<p><strong>Your turn.</strong> Change the $(3,4)$ entry of $A$ from $11$ to $12$. Find the new basis and rank, then decide whether $\mathbf{c}$ now lies in the column space.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch3: Matrices (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

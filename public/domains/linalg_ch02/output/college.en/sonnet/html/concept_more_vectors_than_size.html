@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More Vectors Than Size | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="more-vectors-than-size">More Vectors Than Size</h2>
+<p><strong>Theorem.</strong> If $v_1, \dots, v_n \in \mathbb{C}^m$ and $n > m$, then these vectors are <strong>linearly dependent</strong>: there exist scalars $c_1, \dots, c_n \in \mathbb{C}$, not all zero, such that</p>
+$$c_1v_1 + c_2v_2 + \cdots + c_nv_n = 0.$$
+<p><strong>Proof.</strong> Let $A$ be the $m \times n$ matrix with columns $v_j$, so the equation above is $Ac = 0$. Row reduction preserves the solution set and produces at most one pivot per row, hence at most $m$ pivots. Since there are $n > m$ columns, at least one column has no pivot, so its variable is free. Setting that variable to $1$ gives a nonzero solution $c$. $\blacksquare$</p>
+<p>Intuitively, $\mathbb{C}^m$ has only $m$ independent directions. The converse is false: having $m$ or fewer vectors does <em>not</em> guarantee independence.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find a dependence among $v_1 = (1, i)$, $v_2 = (i, 1)$, and $v_3 = (2, 0)$ in $\mathbb{C}^2$.</p>
+<p>Three vectors in a space of size two must be dependent. Write $c_1v_1 + c_2v_2 + c_3v_3 = 0$ by components:</p>
+$$c_1 + ic_2 + 2c_3 = 0, \qquad ic_1 + c_2 = 0.$$
+<p>The second equation gives $c_2 = -ic_1$. Substituting into the first gives $2c_1 + 2c_3 = 0$, so $c_3 = -c_1$. Choosing $c_1 = 1$:</p>
+$$v_1 - i\,v_2 - v_3 = 0.$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Show that every matrix $M \in \mathbb{C}^{m \times m}$, with $m \ge 1$, has an eigenvalue.</p>
+<p><strong>Strategy.</strong> When you need a polynomial relation, manufacture more than $m$ vectors.</p>
+<p>Pick any $v \neq 0$. The $m+1$ vectors $v, Mv, M^2v, \dots, M^mv$ must be dependent, so some coefficients, not all zero, satisfy</p>
+$$p(M)v = a_0v + a_1Mv + \cdots + a_mM^mv = 0.$$
+<p>The polynomial $p$ cannot be a nonzero constant, because $a_0v = 0$ forces $a_0 = 0$. By the Fundamental Theorem of Algebra, $p$ factors over $\mathbb{C}$, with degree $d \ge 1$ and $a_d \neq 0$:</p>
+$$a_d(M - \lambda_1I)(M - \lambda_2I)\cdots(M - \lambda_dI)v = 0.$$
+<p>If every factor $M - \lambda_jI$ were invertible, we could cancel them all and conclude $v = 0$, a contradiction. So some $M - \lambda_jI$ is not invertible, and $\lambda_j$ is an eigenvalue. $\blacksquare$</p>
+<p><strong>Takeaway.</strong> To prove dependence, you often need no arithmetic at all: just count the vectors and compare with $m$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

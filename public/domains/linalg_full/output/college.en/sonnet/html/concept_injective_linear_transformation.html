@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injective Linear Transformation | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="injective-linear-transformation">Injective Linear Transformation</h2>
+<p><strong>Definition.</strong> A linear transformation $T: V \to W$ is <strong>injective</strong> (one-to-one) if equal outputs can only come from equal inputs:</p>
+$$T(\mathbf{u}) = T(\mathbf{v}) \implies \mathbf{u} = \mathbf{v}.$$
+<p>Linearity gives a much easier test. The <strong>kernel</strong> of $T$ is $\ker T = \{\mathbf{v} \in V : T(\mathbf{v}) = \mathbf{0}\}$.</p>
+<p><strong>Theorem.</strong> $T$ is injective if and only if $\ker T = \{\mathbf{0}\}$.</p>
+<p><strong>Proof.</strong> ($\Rightarrow$) Linearity gives $T(\mathbf{0}) = \mathbf{0}$. If $T(\mathbf{v}) = \mathbf{0} = T(\mathbf{0})$, injectivity forces $\mathbf{v} = \mathbf{0}$. ($\Leftarrow$) If $T(\mathbf{u}) = T(\mathbf{v})$, then $T(\mathbf{u} - \mathbf{v}) = \mathbf{0}$. So $\mathbf{u} - \mathbf{v} \in \ker T = \{\mathbf{0}\}$, giving $\mathbf{u} = \mathbf{v}$. $\blacksquare$</p>
+<p>For a matrix map $T(\mathbf{x}) = A\mathbf{x}$ with $A$ of size $m \times n$, injectivity means $A\mathbf{x} = \mathbf{0}$ has only the trivial solution. Equivalently, the columns of $A$ are linearly independent, or $\operatorname{rank}(A) = n$ (a pivot in every column).</p>
+<p><strong>Worked example.</strong> Is $T: \mathbb{R}^2 \to \mathbb{R}^3$, $T(x, y) = (x + y,\; x - y,\; 2x)$, injective?</p>
+<p>Set $T(x,y) = \mathbf{0}$:</p>
+$$x + y = 0, \quad x - y = 0, \quad 2x = 0.$$
+<p>The third equation gives $x = 0$, and then the first gives $y = 0$. The kernel is $\{\mathbf{0}\}$, so $T$ <strong>is injective</strong>. Its outputs fill only a plane in $\mathbb{R}^3$, so injectivity does not require reaching every vector in the codomain.</p>
+<p><strong>Problem-solving application.</strong> A sensor system converts three unknown signals $\mathbf{x}$ into readings $A\mathbf{x}$, where</p>
+$$A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & k \end{pmatrix}.$$
+<p>For which $k$ can every signal be uniquely recovered from its readings?</p>
+<p>Unique recovery is exactly injectivity. Subtract rows 1 and 2 from row 3:</p>
+$$\begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & k-2 \end{pmatrix}.$$
+<p>There are three pivots precisely when $k \neq 2$, so those values work.</p>
+<p>When $k = 2$, solving $A\mathbf{x} = \mathbf{0}$ gives $\mathbf{x} = t(-1, -1, 1)$. Signals differing by any such vector produce identical readings. For instance, $(1,1,0)$ and $(0,0,1)$ both yield $(1,1,2)$.</p>
+<p><strong>Quick dimension check.</strong> By rank–nullity, $\dim V = \dim(\ker T) + \operatorname{rank} T$. An injective map has $\dim(\ker T) = 0$, so for finite-dimensional spaces $\dim V = \operatorname{rank} T \le \dim W$. Therefore no linear map $\mathbb{R}^3 \to \mathbb{R}^2$ can be injective: you can rule it out without any row reduction. The converse fails, since having $\dim V \le \dim W$ does not guarantee injectivity (the zero map is a counterexample when $V \neq \{\mathbf{0}\}$).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

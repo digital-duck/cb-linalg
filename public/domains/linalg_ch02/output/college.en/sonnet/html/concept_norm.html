@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norm | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="norm">Norm</h2>
+<p>The <strong>norm</strong> (also called the Euclidean norm or 2-norm) of a vector $\mathbf{v} = (v_1, \dots, v_n) \in \mathbb{C}^n$ measures its length. It is the square root of the sum of the squared moduli of its entries:</p>
+$$\|\mathbf{v}\| = \sqrt{\sum_{k=1}^{n} |v_k|^2} = \sqrt{\mathbf{v}^\dagger \mathbf{v}}$$
+<p>Here $\mathbf{v}^\dagger$ is the conjugate transpose. The modulus matters: for $z = a+bi$, $|z|^2 = a^2+b^2$, which is never negative, whereas $z^2$ can be negative or non-real.</p>
+<h3 id="key-properties">Key properties</h3>
+<p>For all vectors $\mathbf{u}, \mathbf{v}$ and every scalar $c \in \mathbb{C}$:</p>
+<li><strong>Positivity:</strong> $\|\mathbf{v}\| \ge 0$, with equality only when $\mathbf{v} = \mathbf{0}$.</li>
+<li><strong>Scaling:</strong> $\|c\mathbf{v}\| = |c|\,\|\mathbf{v}\|$.</li>
+<li><strong>Triangle inequality:</strong> $\|\mathbf{u}+\mathbf{v}\| \le \|\mathbf{u}\| + \|\mathbf{v}\|$.</li>
+<p><strong>Proof of property 3.</strong> Expanding the square gives</p>
+$$\|\mathbf{u}+\mathbf{v}\|^2 = \|\mathbf{u}\|^2 + 2\,\mathrm{Re}(\mathbf{u}^\dagger\mathbf{v}) + \|\mathbf{v}\|^2.$$
+<p>The Cauchy–Schwarz inequality states that $|\mathbf{u}^\dagger\mathbf{v}| \le \|\mathbf{u}\|\,\|\mathbf{v}\|$. Since $\mathrm{Re}(z) \le |z|$, the right side is at most $(\|\mathbf{u}\|+\|\mathbf{v}\|)^2$. Taking square roots finishes the proof. $\qquad\blacksquare$</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Find the norm of $\mathbf{v} = (1+2i,\; -2,\; 4i)$, then <strong>normalize</strong> it.</p>
+<p>The squared moduli are $1^2+2^2 = 5$, $(-2)^2 = 4$, and $4^2 = 16$. Therefore</p>
+$$\|\mathbf{v}\| = \sqrt{5+4+16} = 5.$$
+<p>A <strong>unit vector</strong> has norm 1. By the scaling property, dividing any nonzero vector by its norm produces one:</p>
+$$\hat{\mathbf{v}} = \tfrac{1}{5}(1+2i,\; -2,\; 4i).$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Which multiple of $\mathbf{b} = (1,1)$ is closest to $\mathbf{a} = (3,1)$?</p>
+<p><strong>Strategy.</strong> The distance between two vectors is the norm of their difference, so we minimize $\|\mathbf{a} - t\mathbf{b}\|$ over real $t$. (For these real vectors, a non-real $t$ would only add to the distance.) Minimizing the <em>square</em> of the norm gives the same $t$ and avoids the square root:</p>
+$$f(t) = (3-t)^2 + (1-t)^2 = 2(t-2)^2 + 2.$$
+<p>The minimum occurs at $t = 2$, so the closest point is $(2,2)$, at distance $\sqrt{2}$.</p>
+<p><strong>Check.</strong> The error vector $\mathbf{a} - 2\mathbf{b} = (1,-1)$ satisfies $\mathbf{b}^\dagger(1,-1) = 0$: it is perpendicular to $\mathbf{b}$. This is the geometric idea behind projection and least-squares fitting.</p>
+<p><strong>Try it.</strong> Find every $c \in \mathbb{C}$ such that $(c,\; ic,\; c)$ is a unit vector. (Answer: all $c$ with $|c| = 1/\sqrt{3}$, a whole circle of solutions in the complex plane.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invertible Linear Transformation | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="invertible-linear-transformation">Invertible Linear Transformation</h2>
+<p>A linear transformation $T: V \to W$ is <strong>invertible</strong> if there is a transformation $S: W \to V$ such that</p>
+$$S \circ T = I_V \quad \text{and} \quad T \circ S = I_W,$$
+<p>where $I_V$ and $I_W$ are identity maps. We call $S$ the <strong>inverse</strong> of $T$ and write it $T^{-1}$. Informally, $T^{-1}$ undoes $T$ without losing any information.</p>
+<p><strong>Theorem.</strong> $T$ is invertible exactly when it is one-to-one and onto, and its inverse is then automatically linear.</p>
+<p><em>Proof.</em> A function has a two-sided inverse exactly when it is one-to-one and onto. For linearity, take $w_1, w_2 \in W$ and a scalar $c$, and let $v_i = T^{-1}(w_i)$. Since $T$ is linear, $T(cv_1 + v_2) = cw_1 + w_2$. Applying $T^{-1}$ to both sides gives $T^{-1}(cw_1 + w_2) = cv_1 + v_2 = cT^{-1}(w_1) + T^{-1}(w_2)$. $\blacksquare$</p>
+<p>If $T(\mathbf{x}) = A\mathbf{x}$ maps $\mathbb{R}^n \to \mathbb{R}^n$, then $T$ is invertible exactly when $\det A \neq 0$, and $T^{-1}(\mathbf{y}) = A^{-1}\mathbf{y}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $T(x, y) = (2x + y,\; 5x + 3y)$. Its matrix is</p>
+$$A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}, \qquad \det A = (2)(3) - (1)(5) = 1 \neq 0.$$
+<p>So $T$ is invertible, with</p>
+$$A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}, \qquad T^{-1}(a, b) = (3a - b,\; -5a + 2b).$$
+<p>To check, note that $T(1, 2) = (4, 11)$ and $T^{-1}(4, 11) = (1, 2)$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Find a polynomial $p$ of degree at most 2 satisfying $p + p' = x^2$.</p>
+<p><strong>Strategy.</strong> Define $T(p) = p + p'$ on the space $P_2$ of such polynomials. This map is linear, and we want $T^{-1}(x^2)$.</p>
+<p>Write $T = I + D$, where $D$ is differentiation. On $P_2$, three derivatives give zero, so $D^3 = 0$. Therefore</p>
+$$(I + D)(I - D + D^2) = I + D^3 = I,$$
+<p>and the product in the reverse order also equals $I$. Hence $T$ is invertible, with $T^{-1}(q) = q - q' + q''$.</p>
+<p><strong>Solve.</strong> Setting $q = x^2$ gives</p>
+$$p = x^2 - 2x + 2.$$
+<p><strong>Check.</strong> $p + p' = (x^2 - 2x + 2) + (2x - 2) = x^2$.</p>
+<p>Because $T$ is invertible, this solution is the <em>only</em> one in $P_2$. The same inverse also solves $p + p' = q$ for every other $q \in P_2$, with no new system of equations required.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minor And Cofactor | Linalg Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="minor-and-cofactor">Minor And Cofactor</h2>
+<p><strong>Definition.</strong> Let $A=[a_{ij}]$ be an $n\times n$ matrix with $n\ge 2$. The <strong>minor</strong> $M_{ij}$ is the determinant of the $(n-1)\times(n-1)$ submatrix left after deleting row $i$ and column $j$. The <strong>cofactor</strong> attaches a position-dependent sign:</p>
+$$C_{ij}=(-1)^{i+j}M_{ij}$$
+<p>The signs form a checkerboard, starting with $+$ in the top-left corner:</p>
+$$\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}$$
+<p><strong>Why they matter (Laplace expansion).</strong> For any fixed row $i$,</p>
+$$\det A=\sum_{j=1}^{n}a_{ij}C_{ij},$$
+<p>and the analogous sum down any column gives the same value. This reduces one $n\times n$ determinant to $n$ smaller ones.</p>
+<p><strong>Worked example.</strong> Find $C_{12}$ and $C_{22}$ for</p>
+$$A=\begin{bmatrix}2&1&3\\4&0&-1\\5&0&6\end{bmatrix}$$
+<p>Delete row 1 and column 2:</p>
+$$M_{12}=\det\begin{bmatrix}4&-1\\5&6\end{bmatrix}=24-(-5)=29,\qquad C_{12}=(-1)^{3}(29)=-29$$
+<p>Delete row 2 and column 2:</p>
+$$M_{22}=\det\begin{bmatrix}2&3\\5&6\end{bmatrix}=12-15=-3,\qquad C_{22}=(-1)^{4}(-3)=-3$$
+<p>Note that a cofactor's sign depends on both the checkerboard <em>and</em> the minor's own sign.</p>
+<p><strong>Problem-solving application.</strong></p>
+<p><em>Problem 1: Compute $\det A$ efficiently.</em> Column 2 contains two zeros, so expand along it:</p>
+$$\det A = a_{12}C_{12}+a_{22}C_{22}+a_{32}C_{32}=(1)(-29)+0+0=-29$$
+<p>Only one minor was needed. <strong>Strategy:</strong> choose the row or column with the most zeros.</p>
+<p><em>Problem 2: For which $k$ is $B$ singular (non-invertible)?</em></p>
+$$B=\begin{bmatrix}k&2&1\\0&3&0\\4&5&k\end{bmatrix}$$
+<p>Expand along row 2, whose only nonzero entry is $b_{22}=3$:</p>
+$$\det B=3\,C_{22}=3\det\begin{bmatrix}k&1\\4&k\end{bmatrix}=3(k^2-4)$$
+<p>A matrix is singular exactly when its determinant is zero, so $k=\pm 2$.</p>
+<p><strong>Beyond determinants.</strong> Collecting all cofactors into a matrix and transposing it gives the <strong>adjugate</strong>. When $\det A\neq 0$,</p>
+$$A^{-1}=\frac{1}{\det A}\operatorname{adj}(A)$$
+<p>For the matrix $A$ above, $(A^{-1})_{21}=C_{12}/\det A=1$. Notice the swapped indices caused by the transpose.</p>
+<p><strong>Cost check.</strong> Full recursive expansion satisfies $T(n)=n\,T(n-1)+\Theta(n)$ (counting only the work to combine terms beyond the recursive calls), so $T(n)=\Theta(n!)$. Cofactors are excellent for small, sparse, or symbolic matrices. For large numerical ones, use row reduction, which takes $O(n^3)$ arithmetic operations.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch5: Determinants (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

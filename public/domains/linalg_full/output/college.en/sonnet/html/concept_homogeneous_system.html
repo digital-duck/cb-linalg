@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homogeneous System | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="homogeneous-system">Homogeneous System</h2>
+<p><strong>Definition.</strong> A linear system $LS(A, \mathbf{0})$, or $A\mathbf{x} = \mathbf{0}$, is <strong>homogeneous</strong> if every constant term is zero. Here $A$ is an $m \times n$ coefficient matrix and $\mathbf{x}$ holds the $n$ unknowns.</p>
+<p>Since $A\mathbf{0} = \mathbf{0}$, the <strong>trivial solution</strong> $\mathbf{x} = \mathbf{0}$ always works, so the system is always consistent. The real question is whether <em>nontrivial</em> solutions exist.</p>
+<p><strong>Theorem.</strong> If a homogeneous system has more unknowns than equations ($n > m$), it has infinitely many solutions.</p>
+<p><strong>Proof.</strong> Row-reduce $A$ and let $r$ be the number of pivots. Each row holds at most one pivot, so $r \le m < n$. This leaves $n - r \ge 1$ free variables. The system is consistent, and each real value of a free variable gives a different solution. $\blacksquare$</p>
+<p>The converse is false: a system with $n \le m$ can also have nontrivial solutions if $r < n$.</p>
+<p><strong>Worked example.</strong> Solve</p>
+$$\begin{aligned} x_1 + 2x_2 - x_3 &= 0 \\ 2x_1 + 4x_2 + x_3 &= 0 \end{aligned}$$
+<p>Row operations never change a column of zeros, so we reduce $A$ alone:</p>
+$$\begin{bmatrix} 1 & 2 & -1 \\ 2 & 4 & 1 \end{bmatrix} \xrightarrow{R_2 - 2R_1} \begin{bmatrix} 1 & 2 & -1 \\ 0 & 0 & 3 \end{bmatrix} \xrightarrow{\text{RREF}} \begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+<p>The pivot variables are $x_1$ and $x_3$, and $x_2 = t$ is free. Therefore $x_1 = -2t$ and $x_3 = 0$:</p>
+$$\mathbf{x} = t\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \quad t \in \mathbb{R}$$
+<p>Geometrically, two planes through the origin intersect in a line through the origin.</p>
+<p><strong>Problem-solving application: balancing a reaction.</strong> Balance $a\,\mathrm{C_3H_8} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$.</p>
+<p>Conserving each element gives a homogeneous system:</p>
+$$\begin{aligned} \text{C:}\quad & 3a - c = 0 \\ \text{H:}\quad & 8a - 2d = 0 \\ \text{O:}\quad & 2b - 2c - d = 0 \end{aligned}$$
+<p>With four unknowns and three equations, the theorem guarantees nontrivial solutions before any algebra. Setting $a = t$ gives $c = 3t$, $d = 4t$, and $b = 5t$. The smallest positive integers come from $t = 1$:</p>
+$$\mathrm{C_3H_8 + 5\,O_2 \to 3\,CO_2 + 4\,H_2O}$$
+<p>The trivial solution $t = 0$ is mathematically valid but chemically meaningless, since it describes no reaction.</p>
+<p><strong>Strategy.</strong> For any homogeneous system, count pivots: $r = n$ means only the trivial solution exists, while $r < n$ means there are $n - r$ independent directions of solutions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplicity Bounds | Linalg Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="multiplicity-bounds">Multiplicity Bounds</h2>
+<p>Let $A$ be an $n \times n$ matrix with eigenvalue $\lambda$. The <strong>algebraic multiplicity</strong> $a(\lambda)$ is the number of times $\lambda$ occurs as a root of $p(t)=\det(A-tI)$. The <strong>geometric multiplicity</strong> $g(\lambda)=\dim\ker(A-\lambda I)$ is the number of linearly independent eigenvectors for $\lambda$.</p>
+<p><strong>Theorem.</strong> For every eigenvalue $\lambda$,</p>
+$$1 \le g(\lambda) \le a(\lambda) \le n.$$
+<p>Over $\mathbb{C}$, the algebraic multiplicities of the distinct eigenvalues sum to $n$, so there are at most $n$ distinct eigenvalues.</p>
+<p><strong>Proof.</strong> An eigenvalue has a nonzero eigenvector, so $g \ge 1$. Extend a basis of the eigenspace (with $g$ vectors) to a basis of $\mathbb{C}^n$. In this basis, $A$ is similar to</p>
+$$\begin{pmatrix} \lambda I_g & B \\ 0 & C \end{pmatrix},$$
+<p>so $p(t)=(\lambda-t)^g\det(C-tI)$. Hence $\lambda$ is a root at least $g$ times, giving $g\le a$. Finally, $p$ has degree $n$ and, by the Fundamental Theorem of Algebra, exactly $n$ complex roots counted with multiplicity. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+$$A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&5\end{pmatrix}$$
+<p>Since $A$ is triangular, $p(t)=(2-t)^2(5-t)$, so $a(2)=2$ and $a(5)=1$. These sum to $3=n$.</p>
+<p>The matrix $A-2I$ has rank $2$, so $g(2)=3-2=1$. For $\lambda=5$, the bounds $1\le g(5)\le a(5)=1$ force $g(5)=1$ with no computation.</p>
+<p>There are only $1+1=2$ independent eigenvectors, so $A$ is <strong>not diagonalizable</strong>. Diagonalization requires $g(\lambda)=a(\lambda)$ for every eigenvalue.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A $5\times5$ matrix $M$ has $p(t)=-(t-4)^3(t+1)^2$ and $\operatorname{rank}(M-4I)=3$. What can you conclude?</p>
+<li><strong>Compute what is determined.</strong> By rank–nullity, $g(4)=5-3=2$.</li>
+<li><strong>Bound what is not.</strong> Since $a(-1)=2$, we know $g(-1)\in\{1,2\}$.</li>
+<li><strong>Count eigenvectors.</strong> $M$ has either $3$ or $4$ independent eigenvectors.</li>
+<li><strong>Decide.</strong> Because $g(4)=2<3=a(4)$, $M$ is not diagonalizable, whatever the value of $g(-1)$.</li>
+<p><strong>Sanity check.</strong> A claim that $\operatorname{rank}(M-4I)=1$ would imply $g(4)=4>a(4)=3$, which is impossible. The bounds therefore tell you that $2\le\operatorname{rank}(M-4I)\le 4$ before you do any row reduction.</p>
+<p><strong>Strategy:</strong> find algebraic multiplicities first. Any eigenvalue with $a=1$ automatically has $g=1$, so only repeated roots need a rank calculation to test diagonalizability.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch6: Eigenvalues (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

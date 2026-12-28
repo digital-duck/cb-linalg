@@ -1,0 +1,184 @@
+# SPL Run: build_concept_book
+
+- **Adapter:** claude_cli
+- **Model:** claude-sonnet-5-6
+- **Tokens:** 3136 in / 1785 out
+- **Latency:** 50664ms
+- **Timestamp:** 2026-12-27 22:10:13
+
+## Output
+
+```output
+
+
+---
+
+## Matrix Vector Product
+
+Let $A$ be an $m \times n$ matrix with columns $\mathbf{a}_1, \dots, \mathbf{a}_n \in \mathbb{R}^m$, and let $\mathbf{u} \in \mathbb{R}^n$. The **matrix vector product** $A\mathbf{u}$ is the linear combination of the columns of $A$, using the entries of $\mathbf{u}$ as scalars:
+
+$$A\mathbf{u} = u_1\mathbf{a}_1 + u_2\mathbf{a}_2 + \cdots + u_n\mathbf{a}_n$$
+
+The number of entries in $\mathbf{u}$ must equal the number of columns of $A$. The result lies in $\mathbb{R}^m$. Entry by entry, $(A\mathbf{u})_i = \sum_{j=1}^{n} a_{ij}u_j$, which is the dot product of row $i$ with $\mathbf{u}$. Computing all $m$ entries this way takes $O(mn)$ arithmetic operations.
+
+### Worked Example
+
+$$A = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ -1 & 4 \end{bmatrix}, \quad \mathbf{u} = \begin{bmatrix} 3 \\ -2 \end{bmatrix}$$
+
+Weight the columns and add:
+
+$$A\mathbf{u} = 3\begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix} + (-2)\begin{bmatrix} 1 \\ 3 \\ 4 \end{bmatrix} = \begin{bmatrix} 4 \\ -6 \\ -11 \end{bmatrix}$$
+
+As a check, the first row gives $2(3) + 1(-2) = 4$.
+
+### A Key Property: Linearity
+
+For vectors $\mathbf{u}, \mathbf{v} \in \mathbb{R}^n$ and scalars $c, d$:
+
+$$A(c\mathbf{u} + d\mathbf{v}) = cA\mathbf{u} + dA\mathbf{v}$$
+
+**Proof.** By definition, the left side is $\sum_j (cu_j + dv_j)\mathbf{a}_j$. Splitting the sum gives $c\sum_j u_j\mathbf{a}_j + d\sum_j v_j\mathbf{a}_j$, which is the right side. $\blacksquare$
+
+### Problem-Solving Application
+
+The column view turns the question "Does $A\mathbf{x} = \mathbf{b}$ have a solution?" into "Can $\mathbf{b}$ be built from the columns of $A$?"
+
+**Problem.** Can $\mathbf{b} = (2, 3, 4)$ be written as $A\mathbf{x}$, where the columns of $A$ are $(1,0,1)$ and $(0,1,1)$?
+
+**Solution.** We need
+
+$$x_1\begin{bmatrix}1\\0\\1\end{bmatrix} + x_2\begin{bmatrix}0\\1\\1\end{bmatrix} = \begin{bmatrix}2\\3\\4\end{bmatrix}$$
+
+The first two entries force $x_1 = 2$ and $x_2 = 3$. The third entry then equals $2 + 3 = 5$, not $4$. Therefore no solution exists: $\mathbf{b}$ is outside the **span** of the columns.
+
+If the target were $(2,3,5)$ instead, then $\mathbf{x} = (2,3)$ would solve it. In general, $A\mathbf{x} = \mathbf{b}$ is solvable exactly when $\mathbf{b}$ is in the span of the columns of $A$.
+
+**Try it.** If $A\mathbf{u} = (1, 4)$ and $A\mathbf{v} = (2, -1)$, find $A(3\mathbf{u} - \mathbf{v})$ without knowing $A$. Linearity gives $3(1,4) - (2,-1) = (1, 13)$.
+
+---
+
+## Eigenvalue Eigenvector
+
+**Definition.** A nonzero vector $\mathbf{x}$ is an **eigenvector** of a square matrix $A$ with **eigenvalue** $\lambda$ if
+
+$$A\mathbf{x} = \lambda\mathbf{x}.$$
+
+Multiplying by $A$ usually changes a vector's direction. An eigenvector stays on the same line through the origin and is only scaled by $\lambda$ (reversed if $\lambda<0$, sent to zero if $\lambda=0$).
+
+**Finding them.** Rewrite the equation as $(A-\lambda I)\mathbf{x}=\mathbf{0}$. A nonzero solution exists exactly when $A-\lambda I$ is not invertible, so the eigenvalues are the roots of the **characteristic equation**
+
+$$\det(A-\lambda I)=0.$$
+
+For each root, solve $(A-\lambda I)\mathbf{x}=\mathbf{0}$ to get its eigenvectors. Any nonzero multiple of an eigenvector is also an eigenvector.
+
+**Worked example.** Let $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$. Then
+
+$$\det(A-\lambda I)=(4-\lambda)(3-\lambda)-2=(\lambda-5)(\lambda-2)=0,$$
+
+so $\lambda_1=5$ and $\lambda_2=2$.
+
+- For $\lambda_1=5$: $-x_1+x_2=0$, giving $\mathbf{v}_1=(1,1)^T$.
+- For $\lambda_2=2$: $2x_1+x_2=0$, giving $\mathbf{v}_2=(1,-2)^T$.
+
+Check: $A\mathbf{v}_1=(5,5)^T=5\mathbf{v}_1$.
+
+**Problem-solving application.** Each year, 10% of City A's residents move to City B, and 20% of City B's residents move to City A. City A starts with 300 people and City B with 600. When does City A first exceed 500?
+
+The model is $\mathbf{p}_{k+1}=M\mathbf{p}_k$, where $M=\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$.
+
+1. **Eigenpairs:** $\lambda=1$ with $(2,1)^T$, and $\lambda=0.7$ with $(1,-1)^T$.
+2. **Decompose the start:** $\mathbf{p}_0=300(2,1)^T-300(1,-1)^T$.
+3. **Evolve each piece:** Applying $M$ repeatedly just multiplies each eigenvector by its eigenvalue:
+
+$$\mathbf{p}_k=300\begin{pmatrix}2\\1\end{pmatrix}-300(0.7)^k\begin{pmatrix}1\\-1\end{pmatrix}.$$
+
+4. **Solve:** City A has $600-300(0.7)^k>500$ when $(0.7)^k<\tfrac13$, or $k>\ln 3/\ln(1/0.7)\approx 3.08$. City A first exceeds 500 after **4 years**.
+
+The formula also reveals the long-term behavior. Since $(0.7)^k\to 0$, the populations approach $(600,300)$. The eigenvector with $\lambda=1$ gives the steady state, while $\lambda=0.7$ controls how quickly the system approaches it.
+
+**Strategy:** For repeated multiplication by $A$, try writing the starting vector as a combination of eigenvectors. This works for every starting vector when an $n\times n$ matrix has $n$ linearly independent eigenvectors, but not every matrix does.
+
+---
+
+## Polynomial Of Matrix
+
+Given a polynomial $p(x) = c_m x^m + \cdots + c_1 x + c_0$ and a square $n \times n$ matrix $A$, the **polynomial of the matrix** is
+
+$$p(A) = c_m A^m + \cdots + c_1 A + c_0 I.$$
+
+Here $A^k$ means repeated *matrix* multiplication, not entrywise powers. The constant term becomes $c_0 I$, where $I$ is the identity matrix, because a scalar cannot be added to a matrix. The result is again $n \times n$.
+
+Polynomial identities carry over: if $p(x) = q(x)r(x)$, then $p(A) = q(A)r(A)$. This works because powers of $A$ commute with one another. Also, if $A\mathbf{v} = \lambda \mathbf{v}$, then $p(A)\mathbf{v} = p(\lambda)\mathbf{v}$, so $p$ maps eigenvalues of $A$ to eigenvalues of $p(A)$.
+
+### Worked Example
+
+Let $p(x) = x^2 - 4x + 3$ and $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$. Then
+
+$$p(A) = \begin{pmatrix} 1 & 8 \\ 0 & 9 \end{pmatrix} - \begin{pmatrix} 4 & 8 \\ 0 & 12 \end{pmatrix} + \begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}.$$
+
+You can check this with the factored form $(A - I)(A - 3I)$, which also gives the zero matrix.
+
+This is no accident. The **characteristic polynomial** of $A$ is $\chi_A(x) = \det(xI - A)$, which here equals $p(x)$.
+
+**Cayley–Hamilton theorem.** Every square matrix satisfies $\chi_A(A) = 0$.
+
+*Proof for diagonalizable $A$:* For each eigenvector $\mathbf{v}$, $\chi_A(A)\mathbf{v} = \chi_A(\lambda)\mathbf{v} = \mathbf{0}$. The eigenvectors form a basis, so $\chi_A(A)$ sends every vector to zero. (The theorem also holds for non-diagonalizable matrices.)
+
+### Problem-Solving Application
+
+**Problem:** Find $A^5$ without multiplying $A$ by itself repeatedly.
+
+**Strategy:** Divide $x^5$ by $\chi_A(x)$:
+
+$$x^5 = q(x)\,\chi_A(x) + ax + b.$$
+
+Since $\chi_A(A) = 0$, this gives $A^5 = aA + bI$. We don't need $q(x)$. Substituting the roots $x = 1$ and $x = 3$ gives
+
+$$a + b = 1, \qquad 3a + b = 243.$$
+
+So $a = 121$ and $b = -120$, and therefore
+
+$$A^5 = 121A - 120I = \begin{pmatrix} 1 & 242 \\ 0 & 243 \end{pmatrix}.$$
+
+The same method reduces *any* polynomial in an $n \times n$ matrix to degree at most $n-1$. If $\chi_A$ has a repeated root, substituting it gives only one equation, so differentiate the division identity to obtain the additional equations.
+
+---
+
+## Existence Of Eigenvalues
+
+A scalar $\lambda$ is an **eigenvalue** of a square matrix $A$ if $Av=\lambda v$ for some nonzero vector $v$, called an **eigenvector**. Equivalently, $A-\lambda I$ sends $v$ to zero.
+
+**Theorem.** Every $n\times n$ complex matrix ($n\ge 1$) has at least one eigenvalue.
+
+**Proof.** Pick any $v\neq 0$ in $\mathbb{C}^n$. The $n+1$ vectors $v, Av, A^2v,\dots,A^nv$ lie in an $n$-dimensional space, so they are linearly dependent:
+
+$$c_0v+c_1Av+\cdots+c_mA^mv=0,\qquad c_m\neq 0,\ m\le n.$$
+
+Since $v\neq0$, we have $m\ge1$. By the Fundamental Theorem of Algebra, the polynomial $p(z)=c_0+c_1z+\cdots+c_mz^m$ factors as $c_m(z-\lambda_1)\cdots(z-\lambda_m)$. Therefore
+
+$$c_m(A-\lambda_1I)\cdots(A-\lambda_mI)v=0.$$
+
+Apply the factors to $v$ one at a time, from right to left. We start with a nonzero vector and end at zero, so some factor $A-\lambda_jI$ must be the first to send a nonzero vector $w$ to zero. Then $Aw=\lambda_jw$. $\qquad\blacksquare$
+
+No determinants are needed. The proof is constructive once the roots of $p$ are known, although finding roots of high-degree polynomials generally requires numerical methods.
+
+### Worked Example
+
+Let $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and $v=(1,0)^T$. Then $Av=(2,1)^T$ and $A^2v=(5,4)^T$.
+
+Solving $A^2v=\alpha Av+\beta v$ gives $\alpha=4$ and $\beta=-3$. Hence $p(z)=z^2-4z+3=(z-1)(z-3)$.
+
+Compute $w=(A-I)v=(1,1)^T\neq0$. The next factor must annihilate $w$, and indeed $Aw=(3,3)^T=3w$. So $\lambda=3$ with eigenvector $(1,1)^T$.
+
+### Problem-Solving Application
+
+**Problem.** The matrix $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ rotates the plane by $90^\circ$. Does it have an eigenvector?
+
+**Solution.** No nonzero real vector keeps its line under this rotation, but the theorem guarantees a complex one. Take $v=(1,0)^T$. Then $Rv=(0,1)^T$ and $R^2v=-v$, so
+
+$$(R^2+I)v=(R-iI)(R+iI)v=0.$$
+
+Set $w=(R+iI)v=(i,1)^T$. Checking, $Rw=(-1,i)^T=iw$, so $i$ is an eigenvalue.
+
+**Strategy.** To find an eigenpair by hand: choose a simple $v$, compute successive powers $A^kv$, stop at the **first** dependency, factor the resulting polynomial, and apply all factors except one to $v$. Stopping at the first dependency guarantees that this product is nonzero, so whichever root you leave out is an eigenvalue. This procedure finds at least one eigenvalue, but a particular choice of $v$ may not reveal all of them.
+```

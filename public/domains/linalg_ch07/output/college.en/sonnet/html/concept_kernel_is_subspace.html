@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kernel Is Subspace | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kernel-is-subspace">Kernel Is Subspace</h2>
+<p>Let $T: V \to W$ be a linear transformation between vector spaces over the same field. The <strong>kernel</strong> of $T$ is the set of inputs that $T$ sends to zero:</p>
+$$\ker T = \{\mathbf{v} \in V : T(\mathbf{v}) = \mathbf{0}_W\}.$$
+<p><strong>Theorem.</strong> $\ker T$ is a subspace of $V$.</p>
+<p><strong>Proof.</strong> We check the three parts of the subspace test.</p>
+<li><strong>Contains zero.</strong> By linearity, $T(\mathbf{0}_V) = T(0 \cdot \mathbf{0}_V) = 0 \cdot T(\mathbf{0}_V) = \mathbf{0}_W$, so $\mathbf{0}_V \in \ker T$.</li>
+<li><strong>Closed under addition.</strong> If $\mathbf{u}, \mathbf{v} \in \ker T$, then $T(\mathbf{u}+\mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}) = \mathbf{0}_W + \mathbf{0}_W = \mathbf{0}_W$.</li>
+<li><strong>Closed under scalar multiplication.</strong> If $\mathbf{v} \in \ker T$ and $c$ is a scalar, then $T(c\mathbf{v}) = c\,T(\mathbf{v}) = c\,\mathbf{0}_W = \mathbf{0}_W$. $\qquad\blacksquare$</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>Define $T: \mathbb{R}^3 \to \mathbb{R}^2$ by $T(x,y,z) = (x-y,\; y-z)$. Find $\ker T$.</p>
+<p>Set both output components to zero:</p>
+$$x - y = 0, \qquad y - z = 0.$$
+<p>Thus $x = y = z$. With $z = t$ as the free variable,</p>
+$$\ker T = \{t(1,1,1) : t \in \mathbb{R}\} = \operatorname{span}\{(1,1,1)\}.$$
+<p>This is a line through the origin, a one-dimensional subspace of the domain $\mathbb{R}^3$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>The theorem gives a shortcut: to prove a set is a subspace, express it as the kernel of a linear map.</p>
+<p><strong>Problem.</strong> Let $P_2$ be the polynomials of degree at most 2. Show that $U = \{p \in P_2 : p(1) = 0\}$ is a subspace, and find its dimension.</p>
+<p><strong>Solution.</strong> Define $E: P_2 \to \mathbb{R}$ by $E(p) = p(1)$. It is linear because $E(ap+bq) = ap(1) + bq(1) = aE(p) + bE(q)$. Since $U = \ker E$, it is automatically a subspace.</p>
+<p>For the dimension, write $p(x) = a + bx + cx^2$. The condition $a+b+c=0$ gives $a = -b-c$, so</p>
+$$p(x) = b(x-1) + c(x^2-1).$$
+<p>The polynomials $x-1$ and $x^2-1$ are independent and span $U$, so $\dim U = 2$. This agrees with the rank–nullity theorem: $\dim P_2 = 3$ and $E$ has rank 1, leaving nullity $3-1=2$.</p>
+<p><strong>Watch out:</strong> the set $\{p \in P_2 : p(1) = 5\}$ is <em>not</em> a subspace, since it does not contain the zero polynomial. The kernel is specifically the solution set for a <strong>zero</strong> output.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

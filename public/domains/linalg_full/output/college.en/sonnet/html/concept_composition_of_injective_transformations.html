@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composition Of Injective Transformations | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="composition-of-injective-transformations">Composition Of Injective Transformations</h2>
+<p>A transformation $T$ is <strong>injective</strong> (one-to-one) if $T(\mathbf{u}) = T(\mathbf{v})$ implies $\mathbf{u} = \mathbf{v}$: distinct inputs never collide. For a linear transformation, this is equivalent to $\ker T = \{\mathbf{0}\}$. Composing transformations chains them together, and chaining collision-free steps cannot create a collision.</p>
+<p><strong>Theorem.</strong> Let $S: U \to V$ and $T: V \to W$ be injective linear transformations. Then $T \circ S: U \to W$ is injective.</p>
+<p><strong>Proof.</strong> Suppose $\mathbf{u} \in \ker(T \circ S)$, so $T(S(\mathbf{u})) = \mathbf{0}$. Since $T$ is injective, $S(\mathbf{u}) = \mathbf{0}$. Since $S$ is injective, $\mathbf{u} = \mathbf{0}$. Hence $\ker(T \circ S) = \{\mathbf{0}\}$. $\blacksquare$</p>
+<p>In matrix terms, if the columns of $B$ are linearly independent and the columns of $A$ are linearly independent, then so are the columns of $AB$ (when the product is defined).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $S(x,y) = (x,\, y,\, x+y)$ and $T(a,b,c) = (a+b,\, b+c,\, a+c)$.</p>
+<li>$S$ is injective because its first two outputs recover $x$ and $y$.</li>
+<li>$T$ is injective because its standard matrix has determinant $2 \neq 0$.</li>
+<p>The theorem guarantees that $T \circ S$ is injective. To confirm this directly, compute</p>
+$$(T \circ S)(x,y) = (x+y,\; x+2y,\; 2x+y).$$
+<p>Setting the first two components to zero gives $x+y=0$ and $x+2y=0$, so $x=y=0$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Keep $S$, but let $T_k(a,b,c) = (a+b,\, b+c,\, a+kc)$. For which $k$ is $T_k \circ S$ injective?</p>
+<p><strong>Tempting approach.</strong> $\det T_k = k+1$, so $T_k$ is injective exactly when $k \neq -1$. The theorem then settles every $k \neq -1$. It says nothing about $k=-1$, because its hypothesis fails.</p>
+<p><strong>Finish the job.</strong> The composition is</p>
+$$(T_k \circ S)(x,y) = (x+y,\; x+2y,\; (1+k)x + ky).$$
+<p>The first two components already force $x=y=0$, so $T_k \circ S$ is injective for <strong>every</strong> $k$.</p>
+<p><strong>Why?</strong> At $k=-1$, $\ker T_{-1}$ is spanned by $(1,-1,1)$. This vector is not in the range of $S$, whose vectors satisfy $c = a+b$. The collapsed direction is never fed into $T_{-1}$.</p>
+<p><strong>Takeaway.</strong> The theorem gives a sufficient condition, not a necessary one. The exact test is that $T \circ S$ is injective if and only if $S$ is injective and</p>
+$$\operatorname{range}(S) \cap \ker(T) = \{\mathbf{0}\}.$$
+<p>So if $T \circ S$ is injective, $S$ must be injective, but $T$ need not be.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -38,14 +38,89 @@
         "file": "output/college.zh/sonnet/html/book_linear_equation_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "row_equivalent_matrices",
+        "file": "output/college.en/sonnet/html/book_row_equivalent_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "possible_solution_sets",
+        "file": "output/college.en/sonnet/html/book_possible_solution_sets.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "nonsingular_matrix",
+        "file": "output/college.en/sonnet/html/book_nonsingular_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
       {
-        "name": "linear_equation",
-        "label": "Linear Equation",
-        "file": "output/college.en/sonnet/html/concept_linear_equation.html",
-        "model": "sonnet"
+        "name": "augmented_matrix",
+        "label": "Augmented Matrix",
+        "file": "output/college.en/sonnet/html/concept_augmented_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "coefficient_matrix",
+        "label": "Coefficient Matrix",
+        "file": "output/college.en/sonnet/html/concept_coefficient_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "column_vector",
+        "label": "Column Vector",
+        "file": "output/college.en/sonnet/html/concept_column_vector.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "consistent_system",
+        "label": "Consistent System",
+        "file": "output/college.en/sonnet/html/concept_consistent_system.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "equation_operations",
+        "label": "Equation Operations",
+        "file": "output/college.en/sonnet/html/concept_equation_operations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "equivalent_systems",
+        "label": "Equivalent Systems",
+        "file": "output/college.en/sonnet/html/concept_equivalent_systems.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "free_dependent_variables",
+        "label": "Free Dependent Variables",
+        "file": "output/college.en/sonnet/html/concept_free_dependent_variables.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "homogeneous_system",
+        "label": "Homogeneous System",
+        "file": "output/college.en/sonnet/html/concept_homogeneous_system.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "identity_matrix",
+        "label": "Identity Matrix",
+        "file": "output/college.en/sonnet/html/concept_identity_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "linear_equation",
@@ -62,10 +137,11 @@
         "language": "zh"
       },
       {
-        "name": "linear_programming_application",
-        "label": "Linear Programming Application",
-        "file": "output/college.en/sonnet/html/concept_linear_programming_application.html",
-        "model": "sonnet"
+        "name": "linear_equation",
+        "label": "Linear Equation",
+        "file": "output/college.en/sonnet/html/concept_linear_equation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "linear_programming_application",
@@ -82,10 +158,67 @@
         "language": "zh"
       },
       {
-        "name": "solution_set",
-        "label": "Solution Set",
-        "file": "output/college.en/sonnet/html/concept_solution_set.html",
-        "model": "sonnet"
+        "name": "linear_programming_application",
+        "label": "Linear Programming Application",
+        "file": "output/college.en/sonnet/html/concept_linear_programming_application.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix",
+        "label": "Matrix",
+        "file": "output/college.en/sonnet/html/concept_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_matrix",
+        "label": "Nonsingular Matrix",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "null_space",
+        "label": "Null Space",
+        "file": "output/college.en/sonnet/html/concept_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "pivot_column",
+        "label": "Pivot Column",
+        "file": "output/college.en/sonnet/html/concept_pivot_column.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "possible_solution_sets",
+        "label": "Possible Solution Sets",
+        "file": "output/college.en/sonnet/html/concept_possible_solution_sets.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "reduced_row_echelon_form",
+        "label": "Reduced Row Echelon Form",
+        "file": "output/college.en/sonnet/html/concept_reduced_row_echelon_form.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "row_equivalent_matrices",
+        "label": "Row Equivalent Matrices",
+        "file": "output/college.en/sonnet/html/concept_row_equivalent_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "row_operations",
+        "label": "Row Operations",
+        "file": "output/college.en/sonnet/html/concept_row_operations.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "solution_set",
@@ -102,10 +235,18 @@
         "language": "zh"
       },
       {
-        "name": "system_of_linear_equations",
-        "label": "System Of Linear Equations",
-        "file": "output/college.en/sonnet/html/concept_system_of_linear_equations.html",
-        "model": "sonnet"
+        "name": "solution_set",
+        "label": "Solution Set",
+        "file": "output/college.en/sonnet/html/concept_solution_set.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "square_matrix",
+        "label": "Square Matrix",
+        "file": "output/college.en/sonnet/html/concept_square_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "system_of_linear_equations",
@@ -120,6 +261,27 @@
         "file": "output/college.zh/sonnet/html/concept_system_of_linear_equations_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "system_of_linear_equations",
+        "label": "System Of Linear Equations",
+        "file": "output/college.en/sonnet/html/concept_system_of_linear_equations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "trivial_solution",
+        "label": "Trivial Solution",
+        "file": "output/college.en/sonnet/html/concept_trivial_solution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_of_constants",
+        "label": "Vector Of Constants",
+        "file": "output/college.en/sonnet/html/concept_vector_of_constants.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "source": {
@@ -166,13 +328,92 @@
         "file": "output/college.zh/sonnet/html/book_gram_schmidt_procedure_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "standard_unit_vectors",
+        "file": "output/college.en/sonnet/html/book_standard_unit_vectors.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vector_space_cm",
+        "file": "output/college.en/sonnet/html/book_vector_space_cm.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vector_equality",
+        "file": "output/college.en/sonnet/html/book_vector_equality.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vector_space_properties",
+        "file": "output/college.en/sonnet/html/book_vector_space_properties.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "particular_plus_homogeneous",
+        "file": "output/college.en/sonnet/html/book_particular_plus_homogeneous.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "linear_independence_and_homogeneous_systems",
+        "file": "output/college.en/sonnet/html/book_linear_independence_and_homogeneous_systems.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "more_vectors_than_size",
+        "file": "output/college.en/sonnet/html/book_more_vectors_than_size.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "nonsingular_linear_independence",
+        "file": "output/college.en/sonnet/html/book_nonsingular_linear_independence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "basis_for_null_space",
+        "file": "output/college.en/sonnet/html/book_basis_for_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "casting_out_vectors",
+        "file": "output/college.en/sonnet/html/book_casting_out_vectors.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "orthonormal_set",
+        "file": "output/college.en/sonnet/html/book_orthonormal_set.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "orthogonal_sets_linearly_independent",
+        "file": "output/college.en/sonnet/html/book_orthogonal_sets_linearly_independent.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
       {
-        "name": "column_vector",
-        "label": "Column Vector",
-        "file": "output/college.en/sonnet/html/concept_column_vector.html",
+        "name": "basis_for_null_space",
+        "label": "Basis For Null Space",
+        "file": "output/college.en/sonnet/html/concept_basis_for_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "casting_out_vectors",
+        "label": "Casting Out Vectors",
+        "file": "output/college.en/sonnet/html/concept_casting_out_vectors.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -184,9 +425,9 @@
         "language": "zh"
       },
       {
-        "name": "complex_conjugate_vector",
-        "label": "Complex Conjugate Vector",
-        "file": "output/college.en/sonnet/html/concept_complex_conjugate_vector.html",
+        "name": "column_vector",
+        "label": "Column Vector",
+        "file": "output/college.en/sonnet/html/concept_column_vector.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -198,9 +439,9 @@
         "language": "zh"
       },
       {
-        "name": "complex_number",
-        "label": "Complex Number",
-        "file": "output/college.en/sonnet/html/concept_complex_number.html",
+        "name": "complex_conjugate_vector",
+        "label": "Complex Conjugate Vector",
+        "file": "output/college.en/sonnet/html/concept_complex_conjugate_vector.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -212,9 +453,16 @@
         "language": "zh"
       },
       {
-        "name": "gram_schmidt_procedure",
-        "label": "Gram Schmidt Procedure",
-        "file": "output/college.en/sonnet/html/concept_gram_schmidt_procedure.html",
+        "name": "complex_number",
+        "label": "Complex Number",
+        "file": "output/college.en/sonnet/html/concept_complex_number.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "dependency_in_linearly_dependent_sets",
+        "label": "Dependency In Linearly Dependent Sets",
+        "file": "output/college.en/sonnet/html/concept_dependency_in_linearly_dependent_sets.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -226,9 +474,9 @@
         "language": "zh"
       },
       {
-        "name": "inner_product",
-        "label": "Inner Product",
-        "file": "output/college.en/sonnet/html/concept_inner_product.html",
+        "name": "gram_schmidt_procedure",
+        "label": "Gram Schmidt Procedure",
+        "file": "output/college.en/sonnet/html/concept_gram_schmidt_procedure.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -240,9 +488,9 @@
         "language": "zh"
       },
       {
-        "name": "linear_combination",
-        "label": "Linear Combination",
-        "file": "output/college.en/sonnet/html/concept_linear_combination.html",
+        "name": "inner_product",
+        "label": "Inner Product",
+        "file": "output/college.en/sonnet/html/concept_inner_product.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -254,9 +502,9 @@
         "language": "zh"
       },
       {
-        "name": "linear_independence",
-        "label": "Linear Independence",
-        "file": "output/college.en/sonnet/html/concept_linear_independence.html",
+        "name": "linear_combination",
+        "label": "Linear Combination",
+        "file": "output/college.en/sonnet/html/concept_linear_combination.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -268,9 +516,37 @@
         "language": "zh"
       },
       {
-        "name": "orthogonal_set",
-        "label": "Orthogonal Set",
-        "file": "output/college.en/sonnet/html/concept_orthogonal_set.html",
+        "name": "linear_independence",
+        "label": "Linear Independence",
+        "file": "output/college.en/sonnet/html/concept_linear_independence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_independence_and_homogeneous_systems",
+        "label": "Linear Independence And Homogeneous Systems",
+        "file": "output/college.en/sonnet/html/concept_linear_independence_and_homogeneous_systems.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "more_vectors_than_size",
+        "label": "More Vectors Than Size",
+        "file": "output/college.en/sonnet/html/concept_more_vectors_than_size.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_linear_independence",
+        "label": "Nonsingular Linear Independence",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_linear_independence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "norm",
+        "label": "Norm",
+        "file": "output/college.en/sonnet/html/concept_norm.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -282,9 +558,16 @@
         "language": "zh"
       },
       {
-        "name": "orthogonal_vectors",
-        "label": "Orthogonal Vectors",
-        "file": "output/college.en/sonnet/html/concept_orthogonal_vectors.html",
+        "name": "orthogonal_set",
+        "label": "Orthogonal Set",
+        "file": "output/college.en/sonnet/html/concept_orthogonal_set.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "orthogonal_sets_linearly_independent",
+        "label": "Orthogonal Sets Linearly Independent",
+        "file": "output/college.en/sonnet/html/concept_orthogonal_sets_linearly_independent.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -296,9 +579,23 @@
         "language": "zh"
       },
       {
-        "name": "relation_of_linear_dependence",
-        "label": "Relation Of Linear Dependence",
-        "file": "output/college.en/sonnet/html/concept_relation_of_linear_dependence.html",
+        "name": "orthogonal_vectors",
+        "label": "Orthogonal Vectors",
+        "file": "output/college.en/sonnet/html/concept_orthogonal_vectors.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "orthonormal_set",
+        "label": "Orthonormal Set",
+        "file": "output/college.en/sonnet/html/concept_orthonormal_set.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "particular_plus_homogeneous",
+        "label": "Particular Plus Homogeneous",
+        "file": "output/college.en/sonnet/html/concept_particular_plus_homogeneous.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -310,9 +607,9 @@
         "language": "zh"
       },
       {
-        "name": "scalar_multiplication",
-        "label": "Scalar Multiplication",
-        "file": "output/college.en/sonnet/html/concept_scalar_multiplication.html",
+        "name": "relation_of_linear_dependence",
+        "label": "Relation Of Linear Dependence",
+        "file": "output/college.en/sonnet/html/concept_relation_of_linear_dependence.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -324,9 +621,37 @@
         "language": "zh"
       },
       {
-        "name": "vector_addition",
-        "label": "Vector Addition",
-        "file": "output/college.en/sonnet/html/concept_vector_addition.html",
+        "name": "scalar_multiplication",
+        "label": "Scalar Multiplication",
+        "file": "output/college.en/sonnet/html/concept_scalar_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "solutions_as_linear_combinations",
+        "label": "Solutions As Linear Combinations",
+        "file": "output/college.en/sonnet/html/concept_solutions_as_linear_combinations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "span",
+        "label": "Span",
+        "file": "output/college.en/sonnet/html/concept_span.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "spanning_set_of_null_space",
+        "label": "Spanning Set Of Null Space",
+        "file": "output/college.en/sonnet/html/concept_spanning_set_of_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "standard_unit_vectors",
+        "label": "Standard Unit Vectors",
+        "file": "output/college.en/sonnet/html/concept_standard_unit_vectors.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -336,6 +661,41 @@
         "file": "output/college.zh/sonnet/html/concept_vector_addition_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "vector_addition",
+        "label": "Vector Addition",
+        "file": "output/college.en/sonnet/html/concept_vector_addition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_equality",
+        "label": "Vector Equality",
+        "file": "output/college.en/sonnet/html/concept_vector_equality.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_form_of_solutions",
+        "label": "Vector Form Of Solutions",
+        "file": "output/college.en/sonnet/html/concept_vector_form_of_solutions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_space_cm",
+        "label": "Vector Space Cm",
+        "file": "output/college.en/sonnet/html/concept_vector_space_cm.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_space_properties",
+        "label": "Vector Space Properties",
+        "file": "output/college.en/sonnet/html/concept_vector_space_properties.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "source": {
@@ -384,53 +744,157 @@
         "file": "output/college.zh/sonnet/html/book_solving_systems_via_inverse_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "unitary_transformations_application",
+        "file": "output/college.en/sonnet/html/book_unitary_transformations_application.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "matrix_equality",
+        "file": "output/college.en/sonnet/html/book_matrix_equality.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vector_space_properties_matrices",
+        "file": "output/college.en/sonnet/html/book_vector_space_properties_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "symmetric_matrix",
+        "file": "output/college.en/sonnet/html/book_symmetric_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "hermitian_matrix",
+        "file": "output/college.en/sonnet/html/book_hermitian_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "entries_of_matrix_products",
+        "file": "output/college.en/sonnet/html/book_entries_of_matrix_products.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "matrix_multiplication_properties",
+        "file": "output/college.en/sonnet/html/book_matrix_multiplication_properties.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "basis_column_space",
+        "file": "output/college.en/sonnet/html/book_basis_column_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "computing_matrix_inverse",
+        "file": "output/college.en/sonnet/html/book_computing_matrix_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "basis_row_space",
+        "file": "output/college.en/sonnet/html/book_basis_row_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "four_subsets_theorem",
+        "file": "output/college.en/sonnet/html/book_four_subsets_theorem.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "nonsingular_matrix_equivalences",
+        "file": "output/college.en/sonnet/html/book_nonsingular_matrix_equivalences.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
       {
-        "name": "matrix",
-        "label": "Matrix",
-        "file": "output/college.en/sonnet/html/concept_matrix.html",
-        "model": "sonnet"
-      },
-      {
-        "name": "matrix_inverse",
-        "label": "Matrix Inverse",
-        "file": "output/college.en/sonnet/html/concept_matrix_inverse.html",
-        "model": "sonnet"
-      },
-      {
-        "name": "matrix_inverse",
-        "label": "Matrix Inverse",
-        "file": "output/college.zh/sonnet/html/concept_matrix_inverse_zh.html",
+        "name": "adjoint",
+        "label": "Adjoint",
+        "file": "output/college.en/sonnet/html/concept_adjoint.html",
         "model": "sonnet",
-        "language": "zh"
+        "language": "en"
       },
       {
-        "name": "matrix_multiplication",
-        "label": "Matrix Multiplication",
-        "file": "output/college.en/sonnet/html/concept_matrix_multiplication.html",
-        "model": "sonnet"
-      },
-      {
-        "name": "matrix_multiplication",
-        "label": "Matrix Multiplication",
-        "file": "output/college.zh/sonnet/html/concept_matrix_multiplication_zh.html",
+        "name": "basis_column_space",
+        "label": "Basis Column Space",
+        "file": "output/college.en/sonnet/html/concept_basis_column_space.html",
         "model": "sonnet",
-        "language": "zh"
+        "language": "en"
       },
       {
-        "name": "matrix_vector_product",
-        "label": "Matrix Vector Product",
-        "file": "output/college.en/sonnet/html/concept_matrix_vector_product.html",
-        "model": "sonnet"
-      },
-      {
-        "name": "matrix_vector_product",
-        "label": "Matrix Vector Product",
-        "file": "output/college.zh/sonnet/html/concept_matrix_vector_product_zh.html",
+        "name": "basis_row_space",
+        "label": "Basis Row Space",
+        "file": "output/college.en/sonnet/html/concept_basis_row_space.html",
         "model": "sonnet",
-        "language": "zh"
+        "language": "en"
+      },
+      {
+        "name": "column_space",
+        "label": "Column Space",
+        "file": "output/college.en/sonnet/html/concept_column_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "complex_conjugate_matrix",
+        "label": "Complex Conjugate Matrix",
+        "file": "output/college.en/sonnet/html/concept_complex_conjugate_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "computing_matrix_inverse",
+        "label": "Computing Matrix Inverse",
+        "file": "output/college.en/sonnet/html/concept_computing_matrix_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "entries_of_matrix_products",
+        "label": "Entries Of Matrix Products",
+        "file": "output/college.en/sonnet/html/concept_entries_of_matrix_products.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "extended_echelon_form",
+        "label": "Extended Echelon Form",
+        "file": "output/college.en/sonnet/html/concept_extended_echelon_form.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "four_subsets_theorem",
+        "label": "Four Subsets Theorem",
+        "file": "output/college.en/sonnet/html/concept_four_subsets_theorem.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "hermitian_matrix",
+        "label": "Hermitian Matrix",
+        "file": "output/college.en/sonnet/html/concept_hermitian_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "left_null_space",
+        "label": "Left Null Space",
+        "file": "output/college.en/sonnet/html/concept_left_null_space.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "matrix",
@@ -440,10 +904,81 @@
         "language": "zh"
       },
       {
-        "name": "money_best_cities_ranking",
-        "label": "Money Best Cities Ranking",
-        "file": "output/college.en/sonnet/html/concept_money_best_cities_ranking.html",
-        "model": "sonnet"
+        "name": "matrix",
+        "label": "Matrix",
+        "file": "output/college.en/sonnet/html/concept_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_addition",
+        "label": "Matrix Addition",
+        "file": "output/college.en/sonnet/html/concept_matrix_addition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_equality",
+        "label": "Matrix Equality",
+        "file": "output/college.en/sonnet/html/concept_matrix_equality.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_inverse",
+        "label": "Matrix Inverse",
+        "file": "output/college.zh/sonnet/html/concept_matrix_inverse_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "matrix_inverse",
+        "label": "Matrix Inverse",
+        "file": "output/college.en/sonnet/html/concept_matrix_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_multiplication",
+        "label": "Matrix Multiplication",
+        "file": "output/college.zh/sonnet/html/concept_matrix_multiplication_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "matrix_multiplication",
+        "label": "Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_multiplication_properties",
+        "label": "Matrix Multiplication Properties",
+        "file": "output/college.en/sonnet/html/concept_matrix_multiplication_properties.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_scalar_multiplication",
+        "label": "Matrix Scalar Multiplication",
+        "file": "output/college.en/sonnet/html/concept_matrix_scalar_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_vector_product",
+        "label": "Matrix Vector Product",
+        "file": "output/college.zh/sonnet/html/concept_matrix_vector_product_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "matrix_vector_product",
+        "label": "Matrix Vector Product",
+        "file": "output/college.en/sonnet/html/concept_matrix_vector_product.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "money_best_cities_ranking",
@@ -453,10 +988,18 @@
         "language": "zh"
       },
       {
-        "name": "nonsingular_matrix",
-        "label": "Nonsingular Matrix",
-        "file": "output/college.en/sonnet/html/concept_nonsingular_matrix.html",
-        "model": "sonnet"
+        "name": "money_best_cities_ranking",
+        "label": "Money Best Cities Ranking",
+        "file": "output/college.en/sonnet/html/concept_money_best_cities_ranking.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_invertible_equivalence",
+        "label": "Nonsingular Invertible Equivalence",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_invertible_equivalence.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "nonsingular_matrix",
@@ -466,10 +1009,39 @@
         "language": "zh"
       },
       {
-        "name": "solving_systems_via_inverse",
-        "label": "Solving Systems Via Inverse",
-        "file": "output/college.en/sonnet/html/concept_solving_systems_via_inverse.html",
-        "model": "sonnet"
+        "name": "nonsingular_matrix",
+        "label": "Nonsingular Matrix",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_matrix_equivalences",
+        "label": "Nonsingular Matrix Equivalences",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_matrix_equivalences.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "null_space",
+        "label": "Null Space",
+        "file": "output/college.en/sonnet/html/concept_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "orthogonal_matrix",
+        "label": "Orthogonal Matrix",
+        "file": "output/college.en/sonnet/html/concept_orthogonal_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "row_space",
+        "label": "Row Space",
+        "file": "output/college.en/sonnet/html/concept_row_space.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "solving_systems_via_inverse",
@@ -479,10 +1051,18 @@
         "language": "zh"
       },
       {
-        "name": "systems_as_matrix_multiplication",
-        "label": "Systems As Matrix Multiplication",
-        "file": "output/college.en/sonnet/html/concept_systems_as_matrix_multiplication.html",
-        "model": "sonnet"
+        "name": "solving_systems_via_inverse",
+        "label": "Solving Systems Via Inverse",
+        "file": "output/college.en/sonnet/html/concept_solving_systems_via_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "symmetric_matrix",
+        "label": "Symmetric Matrix",
+        "file": "output/college.en/sonnet/html/concept_symmetric_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "systems_as_matrix_multiplication",
@@ -490,6 +1070,48 @@
         "file": "output/college.zh/sonnet/html/concept_systems_as_matrix_multiplication_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "systems_as_matrix_multiplication",
+        "label": "Systems As Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_systems_as_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "transpose",
+        "label": "Transpose",
+        "file": "output/college.en/sonnet/html/concept_transpose.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "unitary_matrix",
+        "label": "Unitary Matrix",
+        "file": "output/college.en/sonnet/html/concept_unitary_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "unitary_transformations_application",
+        "label": "Unitary Transformations Application",
+        "file": "output/college.en/sonnet/html/concept_unitary_transformations_application.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_space_properties_matrices",
+        "label": "Vector Space Properties Matrices",
+        "file": "output/college.en/sonnet/html/concept_vector_space_properties_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "zero_matrix",
+        "label": "Zero Matrix",
+        "file": "output/college.en/sonnet/html/concept_zero_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "source": {
@@ -515,9 +1137,187 @@
       "math"
     ],
     "has_navigator": true,
-    "has_book": false,
-    "books": [],
-    "generated_concepts": [],
+    "has_book": true,
+    "books": [
+      {
+        "target": "spanning_sets_and_dependence",
+        "file": "output/college.en/sonnet/html/book_spanning_sets_and_dependence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vector_representation",
+        "file": "output/college.en/sonnet/html/book_vector_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "orthonormal_basis",
+        "file": "output/college.en/sonnet/html/book_orthonormal_basis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "goldilocks_theorem",
+        "file": "output/college.en/sonnet/html/book_goldilocks_theorem.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "equal_dimensions_yields_equal_subspaces",
+        "file": "output/college.en/sonnet/html/book_equal_dimensions_yields_equal_subspaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "four_subspace_dimensions",
+        "file": "output/college.en/sonnet/html/book_four_subspace_dimensions.html",
+        "model": "sonnet",
+        "language": "en"
+      }
+    ],
+    "generated_concepts": [
+      {
+        "name": "bases_have_identical_sizes",
+        "label": "Bases Have Identical Sizes",
+        "file": "output/college.en/sonnet/html/concept_bases_have_identical_sizes.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "basis",
+        "label": "Basis",
+        "file": "output/college.en/sonnet/html/concept_basis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "dimension",
+        "label": "Dimension",
+        "file": "output/college.en/sonnet/html/concept_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "equal_dimensions_yields_equal_subspaces",
+        "label": "Equal Dimensions Yields Equal Subspaces",
+        "file": "output/college.en/sonnet/html/concept_equal_dimensions_yields_equal_subspaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "four_subspace_dimensions",
+        "label": "Four Subspace Dimensions",
+        "file": "output/college.en/sonnet/html/concept_four_subspace_dimensions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "goldilocks_theorem",
+        "label": "Goldilocks Theorem",
+        "file": "output/college.en/sonnet/html/concept_goldilocks_theorem.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_combination",
+        "label": "Linear Combination",
+        "file": "output/college.en/sonnet/html/concept_linear_combination.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_dependence_relation",
+        "label": "Linear Dependence Relation",
+        "file": "output/college.en/sonnet/html/concept_linear_dependence_relation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_independence",
+        "label": "Linear Independence",
+        "file": "output/college.en/sonnet/html/concept_linear_independence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nullity",
+        "label": "Nullity",
+        "file": "output/college.en/sonnet/html/concept_nullity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "orthonormal_basis",
+        "label": "Orthonormal Basis",
+        "file": "output/college.en/sonnet/html/concept_orthonormal_basis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "rank",
+        "label": "Rank",
+        "file": "output/college.en/sonnet/html/concept_rank.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "rank_of_transpose",
+        "label": "Rank Of Transpose",
+        "file": "output/college.en/sonnet/html/concept_rank_of_transpose.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "rank_plus_nullity",
+        "label": "Rank Plus Nullity",
+        "file": "output/college.en/sonnet/html/concept_rank_plus_nullity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "span",
+        "label": "Span",
+        "file": "output/college.en/sonnet/html/concept_span.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "spanning_set",
+        "label": "Spanning Set",
+        "file": "output/college.en/sonnet/html/concept_spanning_set.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "spanning_sets_and_dependence",
+        "label": "Spanning Sets And Dependence",
+        "file": "output/college.en/sonnet/html/concept_spanning_sets_and_dependence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "subspace",
+        "label": "Subspace",
+        "file": "output/college.en/sonnet/html/concept_subspace.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_representation",
+        "label": "Vector Representation",
+        "file": "output/college.en/sonnet/html/concept_vector_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_space",
+        "label": "Vector Space",
+        "file": "output/college.en/sonnet/html/concept_vector_space.html",
+        "model": "sonnet",
+        "language": "en"
+      }
+    ],
     "source": {
       "title": "A First Course in Linear Algebra (FCLA), v3.50",
       "authors": "Robert A. Beezer",
@@ -553,14 +1353,57 @@
         "file": "output/college.zh/sonnet/html/book_determinant_by_row_reduction_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "elementary_matrices_nonsingular",
+        "file": "output/college.en/sonnet/html/book_elementary_matrices_nonsingular.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_2x2",
+        "file": "output/college.en/sonnet/html/book_determinant_2x2.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "minor_and_cofactor",
+        "file": "output/college.en/sonnet/html/book_minor_and_cofactor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_zero_row_or_column",
+        "file": "output/college.en/sonnet/html/book_determinant_zero_row_or_column.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_equal_rows_columns",
+        "file": "output/college.en/sonnet/html/book_determinant_equal_rows_columns.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "nonsingular_matrix_equivalences_round7",
+        "file": "output/college.en/sonnet/html/book_nonsingular_matrix_equivalences_round7.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_respects_matrix_multiplication",
+        "file": "output/college.en/sonnet/html/book_determinant_respects_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
       {
-        "name": "determinant_by_row_reduction",
-        "label": "Determinant By Row Reduction",
-        "file": "output/college.en/sonnet/html/concept_determinant_by_row_reduction.html",
-        "model": "sonnet"
+        "name": "determinant_2x2",
+        "label": "Determinant 2X2",
+        "file": "output/college.en/sonnet/html/concept_determinant_2x2.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_by_row_reduction",
@@ -570,10 +1413,11 @@
         "language": "zh"
       },
       {
-        "name": "determinant_definition",
-        "label": "Determinant Definition",
-        "file": "output/college.en/sonnet/html/concept_determinant_definition.html",
-        "model": "sonnet"
+        "name": "determinant_by_row_reduction",
+        "label": "Determinant By Row Reduction",
+        "file": "output/college.en/sonnet/html/concept_determinant_by_row_reduction.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_definition",
@@ -583,10 +1427,25 @@
         "language": "zh"
       },
       {
-        "name": "determinant_expansion_about_columns",
-        "label": "Determinant Expansion About Columns",
-        "file": "output/college.en/sonnet/html/concept_determinant_expansion_about_columns.html",
-        "model": "sonnet"
+        "name": "determinant_definition",
+        "label": "Determinant Definition",
+        "file": "output/college.en/sonnet/html/concept_determinant_definition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_elementary_matrix_multiplication",
+        "label": "Determinant Elementary Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_determinant_elementary_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_equal_rows_columns",
+        "label": "Determinant Equal Rows Columns",
+        "file": "output/college.en/sonnet/html/concept_determinant_equal_rows_columns.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_expansion_about_columns",
@@ -596,10 +1455,11 @@
         "language": "zh"
       },
       {
-        "name": "determinant_expansion_about_rows",
-        "label": "Determinant Expansion About Rows",
-        "file": "output/college.en/sonnet/html/concept_determinant_expansion_about_rows.html",
-        "model": "sonnet"
+        "name": "determinant_expansion_about_columns",
+        "label": "Determinant Expansion About Columns",
+        "file": "output/college.en/sonnet/html/concept_determinant_expansion_about_columns.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_expansion_about_rows",
@@ -609,10 +1469,25 @@
         "language": "zh"
       },
       {
-        "name": "determinant_of_transpose",
-        "label": "Determinant Of Transpose",
-        "file": "output/college.en/sonnet/html/concept_determinant_of_transpose.html",
-        "model": "sonnet"
+        "name": "determinant_expansion_about_rows",
+        "label": "Determinant Expansion About Rows",
+        "file": "output/college.en/sonnet/html/concept_determinant_expansion_about_rows.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_of_elementary_matrices",
+        "label": "Determinant Of Elementary Matrices",
+        "file": "output/college.en/sonnet/html/concept_determinant_of_elementary_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_of_identity",
+        "label": "Determinant Of Identity",
+        "file": "output/college.en/sonnet/html/concept_determinant_of_identity.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_of_transpose",
@@ -622,23 +1497,18 @@
         "language": "zh"
       },
       {
-        "name": "determinant_row_column_multiple",
-        "label": "Determinant Row Column Multiple",
-        "file": "output/college.en/sonnet/html/concept_determinant_row_column_multiple.html",
-        "model": "sonnet"
-      },
-      {
-        "name": "determinant_row_column_multiple_and_addition",
-        "label": "Determinant Row Column Multiple And Addition",
-        "file": "output/college.en/sonnet/html/concept_determinant_row_column_multiple_and_addition.html",
-        "model": "sonnet"
-      },
-      {
-        "name": "determinant_row_column_multiple_and_addition",
-        "label": "Determinant Row Column Multiple And Addition",
-        "file": "output/college.zh/sonnet/html/concept_determinant_row_column_multiple_and_addition_zh.html",
+        "name": "determinant_of_transpose",
+        "label": "Determinant Of Transpose",
+        "file": "output/college.en/sonnet/html/concept_determinant_of_transpose.html",
         "model": "sonnet",
-        "language": "zh"
+        "language": "en"
+      },
+      {
+        "name": "determinant_respects_matrix_multiplication",
+        "label": "Determinant Respects Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_determinant_respects_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_row_column_multiple",
@@ -648,10 +1518,25 @@
         "language": "zh"
       },
       {
-        "name": "determinant_row_column_swap",
-        "label": "Determinant Row Column Swap",
-        "file": "output/college.en/sonnet/html/concept_determinant_row_column_swap.html",
-        "model": "sonnet"
+        "name": "determinant_row_column_multiple",
+        "label": "Determinant Row Column Multiple",
+        "file": "output/college.en/sonnet/html/concept_determinant_row_column_multiple.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_row_column_multiple_and_addition",
+        "label": "Determinant Row Column Multiple And Addition",
+        "file": "output/college.zh/sonnet/html/concept_determinant_row_column_multiple_and_addition_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "determinant_row_column_multiple_and_addition",
+        "label": "Determinant Row Column Multiple And Addition",
+        "file": "output/college.en/sonnet/html/concept_determinant_row_column_multiple_and_addition.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_row_column_swap",
@@ -661,10 +1546,11 @@
         "language": "zh"
       },
       {
-        "name": "determinant_upper_triangular",
-        "label": "Determinant Upper Triangular",
-        "file": "output/college.en/sonnet/html/concept_determinant_upper_triangular.html",
-        "model": "sonnet"
+        "name": "determinant_row_column_swap",
+        "label": "Determinant Row Column Swap",
+        "file": "output/college.en/sonnet/html/concept_determinant_row_column_swap.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_upper_triangular",
@@ -674,10 +1560,81 @@
         "language": "zh"
       },
       {
-        "name": "row_operations",
-        "label": "Row Operations",
-        "file": "output/college.en/sonnet/html/concept_row_operations.html",
-        "model": "sonnet"
+        "name": "determinant_upper_triangular",
+        "label": "Determinant Upper Triangular",
+        "file": "output/college.en/sonnet/html/concept_determinant_upper_triangular.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_zero_row_or_column",
+        "label": "Determinant Zero Row Or Column",
+        "file": "output/college.en/sonnet/html/concept_determinant_zero_row_or_column.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "elementary_matrices_effect_row_operations",
+        "label": "Elementary Matrices Effect Row Operations",
+        "file": "output/college.en/sonnet/html/concept_elementary_matrices_effect_row_operations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "elementary_matrices_nonsingular",
+        "label": "Elementary Matrices Nonsingular",
+        "file": "output/college.en/sonnet/html/concept_elementary_matrices_nonsingular.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "elementary_matrix",
+        "label": "Elementary Matrix",
+        "file": "output/college.en/sonnet/html/concept_elementary_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "identity_matrix",
+        "label": "Identity Matrix",
+        "file": "output/college.en/sonnet/html/concept_identity_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_multiplication",
+        "label": "Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "minor_and_cofactor",
+        "label": "Minor And Cofactor",
+        "file": "output/college.en/sonnet/html/concept_minor_and_cofactor.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_as_product_of_elementary_matrices",
+        "label": "Nonsingular As Product Of Elementary Matrices",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_as_product_of_elementary_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_matrix",
+        "label": "Nonsingular Matrix",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_matrix_equivalences_round7",
+        "label": "Nonsingular Matrix Equivalences Round7",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_matrix_equivalences_round7.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "row_operations",
@@ -687,10 +1644,18 @@
         "language": "zh"
       },
       {
-        "name": "square_matrix",
-        "label": "Square Matrix",
-        "file": "output/college.en/sonnet/html/concept_square_matrix.html",
-        "model": "sonnet"
+        "name": "row_operations",
+        "label": "Row Operations",
+        "file": "output/college.en/sonnet/html/concept_row_operations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "singular_matrix_zero_determinant",
+        "label": "Singular Matrix Zero Determinant",
+        "file": "output/college.en/sonnet/html/concept_singular_matrix_zero_determinant.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "square_matrix",
@@ -700,10 +1665,11 @@
         "language": "zh"
       },
       {
-        "name": "submatrix",
-        "label": "Submatrix",
-        "file": "output/college.en/sonnet/html/concept_submatrix.html",
-        "model": "sonnet"
+        "name": "square_matrix",
+        "label": "Square Matrix",
+        "file": "output/college.en/sonnet/html/concept_square_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "submatrix",
@@ -711,6 +1677,13 @@
         "file": "output/college.zh/sonnet/html/concept_submatrix_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "submatrix",
+        "label": "Submatrix",
+        "file": "output/college.en/sonnet/html/concept_submatrix.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "source": {
@@ -759,14 +1732,102 @@
         "file": "output/college.zh/sonnet/html/book_fibonacci_closed_form_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "existence_of_eigenvalues",
+        "file": "output/college.en/sonnet/html/book_existence_of_eigenvalues.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "eigenvalue_singularity_link",
+        "file": "output/college.en/sonnet/html/book_eigenvalue_singularity_link.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "eigenvalue_transformations",
+        "file": "output/college.en/sonnet/html/book_eigenvalue_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "conjugate_eigenvalue_pairs",
+        "file": "output/college.en/sonnet/html/book_conjugate_eigenvalue_pairs.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "hermitian_matrix_eigenproperties",
+        "file": "output/college.en/sonnet/html/book_hermitian_matrix_eigenproperties.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "similarity_equivalence_relation",
+        "file": "output/college.en/sonnet/html/book_similarity_equivalence_relation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "degree_of_characteristic_polynomial",
+        "file": "output/college.en/sonnet/html/book_degree_of_characteristic_polynomial.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "similar_matrices_equal_eigenvalues",
+        "file": "output/college.en/sonnet/html/book_similar_matrices_equal_eigenvalues.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "multiplicity_bounds",
+        "file": "output/college.en/sonnet/html/book_multiplicity_bounds.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "diagonalizable_full_eigenspaces",
+        "file": "output/college.en/sonnet/html/book_diagonalizable_full_eigenspaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "distinct_eigenvalues_diagonalizable",
+        "file": "output/college.en/sonnet/html/book_distinct_eigenvalues_diagonalizable.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
       {
-        "name": "diagonal_matrix",
-        "label": "Diagonal Matrix",
-        "file": "output/college.en/sonnet/html/concept_diagonal_matrix.html",
-        "model": "sonnet"
+        "name": "algebraic_multiplicity",
+        "label": "Algebraic Multiplicity",
+        "file": "output/college.en/sonnet/html/concept_algebraic_multiplicity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "characteristic_polynomial",
+        "label": "Characteristic Polynomial",
+        "file": "output/college.en/sonnet/html/concept_characteristic_polynomial.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "conjugate_eigenvalue_pairs",
+        "label": "Conjugate Eigenvalue Pairs",
+        "file": "output/college.en/sonnet/html/concept_conjugate_eigenvalue_pairs.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "degree_of_characteristic_polynomial",
+        "label": "Degree Of Characteristic Polynomial",
+        "file": "output/college.en/sonnet/html/concept_degree_of_characteristic_polynomial.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "diagonal_matrix",
@@ -776,10 +1837,18 @@
         "language": "zh"
       },
       {
-        "name": "diagonalizable_matrix",
-        "label": "Diagonalizable Matrix",
-        "file": "output/college.en/sonnet/html/concept_diagonalizable_matrix.html",
-        "model": "sonnet"
+        "name": "diagonal_matrix",
+        "label": "Diagonal Matrix",
+        "file": "output/college.en/sonnet/html/concept_diagonal_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "diagonalizable_full_eigenspaces",
+        "label": "Diagonalizable Full Eigenspaces",
+        "file": "output/college.en/sonnet/html/concept_diagonalizable_full_eigenspaces.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "diagonalizable_matrix",
@@ -789,10 +1858,11 @@
         "language": "zh"
       },
       {
-        "name": "diagonalization_characterization",
-        "label": "Diagonalization Characterization",
-        "file": "output/college.en/sonnet/html/concept_diagonalization_characterization.html",
-        "model": "sonnet"
+        "name": "diagonalizable_matrix",
+        "label": "Diagonalizable Matrix",
+        "file": "output/college.en/sonnet/html/concept_diagonalizable_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "diagonalization_characterization",
@@ -802,10 +1872,25 @@
         "language": "zh"
       },
       {
-        "name": "eigenvalue_eigenvector",
-        "label": "Eigenvalue Eigenvector",
-        "file": "output/college.en/sonnet/html/concept_eigenvalue_eigenvector.html",
-        "model": "sonnet"
+        "name": "diagonalization_characterization",
+        "label": "Diagonalization Characterization",
+        "file": "output/college.en/sonnet/html/concept_diagonalization_characterization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "distinct_eigenvalues_diagonalizable",
+        "label": "Distinct Eigenvalues Diagonalizable",
+        "file": "output/college.en/sonnet/html/concept_distinct_eigenvalues_diagonalizable.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenspace",
+        "label": "Eigenspace",
+        "file": "output/college.en/sonnet/html/concept_eigenspace.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "eigenvalue_eigenvector",
@@ -815,10 +1900,39 @@
         "language": "zh"
       },
       {
-        "name": "fibonacci_closed_form",
-        "label": "Fibonacci Closed Form",
-        "file": "output/college.en/sonnet/html/concept_fibonacci_closed_form.html",
-        "model": "sonnet"
+        "name": "eigenvalue_eigenvector",
+        "label": "Eigenvalue Eigenvector",
+        "file": "output/college.en/sonnet/html/concept_eigenvalue_eigenvector.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvalue_singularity_link",
+        "label": "Eigenvalue Singularity Link",
+        "file": "output/college.en/sonnet/html/concept_eigenvalue_singularity_link.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvalue_transformations",
+        "label": "Eigenvalue Transformations",
+        "file": "output/college.en/sonnet/html/concept_eigenvalue_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvectors_distinct_eigenvalues_independent",
+        "label": "Eigenvectors Distinct Eigenvalues Independent",
+        "file": "output/college.en/sonnet/html/concept_eigenvectors_distinct_eigenvalues_independent.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "existence_of_eigenvalues",
+        "label": "Existence Of Eigenvalues",
+        "file": "output/college.en/sonnet/html/concept_existence_of_eigenvalues.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "fibonacci_closed_form",
@@ -828,10 +1942,25 @@
         "language": "zh"
       },
       {
-        "name": "matrix_power_via_diagonalization",
-        "label": "Matrix Power Via Diagonalization",
-        "file": "output/college.en/sonnet/html/concept_matrix_power_via_diagonalization.html",
-        "model": "sonnet"
+        "name": "fibonacci_closed_form",
+        "label": "Fibonacci Closed Form",
+        "file": "output/college.en/sonnet/html/concept_fibonacci_closed_form.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "geometric_multiplicity",
+        "label": "Geometric Multiplicity",
+        "file": "output/college.en/sonnet/html/concept_geometric_multiplicity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "hermitian_matrix_eigenproperties",
+        "label": "Hermitian Matrix Eigenproperties",
+        "file": "output/college.en/sonnet/html/concept_hermitian_matrix_eigenproperties.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "matrix_power_via_diagonalization",
@@ -841,10 +1970,11 @@
         "language": "zh"
       },
       {
-        "name": "matrix_vector_product",
-        "label": "Matrix Vector Product",
-        "file": "output/college.en/sonnet/html/concept_matrix_vector_product.html",
-        "model": "sonnet"
+        "name": "matrix_power_via_diagonalization",
+        "label": "Matrix Power Via Diagonalization",
+        "file": "output/college.en/sonnet/html/concept_matrix_power_via_diagonalization.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "matrix_vector_product",
@@ -854,10 +1984,25 @@
         "language": "zh"
       },
       {
-        "name": "similar_matrices",
-        "label": "Similar Matrices",
-        "file": "output/college.en/sonnet/html/concept_similar_matrices.html",
-        "model": "sonnet"
+        "name": "matrix_vector_product",
+        "label": "Matrix Vector Product",
+        "file": "output/college.en/sonnet/html/concept_matrix_vector_product.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "multiplicity_bounds",
+        "label": "Multiplicity Bounds",
+        "file": "output/college.en/sonnet/html/concept_multiplicity_bounds.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "polynomial_of_matrix",
+        "label": "Polynomial Of Matrix",
+        "file": "output/college.en/sonnet/html/concept_polynomial_of_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "similar_matrices",
@@ -865,6 +2010,27 @@
         "file": "output/college.zh/sonnet/html/concept_similar_matrices_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "similar_matrices",
+        "label": "Similar Matrices",
+        "file": "output/college.en/sonnet/html/concept_similar_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "similar_matrices_equal_eigenvalues",
+        "label": "Similar Matrices Equal Eigenvalues",
+        "file": "output/college.en/sonnet/html/concept_similar_matrices_equal_eigenvalues.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "similarity_equivalence_relation",
+        "label": "Similarity Equivalence Relation",
+        "file": "output/college.en/sonnet/html/concept_similarity_equivalence_relation.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "source": {
@@ -908,9 +2074,156 @@
         "file": "output/college.en/sonnet/html/book_identity_linear_transformation.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "linear_transformations_take_zero_to_zero",
+        "file": "output/college.en/sonnet/html/book_linear_transformations_take_zero_to_zero.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "matrix_representation_of_linear_transformation",
+        "file": "output/college.en/sonnet/html/book_matrix_representation_of_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "linear_transformation_defined_on_basis",
+        "file": "output/college.en/sonnet/html/book_linear_transformation_defined_on_basis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "vector_space_of_linear_transformations",
+        "file": "output/college.en/sonnet/html/book_vector_space_of_linear_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "kernel_is_subspace",
+        "file": "output/college.en/sonnet/html/book_kernel_is_subspace.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "kernel_and_preimage",
+        "file": "output/college.en/sonnet/html/book_kernel_and_preimage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "kernel_of_injective_transformation",
+        "file": "output/college.en/sonnet/html/book_kernel_of_injective_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "injective_transformations_and_linear_independence",
+        "file": "output/college.en/sonnet/html/book_injective_transformations_and_linear_independence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "injective_transformations_and_dimension",
+        "file": "output/college.en/sonnet/html/book_injective_transformations_and_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "composition_of_injective_transformations",
+        "file": "output/college.en/sonnet/html/book_composition_of_injective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "range_is_subspace",
+        "file": "output/college.en/sonnet/html/book_range_is_subspace.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "range_of_surjective_transformation",
+        "file": "output/college.en/sonnet/html/book_range_of_surjective_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "spanning_set_for_range",
+        "file": "output/college.en/sonnet/html/book_spanning_set_for_range.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "range_and_preimage",
+        "file": "output/college.en/sonnet/html/book_range_and_preimage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "surjective_transformations_and_dimension",
+        "file": "output/college.en/sonnet/html/book_surjective_transformations_and_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "composition_of_surjective_transformations",
+        "file": "output/college.en/sonnet/html/book_composition_of_surjective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "inverse_of_invertible_transformation_is_linear",
+        "file": "output/college.en/sonnet/html/book_inverse_of_invertible_transformation_is_linear.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "invertible_transformations_are_injective_and_surjective",
+        "file": "output/college.en/sonnet/html/book_invertible_transformations_are_injective_and_surjective.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "composition_of_invertible_transformations",
+        "file": "output/college.en/sonnet/html/book_composition_of_invertible_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "isomorphic_spaces_have_equal_dimension",
+        "file": "output/college.en/sonnet/html/book_isomorphic_spaces_have_equal_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "rank_plus_nullity_is_domain_dimension",
+        "file": "output/college.en/sonnet/html/book_rank_plus_nullity_is_domain_dimension.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "composition_of_injective_transformations",
+        "label": "Composition Of Injective Transformations",
+        "file": "output/college.en/sonnet/html/concept_composition_of_injective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "composition_of_invertible_transformations",
+        "label": "Composition Of Invertible Transformations",
+        "file": "output/college.en/sonnet/html/concept_composition_of_invertible_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "composition_of_surjective_transformations",
+        "label": "Composition Of Surjective Transformations",
+        "file": "output/college.en/sonnet/html/concept_composition_of_surjective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "function",
         "label": "Function",
@@ -929,6 +2242,83 @@
         "name": "identity_linear_transformation",
         "label": "Identity Linear Transformation",
         "file": "output/college.en/sonnet/html/concept_identity_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "injective_linear_transformation",
+        "label": "Injective Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_injective_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "injective_transformations_and_dimension",
+        "label": "Injective Transformations And Dimension",
+        "file": "output/college.en/sonnet/html/concept_injective_transformations_and_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "injective_transformations_and_linear_independence",
+        "label": "Injective Transformations And Linear Independence",
+        "file": "output/college.en/sonnet/html/concept_injective_transformations_and_linear_independence.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "inverse_of_invertible_transformation_is_linear",
+        "label": "Inverse Of Invertible Transformation Is Linear",
+        "file": "output/college.en/sonnet/html/concept_inverse_of_invertible_transformation_is_linear.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "invertible_linear_transformation",
+        "label": "Invertible Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_invertible_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "invertible_transformations_are_injective_and_surjective",
+        "label": "Invertible Transformations Are Injective And Surjective",
+        "file": "output/college.en/sonnet/html/concept_invertible_transformations_are_injective_and_surjective.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "isomorphic_spaces_have_equal_dimension",
+        "label": "Isomorphic Spaces Have Equal Dimension",
+        "file": "output/college.en/sonnet/html/concept_isomorphic_spaces_have_equal_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "isomorphic_vector_spaces",
+        "label": "Isomorphic Vector Spaces",
+        "file": "output/college.en/sonnet/html/concept_isomorphic_vector_spaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "kernel_and_preimage",
+        "label": "Kernel And Preimage",
+        "file": "output/college.en/sonnet/html/concept_kernel_and_preimage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "kernel_is_subspace",
+        "label": "Kernel Is Subspace",
+        "file": "output/college.en/sonnet/html/concept_kernel_is_subspace.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "kernel_of_injective_transformation",
+        "label": "Kernel Of Injective Transformation",
+        "file": "output/college.en/sonnet/html/concept_kernel_of_injective_transformation.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -961,6 +2351,41 @@
         "language": "en"
       },
       {
+        "name": "linear_transformation_addition",
+        "label": "Linear Transformation Addition",
+        "file": "output/college.en/sonnet/html/concept_linear_transformation_addition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformation_composition",
+        "label": "Linear Transformation Composition",
+        "file": "output/college.en/sonnet/html/concept_linear_transformation_composition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformation_defined_on_basis",
+        "label": "Linear Transformation Defined On Basis",
+        "file": "output/college.en/sonnet/html/concept_linear_transformation_defined_on_basis.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformation_scalar_multiplication",
+        "label": "Linear Transformation Scalar Multiplication",
+        "file": "output/college.en/sonnet/html/concept_linear_transformation_scalar_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformations_and_linear_combinations",
+        "label": "Linear Transformations And Linear Combinations",
+        "file": "output/college.en/sonnet/html/concept_linear_transformations_and_linear_combinations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "linear_transformations_and_systems_of_equations",
         "label": "Linear Transformations And Systems Of Equations",
         "file": "output/college.zh/sonnet/html/concept_linear_transformations_and_systems_of_equations_zh.html",
@@ -971,6 +2396,20 @@
         "name": "linear_transformations_and_systems_of_equations",
         "label": "Linear Transformations And Systems Of Equations",
         "file": "output/college.en/sonnet/html/concept_linear_transformations_and_systems_of_equations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformations_take_zero_to_zero",
+        "label": "Linear Transformations Take Zero To Zero",
+        "file": "output/college.en/sonnet/html/concept_linear_transformations_take_zero_to_zero.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_representation_of_linear_transformation",
+        "label": "Matrix Representation Of Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_matrix_representation_of_linear_transformation.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -989,6 +2428,13 @@
         "language": "en"
       },
       {
+        "name": "nullity_of_linear_transformation",
+        "label": "Nullity Of Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_nullity_of_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "pre_image",
         "label": "Pre Image",
         "file": "output/college.zh/sonnet/html/concept_pre_image_zh.html",
@@ -999,6 +2445,20 @@
         "name": "pre_image",
         "label": "Pre Image",
         "file": "output/college.en/sonnet/html/concept_pre_image.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "range_and_preimage",
+        "label": "Range And Preimage",
+        "file": "output/college.en/sonnet/html/concept_range_and_preimage.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "range_is_subspace",
+        "label": "Range Is Subspace",
+        "file": "output/college.en/sonnet/html/concept_range_is_subspace.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -1017,6 +2477,48 @@
         "language": "en"
       },
       {
+        "name": "range_of_surjective_transformation",
+        "label": "Range Of Surjective Transformation",
+        "file": "output/college.en/sonnet/html/concept_range_of_surjective_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "rank_of_linear_transformation",
+        "label": "Rank Of Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_rank_of_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "rank_plus_nullity_is_domain_dimension",
+        "label": "Rank Plus Nullity Is Domain Dimension",
+        "file": "output/college.en/sonnet/html/concept_rank_plus_nullity_is_domain_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "spanning_set_for_range",
+        "label": "Spanning Set For Range",
+        "file": "output/college.en/sonnet/html/concept_spanning_set_for_range.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "surjective_linear_transformation",
+        "label": "Surjective Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_surjective_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "surjective_transformations_and_dimension",
+        "label": "Surjective Transformations And Dimension",
+        "file": "output/college.en/sonnet/html/concept_surjective_transformations_and_dimension.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "vector_space",
         "label": "Vector Space",
         "file": "output/college.zh/sonnet/html/concept_vector_space_zh.html",
@@ -1027,6 +2529,13 @@
         "name": "vector_space",
         "label": "Vector Space",
         "file": "output/college.en/sonnet/html/concept_vector_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_space_of_linear_transformations",
+        "label": "Vector Space Of Linear Transformations",
+        "file": "output/college.en/sonnet/html/concept_vector_space_of_linear_transformations.html",
         "model": "sonnet",
         "language": "en"
       }
@@ -1078,13 +2587,96 @@
         "file": "output/college.en/sonnet/html/book_eigenvalue_eigenvector_linear_transformation.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "isomorphic_vector_spaces",
+        "file": "output/college.en/sonnet/html/book_isomorphic_vector_spaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "coordinatization_principle",
+        "file": "output/college.en/sonnet/html/book_coordinatization_principle.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "matrix_representation_of_combinations",
+        "file": "output/college.en/sonnet/html/book_matrix_representation_of_combinations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "kernel_null_space_isomorphism",
+        "file": "output/college.en/sonnet/html/book_kernel_null_space_isomorphism.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "range_column_space_isomorphism",
+        "file": "output/college.en/sonnet/html/book_range_column_space_isomorphism.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "invertible_matrix_representations",
+        "file": "output/college.en/sonnet/html/book_invertible_matrix_representations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "eigenvalues_eigenvectors_representations",
+        "file": "output/college.en/sonnet/html/book_eigenvalues_eigenvectors_representations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "upper_triangular_matrix_representation",
+        "file": "output/college.en/sonnet/html/book_upper_triangular_matrix_representation.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
       {
+        "name": "change_of_basis_matrix",
+        "label": "Change Of Basis Matrix",
+        "file": "output/college.en/sonnet/html/concept_change_of_basis_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "characterization_finite_dim_vector_spaces",
+        "label": "Characterization Finite Dim Vector Spaces",
+        "file": "output/college.en/sonnet/html/concept_characterization_finite_dim_vector_spaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "coordinatization_and_linear_independence_spanning",
+        "label": "Coordinatization And Linear Independence Spanning",
+        "file": "output/college.en/sonnet/html/concept_coordinatization_and_linear_independence_spanning.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "coordinatization_principle",
+        "label": "Coordinatization Principle",
+        "file": "output/college.en/sonnet/html/concept_coordinatization_principle.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "eigenvalue_eigenvector_linear_transformation",
         "label": "Eigenvalue Eigenvector Linear Transformation",
         "file": "output/college.en/sonnet/html/concept_eigenvalue_eigenvector_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvalues_eigenvectors_representations",
+        "label": "Eigenvalues Eigenvectors Representations",
+        "file": "output/college.en/sonnet/html/concept_eigenvalues_eigenvectors_representations.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -1096,9 +2688,44 @@
         "language": "en"
       },
       {
+        "name": "invertible_matrix_representations",
+        "label": "Invertible Matrix Representations",
+        "file": "output/college.en/sonnet/html/concept_invertible_matrix_representations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "isomorphic_vector_spaces",
+        "label": "Isomorphic Vector Spaces",
+        "file": "output/college.en/sonnet/html/concept_isomorphic_vector_spaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "kernel_null_space_isomorphism",
+        "label": "Kernel Null Space Isomorphism",
+        "file": "output/college.en/sonnet/html/concept_kernel_null_space_isomorphism.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "matrix_representation",
         "label": "Matrix Representation",
         "file": "output/college.en/sonnet/html/concept_matrix_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_representation_and_similarity",
+        "label": "Matrix Representation And Similarity",
+        "file": "output/college.en/sonnet/html/concept_matrix_representation_and_similarity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_representation_of_combinations",
+        "label": "Matrix Representation Of Combinations",
+        "file": "output/college.en/sonnet/html/concept_matrix_representation_of_combinations.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -1145,9 +2772,44 @@
         "language": "en"
       },
       {
+        "name": "range_column_space_isomorphism",
+        "label": "Range Column Space Isomorphism",
+        "file": "output/college.en/sonnet/html/concept_range_column_space_isomorphism.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "triangular_matrix",
+        "label": "Triangular Matrix",
+        "file": "output/college.en/sonnet/html/concept_triangular_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "upper_triangular_matrix_representation",
+        "label": "Upper Triangular Matrix Representation",
+        "file": "output/college.en/sonnet/html/concept_upper_triangular_matrix_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "vector_representation",
         "label": "Vector Representation",
         "file": "output/college.en/sonnet/html/concept_vector_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_representation_invertible",
+        "label": "Vector Representation Invertible",
+        "file": "output/college.en/sonnet/html/concept_vector_representation_invertible.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_representation_is_linear_transformation",
+        "label": "Vector Representation Is Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_vector_representation_is_linear_transformation.html",
         "model": "sonnet",
         "language": "en"
       }
@@ -1216,9 +2878,259 @@
         "file": "output/college.zh/sonnet/html/book_gram_schmidt_procedure_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "linear_programming_application",
+        "file": "output/college.en/sonnet/html/book_linear_programming_application.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "linear_transformations_and_systems_of_equations",
+        "file": "output/college.en/sonnet/html/book_linear_transformations_and_systems_of_equations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "matrix_power_via_diagonalization",
+        "file": "output/college.en/sonnet/html/book_matrix_power_via_diagonalization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "money_best_cities_ranking",
+        "file": "output/college.en/sonnet/html/book_money_best_cities_ranking.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "orthonormal_basis_normal_matrix",
+        "file": "output/college.en/sonnet/html/book_orthonormal_basis_normal_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "solving_systems_via_inverse",
+        "file": "output/college.en/sonnet/html/book_solving_systems_via_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "unitary_transformations_application",
+        "file": "output/college.en/sonnet/html/book_unitary_transformations_application.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "matrix_equality",
+        "file": "output/college.en/sonnet/html/book_matrix_equality.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "standard_unit_vectors",
+        "file": "output/college.en/sonnet/html/book_standard_unit_vectors.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "basis_column_space",
+        "file": "output/college.en/sonnet/html/book_basis_column_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "basis_for_null_space",
+        "file": "output/college.en/sonnet/html/book_basis_for_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "basis_row_space",
+        "file": "output/college.en/sonnet/html/book_basis_row_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "casting_out_vectors",
+        "file": "output/college.en/sonnet/html/book_casting_out_vectors.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "characterization_finite_dim_vector_spaces",
+        "file": "output/college.en/sonnet/html/book_characterization_finite_dim_vector_spaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "composition_of_injective_transformations",
+        "file": "output/college.en/sonnet/html/book_composition_of_injective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "composition_of_invertible_transformations",
+        "file": "output/college.en/sonnet/html/book_composition_of_invertible_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "composition_of_surjective_transformations",
+        "file": "output/college.en/sonnet/html/book_composition_of_surjective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "computing_matrix_inverse",
+        "file": "output/college.en/sonnet/html/book_computing_matrix_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "conjugate_eigenvalue_pairs",
+        "file": "output/college.en/sonnet/html/book_conjugate_eigenvalue_pairs.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "coordinatization_principle",
+        "file": "output/college.en/sonnet/html/book_coordinatization_principle.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "degree_of_characteristic_polynomial",
+        "file": "output/college.en/sonnet/html/book_degree_of_characteristic_polynomial.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_2x2",
+        "file": "output/college.en/sonnet/html/book_determinant_2x2.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_equal_rows_columns",
+        "file": "output/college.en/sonnet/html/book_determinant_equal_rows_columns.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_respects_matrix_multiplication",
+        "file": "output/college.en/sonnet/html/book_determinant_respects_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "determinant_zero_row_or_column",
+        "file": "output/college.en/sonnet/html/book_determinant_zero_row_or_column.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "diagonalizable_full_eigenspaces",
+        "file": "output/college.en/sonnet/html/book_diagonalizable_full_eigenspaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "distinct_eigenvalues_diagonalizable",
+        "file": "output/college.en/sonnet/html/book_distinct_eigenvalues_diagonalizable.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "eigenvalue_singularity_link",
+        "file": "output/college.en/sonnet/html/book_eigenvalue_singularity_link.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "eigenvalue_transformations",
+        "file": "output/college.en/sonnet/html/book_eigenvalue_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "eigenvalues_eigenvectors_representations",
+        "file": "output/college.en/sonnet/html/book_eigenvalues_eigenvectors_representations.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "adjoint",
+        "label": "Adjoint",
+        "file": "output/college.en/sonnet/html/concept_adjoint.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "algebraic_multiplicity",
+        "label": "Algebraic Multiplicity",
+        "file": "output/college.en/sonnet/html/concept_algebraic_multiplicity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "basis_column_space",
+        "label": "Basis Column Space",
+        "file": "output/college.en/sonnet/html/concept_basis_column_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "basis_for_null_space",
+        "label": "Basis For Null Space",
+        "file": "output/college.en/sonnet/html/concept_basis_for_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "basis_row_space",
+        "label": "Basis Row Space",
+        "file": "output/college.en/sonnet/html/concept_basis_row_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "casting_out_vectors",
+        "label": "Casting Out Vectors",
+        "file": "output/college.en/sonnet/html/concept_casting_out_vectors.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "change_of_basis_matrix",
+        "label": "Change Of Basis Matrix",
+        "file": "output/college.en/sonnet/html/concept_change_of_basis_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "characteristic_polynomial",
+        "label": "Characteristic Polynomial",
+        "file": "output/college.en/sonnet/html/concept_characteristic_polynomial.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "characterization_finite_dim_vector_spaces",
+        "label": "Characterization Finite Dim Vector Spaces",
+        "file": "output/college.en/sonnet/html/concept_characterization_finite_dim_vector_spaces.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "column_space",
+        "label": "Column Space",
+        "file": "output/college.en/sonnet/html/concept_column_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "column_vector",
         "label": "Column Vector",
@@ -1232,6 +3144,13 @@
         "file": "output/college.zh/sonnet/html/concept_column_vector_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "complex_conjugate_matrix",
+        "label": "Complex Conjugate Matrix",
+        "file": "output/college.en/sonnet/html/concept_complex_conjugate_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "complex_conjugate_vector",
@@ -1262,6 +3181,76 @@
         "language": "zh"
       },
       {
+        "name": "composition_of_injective_transformations",
+        "label": "Composition Of Injective Transformations",
+        "file": "output/college.en/sonnet/html/concept_composition_of_injective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "composition_of_invertible_transformations",
+        "label": "Composition Of Invertible Transformations",
+        "file": "output/college.en/sonnet/html/concept_composition_of_invertible_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "composition_of_surjective_transformations",
+        "label": "Composition Of Surjective Transformations",
+        "file": "output/college.en/sonnet/html/concept_composition_of_surjective_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "computing_matrix_inverse",
+        "label": "Computing Matrix Inverse",
+        "file": "output/college.en/sonnet/html/concept_computing_matrix_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "conjugate_eigenvalue_pairs",
+        "label": "Conjugate Eigenvalue Pairs",
+        "file": "output/college.en/sonnet/html/concept_conjugate_eigenvalue_pairs.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "coordinatization_and_linear_independence_spanning",
+        "label": "Coordinatization And Linear Independence Spanning",
+        "file": "output/college.en/sonnet/html/concept_coordinatization_and_linear_independence_spanning.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "coordinatization_principle",
+        "label": "Coordinatization Principle",
+        "file": "output/college.en/sonnet/html/concept_coordinatization_principle.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "degree_of_characteristic_polynomial",
+        "label": "Degree Of Characteristic Polynomial",
+        "file": "output/college.en/sonnet/html/concept_degree_of_characteristic_polynomial.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "dependency_in_linearly_dependent_sets",
+        "label": "Dependency In Linearly Dependent Sets",
+        "file": "output/college.en/sonnet/html/concept_dependency_in_linearly_dependent_sets.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_2x2",
+        "label": "Determinant 2X2",
+        "file": "output/college.en/sonnet/html/concept_determinant_2x2.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "determinant_by_row_reduction",
         "label": "Determinant By Row Reduction",
         "file": "output/college.en/sonnet/html/concept_determinant_by_row_reduction.html",
@@ -1288,6 +3277,20 @@
         "file": "output/college.zh/sonnet/html/concept_determinant_definition_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "determinant_elementary_matrix_multiplication",
+        "label": "Determinant Elementary Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_determinant_elementary_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_equal_rows_columns",
+        "label": "Determinant Equal Rows Columns",
+        "file": "output/college.en/sonnet/html/concept_determinant_equal_rows_columns.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_expansion_about_columns",
@@ -1318,6 +3321,20 @@
         "language": "zh"
       },
       {
+        "name": "determinant_of_elementary_matrices",
+        "label": "Determinant Of Elementary Matrices",
+        "file": "output/college.en/sonnet/html/concept_determinant_of_elementary_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "determinant_of_identity",
+        "label": "Determinant Of Identity",
+        "file": "output/college.en/sonnet/html/concept_determinant_of_identity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "determinant_of_transpose",
         "label": "Determinant Of Transpose",
         "file": "output/college.en/sonnet/html/concept_determinant_of_transpose.html",
@@ -1330,6 +3347,13 @@
         "file": "output/college.zh/sonnet/html/concept_determinant_of_transpose_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "determinant_respects_matrix_multiplication",
+        "label": "Determinant Respects Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_determinant_respects_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "determinant_row_column_multiple",
@@ -1388,6 +3412,13 @@
         "language": "zh"
       },
       {
+        "name": "determinant_zero_row_or_column",
+        "label": "Determinant Zero Row Or Column",
+        "file": "output/college.en/sonnet/html/concept_determinant_zero_row_or_column.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "diagonal_matrix",
         "label": "Diagonal Matrix",
         "file": "output/college.en/sonnet/html/concept_diagonal_matrix.html",
@@ -1400,6 +3431,13 @@
         "file": "output/college.zh/sonnet/html/concept_diagonal_matrix_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "diagonalizable_full_eigenspaces",
+        "label": "Diagonalizable Full Eigenspaces",
+        "file": "output/college.en/sonnet/html/concept_diagonalizable_full_eigenspaces.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "diagonalizable_matrix",
@@ -1430,9 +3468,30 @@
         "language": "zh"
       },
       {
+        "name": "distinct_eigenvalues_diagonalizable",
+        "label": "Distinct Eigenvalues Diagonalizable",
+        "file": "output/college.en/sonnet/html/concept_distinct_eigenvalues_diagonalizable.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenspace",
+        "label": "Eigenspace",
+        "file": "output/college.en/sonnet/html/concept_eigenspace.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "eigenvalue_eigenvector",
         "label": "Eigenvalue Eigenvector",
         "file": "output/college.en/sonnet/html/concept_eigenvalue_eigenvector.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvalue_eigenvector_linear_transformation",
+        "label": "Eigenvalue Eigenvector Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_eigenvalue_eigenvector_linear_transformation.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -1442,6 +3501,48 @@
         "file": "output/college.zh/sonnet/html/concept_eigenvalue_eigenvector_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "eigenvalue_singularity_link",
+        "label": "Eigenvalue Singularity Link",
+        "file": "output/college.en/sonnet/html/concept_eigenvalue_singularity_link.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvalue_transformations",
+        "label": "Eigenvalue Transformations",
+        "file": "output/college.en/sonnet/html/concept_eigenvalue_transformations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvalues_eigenvectors_representations",
+        "label": "Eigenvalues Eigenvectors Representations",
+        "file": "output/college.en/sonnet/html/concept_eigenvalues_eigenvectors_representations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "eigenvectors_distinct_eigenvalues_independent",
+        "label": "Eigenvectors Distinct Eigenvalues Independent",
+        "file": "output/college.en/sonnet/html/concept_eigenvectors_distinct_eigenvalues_independent.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "elementary_matrices_effect_row_operations",
+        "label": "Elementary Matrices Effect Row Operations",
+        "file": "output/college.en/sonnet/html/concept_elementary_matrices_effect_row_operations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "elementary_matrix",
+        "label": "Elementary Matrix",
+        "file": "output/college.en/sonnet/html/concept_elementary_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "equation_operations",
@@ -1472,6 +3573,27 @@
         "language": "zh"
       },
       {
+        "name": "function",
+        "label": "Function",
+        "file": "output/college.en/sonnet/html/concept_function.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "fundamental_theorem_matrix_representation",
+        "label": "Fundamental Theorem Matrix Representation",
+        "file": "output/college.en/sonnet/html/concept_fundamental_theorem_matrix_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "geometric_multiplicity",
+        "label": "Geometric Multiplicity",
+        "file": "output/college.en/sonnet/html/concept_geometric_multiplicity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "gram_schmidt_procedure",
         "label": "Gram Schmidt Procedure",
         "file": "output/college.en/sonnet/html/concept_gram_schmidt_procedure.html",
@@ -1486,6 +3608,34 @@
         "language": "zh"
       },
       {
+        "name": "homogeneous_system",
+        "label": "Homogeneous System",
+        "file": "output/college.en/sonnet/html/concept_homogeneous_system.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "identity_linear_transformation",
+        "label": "Identity Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_identity_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "identity_matrix",
+        "label": "Identity Matrix",
+        "file": "output/college.en/sonnet/html/concept_identity_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "injective_linear_transformation",
+        "label": "Injective Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_injective_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "inner_product",
         "label": "Inner Product",
         "file": "output/college.en/sonnet/html/concept_inner_product.html",
@@ -1498,6 +3648,20 @@
         "file": "output/college.zh/sonnet/html/concept_inner_product_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "invertible_linear_transformation",
+        "label": "Invertible Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_invertible_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "kernel_of_linear_transformation",
+        "label": "Kernel Of Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_kernel_of_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "linear_combination",
@@ -1542,9 +3706,58 @@
         "language": "zh"
       },
       {
+        "name": "linear_programming_application",
+        "label": "Linear Programming Application",
+        "file": "output/college.en/sonnet/html/concept_linear_programming_application.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformation",
+        "label": "Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformation_composition",
+        "label": "Linear Transformation Composition",
+        "file": "output/college.en/sonnet/html/concept_linear_transformation_composition.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_transformations_and_systems_of_equations",
+        "label": "Linear Transformations And Systems Of Equations",
+        "file": "output/college.en/sonnet/html/concept_linear_transformations_and_systems_of_equations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "matrix",
         "label": "Matrix",
         "file": "output/college.en/sonnet/html/concept_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_equality",
+        "label": "Matrix Equality",
+        "file": "output/college.en/sonnet/html/concept_matrix_equality.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_inverse",
+        "label": "Matrix Inverse",
+        "file": "output/college.en/sonnet/html/concept_matrix_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_multiplication",
+        "label": "Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_matrix_multiplication.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -1561,6 +3774,20 @@
         "file": "output/college.zh/sonnet/html/concept_matrix_power_via_diagonalization_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "matrix_representation",
+        "label": "Matrix Representation",
+        "file": "output/college.en/sonnet/html/concept_matrix_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "matrix_representation_and_similarity",
+        "label": "Matrix Representation And Similarity",
+        "file": "output/college.en/sonnet/html/concept_matrix_representation_and_similarity.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "matrix_vector_product",
@@ -1582,6 +3809,48 @@
         "file": "output/college.zh/sonnet/html/concept_matrix_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "money_best_cities_ranking",
+        "label": "Money Best Cities Ranking",
+        "file": "output/college.en/sonnet/html/concept_money_best_cities_ranking.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_as_product_of_elementary_matrices",
+        "label": "Nonsingular As Product Of Elementary Matrices",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_as_product_of_elementary_matrices.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "nonsingular_matrix",
+        "label": "Nonsingular Matrix",
+        "file": "output/college.en/sonnet/html/concept_nonsingular_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "normal_matrix",
+        "label": "Normal Matrix",
+        "file": "output/college.en/sonnet/html/concept_normal_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "null_space",
+        "label": "Null Space",
+        "file": "output/college.en/sonnet/html/concept_null_space.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "orthogonal_matrix",
+        "label": "Orthogonal Matrix",
+        "file": "output/college.en/sonnet/html/concept_orthogonal_matrix.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "orthogonal_set",
@@ -1612,6 +3881,48 @@
         "language": "zh"
       },
       {
+        "name": "orthonormal_basis_normal_matrix",
+        "label": "Orthonormal Basis Normal Matrix",
+        "file": "output/college.en/sonnet/html/concept_orthonormal_basis_normal_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "orthonormal_diagonalization",
+        "label": "Orthonormal Diagonalization",
+        "file": "output/college.en/sonnet/html/concept_orthonormal_diagonalization.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "polynomial_of_matrix",
+        "label": "Polynomial Of Matrix",
+        "file": "output/college.en/sonnet/html/concept_polynomial_of_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "pre_image",
+        "label": "Pre Image",
+        "file": "output/college.en/sonnet/html/concept_pre_image.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "range_of_linear_transformation",
+        "label": "Range Of Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_range_of_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "reduced_row_echelon_form",
+        "label": "Reduced Row Echelon Form",
+        "file": "output/college.en/sonnet/html/concept_reduced_row_echelon_form.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "relation_of_linear_dependence",
         "label": "Relation Of Linear Dependence",
         "file": "output/college.en/sonnet/html/concept_relation_of_linear_dependence.html",
@@ -1638,6 +3949,13 @@
         "file": "output/college.zh/sonnet/html/concept_row_operations_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "row_space",
+        "label": "Row Space",
+        "file": "output/college.en/sonnet/html/concept_row_space.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "scalar_multiplication",
@@ -1668,9 +3986,51 @@
         "language": "zh"
       },
       {
+        "name": "singular_matrix_zero_determinant",
+        "label": "Singular Matrix Zero Determinant",
+        "file": "output/college.en/sonnet/html/concept_singular_matrix_zero_determinant.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "solution_set",
         "label": "Solution Set",
         "file": "output/college.en/sonnet/html/concept_solution_set.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "solutions_as_linear_combinations",
+        "label": "Solutions As Linear Combinations",
+        "file": "output/college.en/sonnet/html/concept_solutions_as_linear_combinations.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "solving_systems_via_inverse",
+        "label": "Solving Systems Via Inverse",
+        "file": "output/college.en/sonnet/html/concept_solving_systems_via_inverse.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "span",
+        "label": "Span",
+        "file": "output/college.en/sonnet/html/concept_span.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "spanning_set",
+        "label": "Spanning Set",
+        "file": "output/college.en/sonnet/html/concept_spanning_set.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "spanning_set_of_null_space",
+        "label": "Spanning Set Of Null Space",
+        "file": "output/college.en/sonnet/html/concept_spanning_set_of_null_space.html",
         "model": "sonnet",
         "language": "en"
       },
@@ -1689,6 +4049,13 @@
         "language": "zh"
       },
       {
+        "name": "standard_unit_vectors",
+        "label": "Standard Unit Vectors",
+        "file": "output/college.en/sonnet/html/concept_standard_unit_vectors.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "submatrix",
         "label": "Submatrix",
         "file": "output/college.en/sonnet/html/concept_submatrix.html",
@@ -1701,6 +4068,13 @@
         "file": "output/college.zh/sonnet/html/concept_submatrix_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "surjective_linear_transformation",
+        "label": "Surjective Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_surjective_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "system_of_linear_equations",
@@ -1717,6 +4091,41 @@
         "language": "zh"
       },
       {
+        "name": "systems_as_matrix_multiplication",
+        "label": "Systems As Matrix Multiplication",
+        "file": "output/college.en/sonnet/html/concept_systems_as_matrix_multiplication.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "transpose",
+        "label": "Transpose",
+        "file": "output/college.en/sonnet/html/concept_transpose.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "trivial_solution",
+        "label": "Trivial Solution",
+        "file": "output/college.en/sonnet/html/concept_trivial_solution.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "unitary_matrix",
+        "label": "Unitary Matrix",
+        "file": "output/college.en/sonnet/html/concept_unitary_matrix.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "unitary_transformations_application",
+        "label": "Unitary Transformations Application",
+        "file": "output/college.en/sonnet/html/concept_unitary_transformations_application.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "vector_addition",
         "label": "Vector Addition",
         "file": "output/college.en/sonnet/html/concept_vector_addition.html",
@@ -1729,6 +4138,48 @@
         "file": "output/college.zh/sonnet/html/concept_vector_addition_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "vector_form_of_solutions",
+        "label": "Vector Form Of Solutions",
+        "file": "output/college.en/sonnet/html/concept_vector_form_of_solutions.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_of_constants",
+        "label": "Vector Of Constants",
+        "file": "output/college.en/sonnet/html/concept_vector_of_constants.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_representation",
+        "label": "Vector Representation",
+        "file": "output/college.en/sonnet/html/concept_vector_representation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_representation_invertible",
+        "label": "Vector Representation Invertible",
+        "file": "output/college.en/sonnet/html/concept_vector_representation_invertible.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_representation_is_linear_transformation",
+        "label": "Vector Representation Is Linear Transformation",
+        "file": "output/college.en/sonnet/html/concept_vector_representation_is_linear_transformation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "vector_space",
+        "label": "Vector Space",
+        "file": "output/college.en/sonnet/html/concept_vector_space.html",
+        "model": "sonnet",
+        "language": "en"
       }
     ],
     "source": {

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Conjugate Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="complex-conjugate-matrix">Complex Conjugate Matrix</h2>
+<p><strong>Definition.</strong> Let $A = [a_{jk}]$ be an $m \times n$ matrix with complex entries. Its <strong>complex conjugate matrix</strong> $\overline{A}$ is the $m \times n$ matrix obtained by conjugating every entry:</p>
+$$(\overline{A})_{jk} = \overline{a_{jk}}, \qquad \overline{x+iy} = x - iy \quad (x, y \in \mathbb{R}).$$
+<p>The shape is unchanged and no entries move. This distinguishes conjugation from transposition, which swaps rows and columns.</p>
+<p><strong>Key properties.</strong> Scalar conjugation respects sums and products, so for compatible matrices and a scalar $c$:</p>
+$$\overline{A+B} = \overline{A}+\overline{B}, \quad \overline{cA} = \overline{c}\,\overline{A}, \quad \overline{AB} = \overline{A}\,\overline{B}, \quad \overline{\overline{A}} = A.$$
+<p>The product rule follows entrywise:</p>
+$$\overline{(AB)_{jk}} = \overline{\sum_r a_{jr}b_{rk}} = \sum_r \overline{a_{jr}}\,\overline{b_{rk}} = (\overline{A}\,\overline{B})_{jk}.$$
+<p>Unlike the transpose, conjugation does <strong>not</strong> reverse the order of a product. Also, $A$ is real exactly when $\overline{A} = A$.</p>
+<p><strong>Worked example.</strong> Let</p>
+$$A = \begin{bmatrix} 2+i & -3i \\ 4 & 1-2i \end{bmatrix}, \qquad \text{so} \qquad \overline{A} = \begin{bmatrix} 2-i & 3i \\ 4 & 1+2i \end{bmatrix}.$$
+<p>Now compare determinants:</p>
+$$\det A = (2+i)(1-2i) - (-3i)(4) = (4-3i) + 12i = 4+9i.$$
+$$\det \overline{A} = (2-i)(1+2i) - (3i)(4) = (4+3i) - 12i = 4-9i.$$
+<p>Thus $\det\overline{A} = \overline{\det A}$. This holds for every square matrix, because a determinant is built only from sums and products of entries.</p>
+<p><strong>Problem-solving application.</strong></p>
+<p><em>Problem.</em> The real matrix $M = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ has eigenvalue $i$ with eigenvector $\mathbf{v} = \begin{bmatrix} 1 \\ -i \end{bmatrix}$. Find its other eigenvalue and a corresponding eigenvector without solving the characteristic equation.</p>
+<p><em>Solution.</em> Start from $M\mathbf{v} = i\mathbf{v}$ and conjugate both sides:</p>
+$$\overline{M}\,\overline{\mathbf{v}} = \overline{i}\,\overline{\mathbf{v}}.$$
+<p>Since $M$ is real, $\overline{M} = M$, so $M\overline{\mathbf{v}} = -i\,\overline{\mathbf{v}}$. The other eigenvalue and its eigenvector are therefore</p>
+$$\lambda = -i, \qquad \overline{\mathbf{v}} = \begin{bmatrix} 1 \\ i \end{bmatrix}.$$
+<p><em>Check:</em> $M\overline{\mathbf{v}} = \begin{bmatrix} -i \\ 1 \end{bmatrix} = -i\begin{bmatrix} 1 \\ i \end{bmatrix}$, as required.</p>
+<p><strong>Takeaway.</strong> Non-real eigenvalues of a real matrix always occur in conjugate pairs, with conjugate eigenvectors. The argument fails if the matrix has non-real entries, since then $\overline{M} \neq M$. When solving problems, check that the matrix is real before using this shortcut.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change Of Basis Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="change-of-basis-matrix">Change Of Basis Matrix</h2>
+<p><strong>Definition.</strong> Let $B=\{\mathbf b_1,\dots,\mathbf b_n\}$ and $C=\{\mathbf c_1,\dots,\mathbf c_n\}$ be ordered bases of a vector space $V$. The <strong>change of basis matrix</strong> from $B$ to $C$ is the matrix of the identity map $I:V\to V$, using $B$ for inputs and $C$ for outputs:</p>
+$$P_{C\leftarrow B}=[I]_B^C=\big[\,[\mathbf b_1]_C\;\cdots\;[\mathbf b_n]_C\,\big]$$
+<p>Each column is an <em>old</em> basis vector written in <em>new</em> coordinates.</p>
+<p><strong>Theorem.</strong> For every $\mathbf v\in V$, $[\mathbf v]_C=P_{C\leftarrow B}[\mathbf v]_B$.</p>
+<p><em>Proof.</em> Write $\mathbf v=\sum_j x_j\mathbf b_j$. Taking coordinates is linear, so $[\mathbf v]_C=\sum_j x_j[\mathbf b_j]_C$, which is exactly the matrix above times $(x_1,\dots,x_n)^T$. $\qquad\blacksquare$</p>
+<p>Since converting from $B$ to $C$ and back changes nothing, $P_{C\leftarrow B}$ is invertible, with inverse $P_{B\leftarrow C}$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>In $\mathbb R^2$, let $B=\{(1,1),(1,-1)\}$ and $C=\{(1,0),(1,1)\}$. Express each vector of $B$ in terms of $C$:</p>
+$$(1,1)=0(1,0)+1(1,1),\qquad (1,-1)=2(1,0)-1(1,1)$$
+<p>Therefore</p>
+$$P_{C\leftarrow B}=\begin{bmatrix}0&2\\1&-1\end{bmatrix}$$
+<p>If $[\mathbf v]_B=(3,1)^T$, then $[\mathbf v]_C=P_{C\leftarrow B}(3,1)^T=(2,2)^T$.</p>
+<p><strong>Check:</strong> $3(1,1)+1(1,-1)=(4,2)$, and $2(1,0)+2(1,1)=(4,2)$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Rewrite $p(t)=3+5t+4t^2$ in powers of $(1+t)$.</p>
+<p><strong>Strategy.</strong> Let $E=\{1,t,t^2\}$ and $C=\{1,\,1+t,\,(1+t)^2\}$. The easy matrix to write down is $P_{E\leftarrow C}$, because the vectors of $C$ expand directly into $E$. We need the reverse direction, so we solve $P_{E\leftarrow C}\,\mathbf x=[p]_E$:</p>
+$$\begin{bmatrix}1&1&1\\0&1&2\\0&0&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}3\\5\\4\end{bmatrix}$$
+<p>Back-substitution gives $x_3=4$, $x_2=-3$, and $x_1=2$. Hence</p>
+$$p(t)=2-3(1+t)+4(1+t)^2$$
+<p>Solving the system is more efficient than computing the full inverse when you only need to convert one vector.</p>
+<p><strong>General tip.</strong> When neither basis is standard, route through a standard basis $E$:</p>
+$$P_{C\leftarrow B}=(P_{E\leftarrow C})^{-1}P_{E\leftarrow B}$$
+<p>In practice, row-reduce $[\,P_{E\leftarrow C}\mid P_{E\leftarrow B}\,]$ to $[\,I\mid P_{C\leftarrow B}\,]$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

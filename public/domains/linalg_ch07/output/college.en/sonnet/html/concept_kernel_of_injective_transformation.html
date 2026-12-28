@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kernel Of Injective Transformation | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kernel-of-injective-transformation">Kernel Of Injective Transformation</h2>
+<p>Let $T: V \to W$ be a linear transformation. Its <strong>kernel</strong> is the set of inputs sent to zero:</p>
+$$\ker T = \{\mathbf{v} \in V : T(\mathbf{v}) = \mathbf{0}_W\}.$$
+<p>$T$ is <strong>injective</strong> (one-to-one) if $T(\mathbf{u}) = T(\mathbf{v})$ implies $\mathbf{u} = \mathbf{v}$.</p>
+<p><strong>Theorem.</strong> $T$ is injective if and only if $\ker T = \{\mathbf{0}_V\}$.</p>
+<p><strong>Proof.</strong> ($\Rightarrow$) Suppose $T$ is injective and $\mathbf{v} \in \ker T$. Linearity gives $T(\mathbf{0}_V) = \mathbf{0}_W$, so $T(\mathbf{v}) = T(\mathbf{0}_V)$. Injectivity then forces $\mathbf{v} = \mathbf{0}_V$.</p>
+<p>($\Leftarrow$) Suppose the kernel is trivial and $T(\mathbf{u}) = T(\mathbf{v})$. By linearity, $T(\mathbf{u} - \mathbf{v}) = \mathbf{0}_W$, so $\mathbf{u} - \mathbf{v} \in \ker T$. Hence $\mathbf{u} - \mathbf{v} = \mathbf{0}_V$, and $\mathbf{u} = \mathbf{v}$. $\blacksquare$</p>
+<p>The power of this result is that instead of comparing every pair of inputs, you only need to solve one homogeneous equation, $T(\mathbf{v}) = \mathbf{0}$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Is $T: \mathbb{R}^2 \to \mathbb{R}^3$, defined by $T(x, y) = (x+y,\; x-y,\; 2x)$, injective?</p>
+<p>Set the output equal to zero:</p>
+$$x + y = 0, \qquad x - y = 0, \qquad 2x = 0.$$
+<p>The third equation gives $x = 0$, and the first then gives $y = 0$. So $\ker T = \{(0,0)\}$, and $T$ is injective.</p>
+<p>By contrast, $S(x,y) = (x+y,\; 2x+2y)$ satisfies $S(1,-1) = (0,0)$. Its kernel is nontrivial, so $S$ is not injective. For instance, $S(2,0) = S(1,1)$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Show that for any values $a, b, c$, exactly one polynomial $p$ of degree at most 2 satisfies $p(0)=a$, $p(1)=b$, and $p(2)=c$.</p>
+<p><strong>Strategy.</strong> Define $E: P_2 \to \mathbb{R}^3$ by $E(p) = (p(0), p(1), p(2))$. This map is linear. "At most one solution" means $E$ is injective, and "at least one solution" means $E$ is surjective.</p>
+<p><strong>Solution.</strong> If $p \in \ker E$, then $p$ has three distinct roots. A nonzero polynomial of degree at most 2 has at most two roots, so $p = 0$. Therefore $E$ is injective.</p>
+<p>The rank–nullity theorem now gives</p>
+$$\dim(\operatorname{im} E) = \dim P_2 - \dim(\ker E) = 3 - 0 = 3.$$
+<p>So the image is all of $\mathbb{R}^3$, and $E$ is also surjective. The interpolating polynomial therefore exists and is unique, and we proved this without solving for its coefficients.</p>
+<p><strong>Takeaway.</strong> To prove uniqueness in a linear problem, show that the zero output can only come from the zero input. When domain and codomain have the same finite dimension, this also proves existence.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

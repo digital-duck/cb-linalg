@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Transformation Composition | Linalg Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-transformation-composition">Linear Transformation Composition</h2>
+<p><strong>Definition.</strong> Let $T:\mathbb{R}^n \to \mathbb{R}^m$ and $S:\mathbb{R}^m \to \mathbb{R}^p$ be linear transformations. Their <strong>composition</strong> $S \circ T:\mathbb{R}^n \to \mathbb{R}^p$ applies $T$ first and then $S$:</p>
+$$(S \circ T)(\mathbf{x}) = S(T(\mathbf{x}))$$
+<p>The output space of $T$ must match the input space of $S$.</p>
+<p><strong>Theorem.</strong> $S \circ T$ is linear, and if $T(\mathbf{x}) = A\mathbf{x}$ and $S(\mathbf{y}) = B\mathbf{y}$, its matrix is $BA$.</p>
+<p><strong>Proof.</strong> For any vectors $\mathbf{u}, \mathbf{v}$ and scalars $c, d$, using the linearity of $T$ and then of $S$:</p>
+$$S(T(c\mathbf{u}+d\mathbf{v})) = S(cT(\mathbf{u})+dT(\mathbf{v})) = cS(T(\mathbf{u}))+dS(T(\mathbf{v}))$$
+<p>So the composition is linear. Moreover, $S(T(\mathbf{x})) = B(A\mathbf{x}) = (BA)\mathbf{x}$. $\blacksquare$</p>
+<p>Read $BA$ from <strong>right to left</strong>: the matrix nearest $\mathbf{x}$ acts first.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>In the plane, let $T$ rotate vectors $90^\circ$ counterclockwise and $S$ reflect them across the $x$-axis:</p>
+$$A=\begin{bmatrix}0&-1\\1&0\end{bmatrix},\qquad B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$$
+<p>Rotating and then reflecting gives</p>
+$$BA=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$$
+<p>which is reflection across the line $y=-x$. Check with $\mathbf{x}=(2,1)$: rotation gives $(-1,2)$, and reflection gives $(-1,-2)$, matching $BA\mathbf{x}$.</p>
+<p>Reversing the order gives</p>
+$$AB=\begin{bmatrix}0&1\\1&0\end{bmatrix}$$
+<p>which is reflection across $y=x$. Composition is generally <strong>not commutative</strong>.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A graphics program shears each point using $H$, then stretches it horizontally using $D$:</p>
+$$H=\begin{bmatrix}1&2\\0&1\end{bmatrix},\qquad D=\begin{bmatrix}3&0\\0&1\end{bmatrix}$$
+<p>A point lands at $(12,1)$. Where did it start?</p>
+<p><strong>Plan.</strong> Undo the operations in reverse order, since $(DH)^{-1}=H^{-1}D^{-1}$.</p>
+<li>Undo the stretch by dividing the $x$-coordinate by $3$: $(12,1)\mapsto(4,1)$.</li>
+<li>Undo the shear $(x,y)\mapsto(x+2y,\,y)$ by subtracting $2y$ from $x$: $(4,1)\mapsto(2,1)$.</li>
+<p><strong>Verify.</strong> The single combined matrix is</p>
+$$DH=\begin{bmatrix}3&6\\0&1\end{bmatrix}$$
+<p>and $DH\,(2,1)^T=(12,1)^T$, as required.</p>
+<p><strong>Why combine?</strong> For a million points, computing $DH$ once and applying it to each point takes about half the arithmetic of applying $H$ and $D$ separately.</p>
+<p><strong>Your turn.</strong> Find the matrix for stretching <em>first</em> and then shearing. Which points, if any, end up in the same place under both orders?</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch7: Linear Transformations (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

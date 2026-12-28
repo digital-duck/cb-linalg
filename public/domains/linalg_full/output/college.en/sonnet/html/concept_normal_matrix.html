@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normal Matrix | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="normal-matrix">Normal Matrix</h2>
+<p><strong>Definition.</strong> A matrix $A \in \mathbb{C}^{n\times n}$ is <strong>normal</strong> if it commutes with its conjugate transpose $A^*$:</p>
+$$A^*A = AA^*.$$
+<p>Hermitian ($A^<em>=A$), skew-Hermitian ($A^</em>=-A$), and unitary ($A^*A=I$) matrices are all normal, but these do not exhaust the class.</p>
+<p><strong>Spectral theorem.</strong> $A$ is normal if and only if $A = UDU^*$ for some unitary $U$ and diagonal $D$. Equivalently, $\mathbb{C}^n$ has an orthonormal basis of eigenvectors of $A$.</p>
+<p><em>Proof.</em> If $A=UDU^<em>$, then $A^</em>A = U\overline{D}DU^<em> = UD\overline{D}U^</em> = AA^*$.</p>
+<p>Conversely, let $A$ be normal and use induction on $n$; the case $n=1$ is immediate. Take a unit eigenvector $v$ with $Av=\lambda v$, and set $B=A-\lambda I$, which is also normal. Then</p>
+$$(B^*v)^*(B^*v)=v^*BB^*v=v^*B^*Bv=(Bv)^*(Bv)=0,$$
+<p>so $B^<em>v=0$, meaning $A^</em>v=\overline{\lambda}v$. Hence, if $w$ is orthogonal to $v$, both $Aw$ and $A^*w$ are also orthogonal to $v$:</p>
+$$v^*Aw=(A^*v)^*w=\lambda v^*w=0,\qquad v^*A^*w=(Av)^*w=\overline{\lambda}v^*w=0.$$
+<p>So $A$ remains normal when restricted to the vectors orthogonal to $v$. By induction, those vectors have an orthonormal eigenvector basis, and adding $v$ completes it. $\qquad\blacksquare$</p>
+<p><strong>Worked example.</strong> Let $A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}$. Then</p>
+$$A^*A = AA^* = \begin{pmatrix}2&0\\0&2\end{pmatrix},$$
+<p>so $A$ is normal, although it is neither Hermitian, skew-Hermitian, nor unitary. Solving $\det(A-\lambda I)=(1-\lambda)^2+1=0$ gives $\lambda = 1\pm i$, with unit eigenvectors</p>
+$$u_1=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix},\qquad u_2=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}.$$
+<p>These are orthogonal: $u_1^*u_2 = \tfrac12(1 + i^2)=0$.</p>
+<p><strong>Problem-solving application.</strong> Compute $A^8$. Since $A=UDU^<em>$ and $U^</em>U=I$, we have $A^8=UD^8U^*$. Each eigenvalue satisfies $1\pm i=\sqrt2\,e^{\pm i\pi/4}$, so</p>
+$$(1\pm i)^8 = 16\,e^{\pm 2\pi i}=16.$$
+<p>Therefore $D^8=16I$, and $A^8 = 16\,UU^* = 16I$.</p>
+<p><strong>Strategy.</strong> When a problem involves high powers of a matrix, test for normality first. If $A$ is normal, you can work with its eigenvalues in an orthonormal basis.</p>
+<p>This method can fail for non-normal matrices. The matrix $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has only the eigenvalue $0$. If $N$ equaled $UDU^*$, then $D=0$ would force $N=0$, which is false.</p>
+<p><strong>Check yourself.</strong> For which complex $c$ is $\begin{pmatrix}0&1\\c&0\end{pmatrix}$ normal? Computing both products gives $\operatorname{diag}(|c|^2,1)$ and $\operatorname{diag}(1,|c|^2)$, so the answer is exactly $|c|=1$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

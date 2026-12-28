@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanning Set Of Null Space | Linalg Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spanning-set-of-null-space">Spanning Set Of Null Space</h2>
+<p>The <strong>null space</strong> of an $m \times n$ matrix $A$ is $\operatorname{Nul} A = \{\mathbf{x} \in \mathbb{R}^n : A\mathbf{x} = \mathbf{0}\}$. It usually contains infinitely many vectors, but a finite <strong>spanning set</strong> describes all of them: vectors $\mathbf{v}_1, \dots, \mathbf{v}_k$ whose linear combinations are exactly $\operatorname{Nul} A$.</p>
+<p>To find one, row reduce $A$ to reduced row echelon form, solve for the pivot variables in terms of the free variables, and write the solution in vector form. Each free variable contributes one vector.</p>
+<p><strong>Theorem.</strong> If $x_{f_1}, \dots, x_{f_k}$ are the free variables, let $\mathbf{v}_i$ be the solution obtained by setting $x_{f_i} = 1$ and all other free variables to $0$. Then $\operatorname{Nul} A = \operatorname{Span}\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$.</p>
+<p><strong>Proof.</strong> Let $\mathbf{x} \in \operatorname{Nul} A$ and set $\mathbf{y} = \mathbf{x} - \sum_i x_{f_i}\mathbf{v}_i$. Then $A\mathbf{y} = \mathbf{0}$ and every free entry of $\mathbf{y}$ is $0$. Since the free variables determine the pivot variables, $\mathbf{y} = \mathbf{0}$. Hence $\mathbf{x}$ is a combination of the $\mathbf{v}_i$. Conversely, every such combination solves $A\mathbf{x} = \mathbf{0}$. $\blacksquare$</p>
+<p>These vectors are also linearly independent, so they form a <strong>basis</strong>, and $\dim \operatorname{Nul} A = k$. If there are no free variables, $\operatorname{Nul} A = \{\mathbf{0}\}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+$$A = \begin{bmatrix} 1 & 2 & 0 & 3 \\ 2 & 4 & 1 & 4 \\ 3 & 6 & 1 & 7 \end{bmatrix} \sim \begin{bmatrix} 1 & 2 & 0 & 3 \\ 0 & 0 & 1 & -2 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
+<p>The pivot variables are $x_1, x_3$, and the free variables are $x_2, x_4$. The equations give $x_1 = -2x_2 - 3x_4$ and $x_3 = 2x_4$, so</p>
+$$\mathbf{x} = x_2 \begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix} + x_4 \begin{bmatrix} -3 \\ 0 \\ 2 \\ 1 \end{bmatrix} = x_2\mathbf{v}_1 + x_4\mathbf{v}_2.$$
+<p>Therefore $\operatorname{Nul} A = \operatorname{Span}\{\mathbf{v}_1, \mathbf{v}_2\}$, a plane through the origin in $\mathbb{R}^4$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Find a vector in $\operatorname{Nul} A$ with $x_1 = 0$ and $x_3 = 4$.</p>
+<p><strong>Solution.</strong> Every candidate has the form $c_1\mathbf{v}_1 + c_2\mathbf{v}_2$, so the condition $A\mathbf{x} = \mathbf{0}$ is automatically satisfied. We only need to impose the two new requirements:</p>
+$$x_3 = 2c_2 = 4, \qquad x_1 = -2c_1 - 3c_2 = 0.$$
+<p>Thus $c_2 = 2$ and $c_1 = -3$, giving</p>
+$$\mathbf{x} = -3\mathbf{v}_1 + 2\mathbf{v}_2 = (0, -3, 4, 2).$$
+<p><strong>Check.</strong> The first row of $A$ gives $0 - 6 + 0 + 6 = 0$, and the second gives $0 - 12 + 4 + 8 = 0$. The third row is the sum of the first two minus $(0,0,-1,0)\cdot\mathbf{x}$ adjustments already captured by row reduction; directly, $0 - 18 + 4 + 14 = 0$.</p>
+<p><strong>Strategy.</strong> When a problem asks for solutions of $A\mathbf{x} = \mathbf{0}$ with extra properties, find the spanning set first, then solve for the weights.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra Ch2: Vectors (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

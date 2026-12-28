@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Form Of Solutions | Linalg Full</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vector-form-of-solutions">Vector Form Of Solutions</h2>
+<p><strong>Definition.</strong> The <strong>vector form</strong> of the solution set of a consistent system $A\mathbf{x}=\mathbf{b}$ is</p>
+$$\mathbf{x} = \mathbf{p} + t_1\mathbf{v}_1 + \cdots + t_k\mathbf{v}_k, \qquad t_1,\dots,t_k \in \mathbb{R}.$$
+<p>Here $\mathbf{p}$ is one <strong>particular solution</strong>, the vectors $\mathbf{v}_i$ generate all solutions of the homogeneous system $A\mathbf{x}=\mathbf{0}$, and $k = n - \operatorname{rank}(A)$ is the number of free variables among the $n$ unknowns.</p>
+<p><strong>Why it works.</strong> Suppose $A\mathbf{p}=\mathbf{b}$. Then $\mathbf{x}$ solves the system exactly when $A(\mathbf{x}-\mathbf{p}) = \mathbf{b}-\mathbf{b} = \mathbf{0}$. So every solution is $\mathbf{p}$ plus a homogeneous solution. Geometrically, the solution set is a point, line, plane, or higher-dimensional flat, shifted from the origin by $\mathbf{p}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Solve</p>
+$$\begin{aligned} x_1+2x_2\phantom{{}+x_3}-x_4 &= 3\\ x_3+4x_4 &= 2\\ x_1+2x_2+x_3+3x_4 &= 5 \end{aligned}$$
+<p><strong>Step 1: Row reduce.</strong> Subtracting the first two equations from the third gives $0=0$, so the system is consistent with rank 2.</p>
+<p><strong>Step 2: Solve for the pivot variables.</strong> Let the free variables be $x_2=s$ and $x_4=t$. Then $x_1 = 3-2s+t$ and $x_3 = 2-4t$.</p>
+<p><strong>Step 3: Separate constants, $s$-terms, and $t$-terms.</strong></p>
+$$\mathbf{x} = \begin{bmatrix}3\\0\\2\\0\end{bmatrix} + s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix} + t\begin{bmatrix}1\\0\\-4\\1\end{bmatrix}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Find a solution of this system with $x_1=0$ and $x_4=1$.</p>
+<p>The vector form turns this into a question about parameters. Since $x_4=t$, we need $t=1$. The first component then gives $3-2s+1=0$, so $s=2$. Therefore</p>
+$$\mathbf{x} = (0,\,2,\,-2,\,1).$$
+<p>Check the third equation: $0+4-2+3=5$. ✓</p>
+<p><strong>Strategy.</strong> To impose extra conditions on solutions, substitute the vector form into those conditions and solve for the parameters. No solution for the parameters means no solution of the system meets the conditions.</p>
+<p><strong>Common pitfalls.</strong></p>
+<li>The vectors $\mathbf{v}_i$ must satisfy $A\mathbf{v}_i=\mathbf{0}$, <em>not</em> $A\mathbf{v}_i=\mathbf{b}$. Testing this catches most arithmetic errors.</li>
+<li>The representation is not unique. Any solution can serve as $\mathbf{p}$, and the $\mathbf{v}_i$ can be replaced by any other basis for the homogeneous solutions.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Linear Algebra: Full Book (Beezer FCLA) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
